@@ -1,38 +1,45 @@
 import { ThemeToggle } from '../components/ThemeToggle';
-import { Head, Link, router, usePage } from '@inertiajs/react';
-import { Button, cn } from '@particle-academy/react-fancy';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { cn } from '@particle-academy/react-fancy';
 import type { ReactNode } from 'react';
 
-type Auth = { user: { name: string; email: string } | null };
-
+/**
+ * The one navigation, on every lab page.
+ *
+ * Every feature and every document is reachable from here or from the page it
+ * lands on. The lab has no login (the owner, 2026-09-11), so there is no user
+ * menu and no sign-out. LabShellTest checks each entry resolves and that every
+ * lab page renders inside this layout.
+ */
 const NAV = [
     { label: 'Dashboard', href: '/dashboard' },
     { label: 'Catalogue', href: '/catalogue' },
-    { label: 'Settings', href: '/settings/profile' },
+    { label: 'Docs', href: '/docs' },
 ];
 
-/** Authenticated app shell: top nav + sign-out + content area. */
 export function AppLayout({ title, children }: { title?: string; children: ReactNode }) {
-    const { props, url } = usePage<{ auth: Auth }>();
-    const user = props.auth?.user;
+    const { url } = usePage();
 
     return (
         <div className="flex min-h-screen flex-col bg-zinc-50 dark:bg-zinc-950">
             {title && <Head title={title} />}
             <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-                    <div className="flex items-center gap-6">
+                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-3">
+                    <div className="flex flex-wrap items-center gap-6">
                         <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-100">
-                            <span className="grid h-7 w-7 place-items-center rounded-md bg-violet-600 text-sm font-bold text-white">F</span>
-                            Fancy
+                            <span className="grid h-7 w-7 place-items-center rounded-md bg-violet-600 font-mono text-xs font-bold tracking-tight text-white">
+                                ff
+                            </span>
+                            Connector Lab
                         </Link>
-                        <nav className="flex items-center gap-1">
+                        <nav aria-label="Lab" className="flex items-center gap-1">
                             {NAV.map((item) => {
-                                const active = url.startsWith(item.href.replace('/profile', ''));
+                                const active = url === item.href || url.startsWith(`${item.href}/`) || url.startsWith(`${item.href}?`);
                                 return (
                                     <Link
                                         key={item.href}
                                         href={item.href}
+                                        aria-current={active ? 'page' : undefined}
                                         className={cn(
                                             'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
                                             active
@@ -46,13 +53,7 @@ export function AppLayout({ title, children }: { title?: string; children: React
                             })}
                         </nav>
                     </div>
-                    <div className="flex items-center gap-3">
-                        {user && <span className="hidden text-sm text-zinc-500 sm:inline">{user.name}</span>}
-                        <ThemeToggle />
-                        <Button variant="ghost" size="sm" onClick={() => router.post('/logout')}>
-                            Sign out
-                        </Button>
-                    </div>
+                    <ThemeToggle />
                 </div>
             </header>
             <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">{children}</main>

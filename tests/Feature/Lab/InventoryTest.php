@@ -80,9 +80,4 @@ class InventoryTest extends TestCase
         sort($listedKinds);
         $this->assertSame($kinds, $listedKinds);
     }
-
-    public function test_the_catalogue_requires_a_signed_in_user(): void
-    {
-        $this->get('/catalogue')->assertRedirect('/login');
-    }
 }

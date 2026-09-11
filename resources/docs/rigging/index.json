@@ -1,0 +1,27 @@
+{
+  "source": "weaver.agi",
+  "commit": "9fab11c5e0be7c48979ff53201e9b372abc76b53",
+  "exportedAt": "2026-09-11T15:16:02-05:00",
+  "documents": [
+    {
+      "name": "rules",
+      "title": "Workspace rules",
+      "from": "RULES.md"
+    },
+    {
+      "name": "connector-lab-plan",
+      "title": "The connector-lab — ff.gen",
+      "from": ".ai/plans/connector-lab.md"
+    },
+    {
+      "name": "vocabulary-deferred",
+      "title": "Shapes the vocabulary cannot describe — deliberately, for now",
+      "from": ".ai/plans/vocabulary-deferred.md"
+    },
+    {
+      "name": "fancy-connector-core-py",
+      "title": "fancy-connector-core for Python — the gap, and the order to close it",
+      "from": ".ai/plans/fancy-connector-core-py.md"
+    }
+  ]
+}

@@ -5,8 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Lab\ConnectorIndex;
-use App\Lab\Currency;
-use App\Lab\InstalledPackages;
+use App\Lab\LabSummary;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -21,8 +20,9 @@ final class CatalogueController extends Controller
 {
     public function __invoke(): Response
     {
-        $index = ConnectorIndex::fromSnapshot();
-        $report = Currency::check($index, InstalledPackages::fromLocks(base_path('composer.lock'), base_path('package-lock.json')));
+        $summary = LabSummary::build();
+        $index = $summary['index'];
+        $report = $summary['report'];
 
         $rows = [];
         foreach ($report->rows as $row) {
@@ -53,16 +53,10 @@ final class CatalogueController extends Controller
             ];
         }
 
-        $currentProviders = array_values(array_filter($providers, static fn (array $p): bool => $p['current']));
-
         return Inertia::render('Catalogue', [
             'providers' => $providers,
-            'totals' => [
-                'providers' => count($providers),
-                'kinds' => count($index->items),
-                'currentProviders' => count($currentProviders),
-                'currentKinds' => array_sum(array_map(static fn (array $p): int => count($p['kinds']), $currentProviders)),
-            ],
+            // Shared with the dashboard, so the two pages cannot disagree.
+            'totals' => $summary['totals'],
             'index' => [
                 'url' => config('lab.index_url'),
                 'snapshotAt' => date(DATE_ATOM, (int) filemtime(ConnectorIndex::snapshotPath())),

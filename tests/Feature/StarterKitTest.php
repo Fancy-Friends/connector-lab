@@ -10,10 +10,9 @@ class StarterKitTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_welcome_page_loads(): void
-    {
-        $this->get('/')->assertOk();
-    }
+    // The kit's welcome page is gone: the root is the lab's dashboard
+    // (LabShellTest). Its auth screens remain registered, unlinked, and are
+    // still checked here so nothing that exists goes untested.
 
     public function test_login_and_register_screens_render(): void
     {
@@ -35,9 +34,10 @@ class StarterKitTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'ada@example.test']);
     }
 
-    public function test_dashboard_and_settings_require_auth(): void
+    public function test_the_kit_settings_still_require_auth(): void
     {
-        $this->get('/dashboard')->assertRedirect('/login');
+        // The lab's own pages open without signing in (the owner, 2026-09-11);
+        // the kit's account settings are about a user, so they still need one.
         $this->get('/settings/profile')->assertRedirect('/login');
     }
 
