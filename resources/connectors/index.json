@@ -1,0 +1,2630 @@
+{
+    "$schema": "https://ui.particle.academy/schema/connector-registry.json",
+    "name": "fancy-flow-connectors",
+    "homepage": "https://ui.particle.academy",
+    "delivery": "package",
+    "note": "These are PUBLISHED PACKAGES, not vendored source. Install them with your package manager — `npx fancy-cli add node` does not apply. Install the `-ui` package first where `installFirst` is set: the runtime package peer-depends on it. Entries marked delivery: \"both\" are also available as vendorable source via /r/nodes/index.json.",
+    "count": 28,
+    "items": [
+        {
+            "kind": "@particle-academy/amazon_ses_email_send",
+            "aliases": [
+                "amazon_ses_email_send"
+            ],
+            "name": "@particle-academy/amazon-ses-ui",
+            "title": "Send email",
+            "description": "send an email",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "aws_sigv4",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "amazon_ses",
+            "serviceTitle": "Amazon SES",
+            "domain": "email",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/amazon-ses-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/amazon-ses-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/amazon-ses-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-amazon-ses",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "restricted-reach",
+                "selectable": false,
+                "warning": "NOT a sandbox and must not be offered as one. Same credentials, same endpoints, same estate — only the AUDIENCE is restricted. A run against it looks completely successful and reaches nobody.",
+                "note": "A new SES account is in the SANDBOX, and it is the reason `restricted-reach` exists as a value. The endpoint is identical, the credentials are identical, the request is identical, and the API answers 200 with a MessageId -- but the mail only reaches addresses you have verified. Anyone else is silently discarded. So a sandbox run looks completely successful and reached nobody, which is why `restricted-reach` cannot be selected as a mode: there is nothing to select. You leave the sandbox by asking AWS for production access, not by pointing at a different host."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html",
+            "install": {
+                "npm": "npm install @particle-academy/amazon-ses-ui@0.3.1 @particle-academy/amazon-ses-js@0.3.1",
+                "packagist": "composer require particle-academy/amazon-ses-php:^0.3.1",
+                "pypi": "pip install fancy-amazon-ses==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/buffer_post",
+            "aliases": [
+                "buffer_post"
+            ],
+            "name": "@particle-academy/buffer-ui",
+            "title": "Buffer post",
+            "description": "create a Buffer post",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "posts:write",
+                    "offline_access"
+                ],
+                "capabilities": null,
+                "pkce": "S256",
+                "refreshTokenRotates": true,
+                "authorizeUrl": "https://auth.buffer.com/auth",
+                "tokenUrl": "https://auth.buffer.com/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 3600
+            },
+            "verified": true,
+            "connector": true,
+            "service": "buffer",
+            "serviceTitle": "Buffer",
+            "domain": "marketing",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/buffer-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/buffer-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/buffer-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-buffer",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Buffer has no separate test estate. createPost writes to a real Buffer channel and can publish to the connected social account. Use fake mode while building, then test against a deliberately private or disposable real channel."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.buffer.com/examples/create-text-post.html",
+            "install": {
+                "npm": "npm install @particle-academy/buffer-ui@0.1.0 @particle-academy/buffer-js@0.1.0",
+                "packagist": "composer require particle-academy/buffer-php:^0.1.0",
+                "pypi": "pip install fancy-buffer==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/discord_message",
+            "aliases": [
+                "discord_message"
+            ],
+            "name": "@particle-academy/discord-ui",
+            "title": "Discord message",
+            "description": "send a Discord message",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": "body",
+            "idempotencyMaxLength": 25,
+            "idempotencyNote": "Discord accepts a string nonce of at most 25 characters. With enforce_nonce true it deduplicates messages from the same author only within the past few minutes, returning the original message; this is a short retry window, not a permanent uniqueness guarantee.",
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": "v10",
+            "auth": {
+                "kind": "api_key",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "discord",
+            "serviceTitle": "Discord",
+            "domain": "messaging",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/discord-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/discord-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/discord-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-discord",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "separate-account",
+                "selectable": true,
+                "warning": "A test estate on the same host, reached with credentials from a separate test account somebody has to register first.",
+                "note": "Create a development-only Discord application, install its bot into a dedicated test server, and use a test channel id. Messages are real and can notify members of that server; production credentials sent in sandbox mode are not technically rejected."
+            },
+            "sideEffects": "idempotent",
+            "docs": "https://docs.discord.com/developers/resources/message#create-message",
+            "install": {
+                "npm": "npm install @particle-academy/discord-ui@0.1.0 @particle-academy/discord-js@0.1.0",
+                "packagist": "composer require particle-academy/discord-php:^0.1.0",
+                "pypi": "pip install fancy-discord==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/facebook_lead_ads_lead",
+            "aliases": [
+                "facebook_lead_ads_lead"
+            ],
+            "name": "@particle-academy/facebook-lead-ads-ui",
+            "title": "Facebook lead",
+            "description": "read a lead",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": true,
+            "status": "alpha",
+            "apiVersion": "v25.0",
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "leads_retrieval",
+                    "pages_manage_ads",
+                    "pages_show_list",
+                    "pages_read_engagement",
+                    "pages_manage_metadata"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://www.facebook.com/v25.0/dialog/oauth",
+                "tokenUrl": "https://graph.facebook.com/v25.0/oauth/access_token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "pageAccessToken",
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": 5184000
+            },
+            "verified": true,
+            "connector": true,
+            "service": "facebook_lead_ads",
+            "serviceTitle": "Facebook Lead Ads",
+            "domain": "marketing",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/facebook-lead-ads-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/facebook-lead-ads-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/facebook-lead-ads-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-facebook-lead-ads",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Facebook Lead Ads has no sandbox. Meta's Lead Ads Testing Tool creates a test lead on the REAL form, which fires the real webhook and appears alongside real leads until somebody deletes it. Anything this reads is real customer data belonging to a real advertiser."
+            },
+            "sideEffects": "none",
+            "docs": "https://developers.facebook.com/docs/marketing-api/guides/lead-ads/retrieving",
+            "install": {
+                "npm": "npm install @particle-academy/facebook-lead-ads-ui@0.1.0 @particle-academy/facebook-lead-ads-js@0.1.0",
+                "packagist": "composer require particle-academy/facebook-lead-ads-php:^0.1.0",
+                "pypi": "pip install fancy-facebook-lead-ads==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/facebook_lead_ads_webhook_trigger",
+            "aliases": [
+                "facebook_lead_ads_webhook_trigger"
+            ],
+            "name": "@particle-academy/facebook-lead-ads-ui",
+            "title": "Facebook lead",
+            "description": "a new lead",
+            "category": "trigger",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": true,
+            "status": "alpha",
+            "apiVersion": "v25.0",
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "leads_retrieval",
+                    "pages_manage_ads",
+                    "pages_show_list",
+                    "pages_read_engagement",
+                    "pages_manage_metadata"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://www.facebook.com/v25.0/dialog/oauth",
+                "tokenUrl": "https://graph.facebook.com/v25.0/oauth/access_token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "pageAccessToken",
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": 5184000
+            },
+            "verified": true,
+            "connector": true,
+            "service": "facebook_lead_ads",
+            "serviceTitle": "Facebook Lead Ads",
+            "domain": "marketing",
+            "role": "trigger",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/facebook-lead-ads-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/facebook-lead-ads-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/facebook-lead-ads-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-facebook-lead-ads",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Facebook Lead Ads has no sandbox. Meta's Lead Ads Testing Tool creates a test lead on the REAL form, which fires the real webhook and appears alongside real leads until somebody deletes it. Anything this reads is real customer data belonging to a real advertiser."
+            },
+            "sideEffects": null,
+            "docs": "https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-leadgen/",
+            "install": {
+                "npm": "npm install @particle-academy/facebook-lead-ads-ui@0.1.0 @particle-academy/facebook-lead-ads-js@0.1.0",
+                "packagist": "composer require particle-academy/facebook-lead-ads-php:^0.1.0",
+                "pypi": "pip install fancy-facebook-lead-ads==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/facebook_pages_post",
+            "aliases": [
+                "facebook_pages_post"
+            ],
+            "name": "@particle-academy/facebook-pages-ui",
+            "title": "Facebook Page post",
+            "description": "publish a post",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": "v25.0",
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "pages_manage_posts",
+                    "pages_read_engagement",
+                    "pages_show_list"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": "https://www.facebook.com/v25.0/dialog/oauth",
+                "tokenUrl": "https://graph.facebook.com/v25.0/oauth/access_token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "pageAccessToken",
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": 5184000
+            },
+            "verified": true,
+            "connector": true,
+            "service": "facebook_pages",
+            "serviceTitle": "Facebook Pages",
+            "domain": "marketing",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/facebook-pages-ui",
+                    "version": "0.4.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/facebook-pages-js",
+                    "version": "0.4.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/facebook-pages-php",
+                    "version": "0.4.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-facebook-pages",
+                    "version": "0.4.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Facebook has no sandbox for Pages. Anything this publishes appears on a real Page to real followers, and deleting it afterwards does not un-notify them. Point it at a Page you own and have muted before pointing it at anything else."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.facebook.com/docs/graph-api/reference/page/feed/#publish",
+            "install": {
+                "npm": "npm install @particle-academy/facebook-pages-ui@0.4.0 @particle-academy/facebook-pages-js@0.4.0",
+                "packagist": "composer require particle-academy/facebook-pages-php:^0.4.0",
+                "pypi": "pip install fancy-facebook-pages==0.4.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/gmail_message",
+            "aliases": [
+                "gmail_message"
+            ],
+            "name": "@particle-academy/gmail-ui",
+            "title": "Gmail message",
+            "description": "send an email",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "https://www.googleapis.com/auth/gmail.send"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+                "tokenUrl": "https://oauth2.googleapis.com/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 3600
+            },
+            "verified": true,
+            "connector": true,
+            "service": "gmail",
+            "serviceTitle": "Gmail",
+            "domain": "email",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/gmail-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/gmail-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/gmail-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-gmail",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Gmail has no sandbox. A send is a real email to a real address -- point this at your own inbox before pointing it at anybody else's. The faker is the only way to develop against it without delivering mail."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/send",
+            "install": {
+                "npm": "npm install @particle-academy/gmail-ui@0.3.1 @particle-academy/gmail-js@0.3.1",
+                "packagist": "composer require particle-academy/gmail-php:^0.3.1",
+                "pypi": "pip install fancy-gmail==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/google_ads_customer_list",
+            "aliases": [
+                "google_ads_customer_list"
+            ],
+            "name": "@particle-academy/google-ads-ui",
+            "title": "Accessible Google Ads customers",
+            "description": "list directly accessible customers",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "https://www.googleapis.com/auth/adwords"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+                "tokenUrl": "https://oauth2.googleapis.com/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 3600
+            },
+            "verified": true,
+            "connector": true,
+            "service": "google_ads",
+            "serviceTitle": "Google Ads",
+            "domain": "marketing",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/google-ads-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/google-ads-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/google-ads-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-google-ads",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "separate-account",
+                "selectable": true,
+                "warning": "A test estate on the same host, reached with credentials from a separate test account somebody has to register first.",
+                "note": "Use a dedicated Google Ads test manager and test client account. Test and production hierarchies cannot interact; test ads never serve or incur cost, but some features such as billing, conversion uploads and serving reports cannot be exercised there."
+            },
+            "sideEffects": "none",
+            "docs": "https://developers.google.com/google-ads/api/rest/reference/rest/v25/customers/listAccessibleCustomers",
+            "install": {
+                "npm": "npm install @particle-academy/google-ads-ui@0.1.0 @particle-academy/google-ads-js@0.1.0",
+                "packagist": "composer require particle-academy/google-ads-php:^0.1.0",
+                "pypi": "pip install fancy-google-ads==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/google_analytics_report",
+            "aliases": [
+                "google_analytics_report"
+            ],
+            "name": "@particle-academy/google-analytics-ui",
+            "title": "Google Analytics report",
+            "description": "run a report",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "https://www.googleapis.com/auth/analytics.readonly"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+                "tokenUrl": "https://oauth2.googleapis.com/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 3600
+            },
+            "verified": true,
+            "connector": true,
+            "service": "google_analytics",
+            "serviceTitle": "Google Analytics",
+            "domain": "analytics",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/google-analytics-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/google-analytics-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/google-analytics-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-google-analytics",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Google Analytics has no sandbox. A report reads a real property's real data and spends real quota. The faker returns a plausibly-shaped report so a flow can be built without a Google account."
+            },
+            "sideEffects": "none",
+            "docs": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport",
+            "install": {
+                "npm": "npm install @particle-academy/google-analytics-ui@0.3.1 @particle-academy/google-analytics-js@0.3.1",
+                "packagist": "composer require particle-academy/google-analytics-php:^0.3.1",
+                "pypi": "pip install fancy-google-analytics==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/google_docs_document",
+            "aliases": [
+                "google_docs_document"
+            ],
+            "name": "@particle-academy/google-docs-ui",
+            "title": "Google Docs document",
+            "description": "create a blank document",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "https://www.googleapis.com/auth/documents"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+                "tokenUrl": "https://oauth2.googleapis.com/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 3600
+            },
+            "verified": true,
+            "connector": true,
+            "service": "google_docs",
+            "serviceTitle": "Google Docs",
+            "domain": "productivity",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/google-docs-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/google-docs-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/google-docs-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-google-docs",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Google has no sandbox for Docs. A test document is a real one in a real Drive, so every create is real -- use the faker while developing and clean up any live test documents."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/create",
+            "install": {
+                "npm": "npm install @particle-academy/google-docs-ui@0.3.1 @particle-academy/google-docs-js@0.3.1",
+                "packagist": "composer require particle-academy/google-docs-php:^0.3.1",
+                "pypi": "pip install fancy-google-docs==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/google_drive_folder",
+            "aliases": [
+                "google_drive_folder"
+            ],
+            "name": "@particle-academy/google-drive-ui",
+            "title": "Google Drive folder",
+            "description": "create a folder",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "https://www.googleapis.com/auth/drive.file"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+                "tokenUrl": "https://oauth2.googleapis.com/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 3600
+            },
+            "verified": true,
+            "connector": true,
+            "service": "google_drive",
+            "serviceTitle": "Google Drive",
+            "domain": "productivity",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/google-drive-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/google-drive-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/google-drive-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-google-drive",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Google Drive has no sandbox. Every folder created in live mode is real; use the faker during development and delete live test folders afterward."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/create",
+            "install": {
+                "npm": "npm install @particle-academy/google-drive-ui@0.3.1 @particle-academy/google-drive-js@0.3.1",
+                "packagist": "composer require particle-academy/google-drive-php:^0.3.1",
+                "pypi": "pip install fancy-google-drive==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/google_sheets_row",
+            "aliases": [
+                "google_sheets_row"
+            ],
+            "name": "@particle-academy/google-sheets-ui",
+            "title": "Google Sheets row",
+            "description": "append a row",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "https://www.googleapis.com/auth/spreadsheets"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+                "tokenUrl": "https://oauth2.googleapis.com/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 3600
+            },
+            "verified": true,
+            "connector": true,
+            "service": "google_sheets",
+            "serviceTitle": "Google Sheets",
+            "domain": "productivity",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/google-sheets-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/google-sheets-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/google-sheets-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-google-sheets",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Google has no sandbox for Sheets. A test spreadsheet is a real one in a real Drive, so every append is real -- point this at a scratch sheet, not a production one. The faker is the only way to develop against it without touching a document."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/append",
+            "install": {
+                "npm": "npm install @particle-academy/google-sheets-ui@0.3.1 @particle-academy/google-sheets-js@0.3.1",
+                "packagist": "composer require particle-academy/google-sheets-php:^0.3.1",
+                "pypi": "pip install fancy-google-sheets==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/google_slides_presentation",
+            "aliases": [
+                "google_slides_presentation"
+            ],
+            "name": "@particle-academy/google-slides-ui",
+            "title": "Google Slides presentation",
+            "description": "create a blank presentation",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "https://www.googleapis.com/auth/presentations"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+                "tokenUrl": "https://oauth2.googleapis.com/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 3600
+            },
+            "verified": true,
+            "connector": true,
+            "service": "google_slides",
+            "serviceTitle": "Google Slides",
+            "domain": "productivity",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/google-slides-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/google-slides-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/google-slides-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-google-slides",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Google has no sandbox for Slides. A test presentation is a real one in a real Drive, so every create is real -- use the faker while developing and clean up any live test presentations."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/create",
+            "install": {
+                "npm": "npm install @particle-academy/google-slides-ui@0.3.1 @particle-academy/google-slides-js@0.3.1",
+                "packagist": "composer require particle-academy/google-slides-php:^0.3.1",
+                "pypi": "pip install fancy-google-slides==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/hubspot_contact_create",
+            "aliases": [
+                "hubspot_contact_create"
+            ],
+            "name": "@particle-academy/hubspot-ui",
+            "title": "Create contact",
+            "description": "create a contact",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "crm.objects.contacts.write"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://app.hubspot.com/oauth/authorize",
+                "tokenUrl": "https://api.hubapi.com/oauth/v1/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 1800
+            },
+            "verified": true,
+            "connector": true,
+            "service": "hubspot",
+            "serviceTitle": "HubSpot",
+            "domain": "crm",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/hubspot-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/hubspot-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/hubspot-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-hubspot",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "separate-account",
+                "selectable": true,
+                "warning": "A test estate on the same host, reached with credentials from a separate test account somebody has to register first.",
+                "note": "HubSpot's test estate is a DEVELOPER TEST ACCOUNT: a separate portal you create from the developer account, with its own portal id, its own data and its own OAuth install. Same API host, different account -- so the credential is different and the URL is not. Test accounts expire if unused and carry reduced limits, which is why they are a place to test rather than a place to build against."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.hubspot.com/docs/reference/api/crm/objects/contacts",
+            "install": {
+                "npm": "npm install @particle-academy/hubspot-ui@0.3.1 @particle-academy/hubspot-js@0.3.1",
+                "packagist": "composer require particle-academy/hubspot-php:^0.3.1",
+                "pypi": "pip install fancy-hubspot==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/instagram_business_media_container",
+            "aliases": [
+                "instagram_business_media_container"
+            ],
+            "name": "@particle-academy/instagram-business-ui",
+            "title": "Instagram media container",
+            "description": "create an Instagram image container",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": "v25.0",
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "instagram_basic",
+                    "instagram_content_publish",
+                    "pages_read_engagement"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://www.facebook.com/v25.0/dialog/oauth",
+                "tokenUrl": "https://graph.facebook.com/v25.0/oauth/access_token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": 5184000
+            },
+            "verified": true,
+            "connector": true,
+            "service": "instagram_business",
+            "serviceTitle": "Instagram for Business",
+            "domain": "marketing",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/instagram-business-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/instagram-business-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/instagram-business-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-instagram-business",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Instagram publishing has no sandbox. Publishing creates a real post on a real professional account, and an unpublished container expires after 24 hours."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.facebook.com/docs/instagram-platform/content-publishing/#create-a-container",
+            "install": {
+                "npm": "npm install @particle-academy/instagram-business-ui@0.1.0 @particle-academy/instagram-business-js@0.1.0",
+                "packagist": "composer require particle-academy/instagram-business-php:^0.1.0",
+                "pypi": "pip install fancy-instagram-business==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/instagram_business_media_publish",
+            "aliases": [
+                "instagram_business_media_publish"
+            ],
+            "name": "@particle-academy/instagram-business-ui",
+            "title": "Publish Instagram media",
+            "description": "publish an Instagram media container",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": "v25.0",
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "instagram_basic",
+                    "instagram_content_publish",
+                    "pages_read_engagement"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://www.facebook.com/v25.0/dialog/oauth",
+                "tokenUrl": "https://graph.facebook.com/v25.0/oauth/access_token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": 5184000
+            },
+            "verified": true,
+            "connector": true,
+            "service": "instagram_business",
+            "serviceTitle": "Instagram for Business",
+            "domain": "marketing",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/instagram-business-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/instagram-business-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/instagram-business-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-instagram-business",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Instagram publishing has no sandbox. Publishing creates a real post on a real professional account, and an unpublished container expires after 24 hours."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.facebook.com/docs/instagram-platform/content-publishing/#publish-the-container",
+            "install": {
+                "npm": "npm install @particle-academy/instagram-business-ui@0.1.0 @particle-academy/instagram-business-js@0.1.0",
+                "packagist": "composer require particle-academy/instagram-business-php:^0.1.0",
+                "pypi": "pip install fancy-instagram-business==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/linkedin_ads_campaign",
+            "aliases": [
+                "linkedin_ads_campaign"
+            ],
+            "name": "@particle-academy/linkedin-ads-ui",
+            "title": "LinkedIn ad campaign",
+            "description": "retrieve a campaign",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "r_ads"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://www.linkedin.com/oauth/v2/authorization",
+                "tokenUrl": "https://www.linkedin.com/oauth/v2/accessToken",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 5184000
+            },
+            "verified": true,
+            "connector": true,
+            "service": "linkedin_ads",
+            "serviceTitle": "LinkedIn Ads",
+            "domain": "marketing",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/linkedin-ads-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/linkedin-ads-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/linkedin-ads-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-linkedin-ads",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "separate-account",
+                "selectable": true,
+                "warning": "A test estate on the same host, reached with credentials from a separate test account somebody has to register first.",
+                "note": "LinkedIn's test estate is one API-created test Ad Account per developer application. It uses the same host and member OAuth flow, but every child campaign and creative inherits the account's test flag, creatives are never served, and campaigns are not billed. The account cannot later be converted between test and production."
+            },
+            "sideEffects": "none",
+            "docs": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaigns?view=li-lms-2026-07#get-a-campaign",
+            "install": {
+                "npm": "npm install @particle-academy/linkedin-ads-ui@0.1.0 @particle-academy/linkedin-ads-js@0.1.0",
+                "packagist": "composer require particle-academy/linkedin-ads-php:^0.1.0",
+                "pypi": "pip install fancy-linkedin-ads==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/monday_item",
+            "aliases": [
+                "monday_item"
+            ],
+            "name": "@particle-academy/monday-ui",
+            "title": "monday.com item",
+            "description": "create an item",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "api_key",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "monday",
+            "serviceTitle": "monday.com",
+            "domain": "productivity",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/monday-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/monday-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/monday-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-monday",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "monday has no test estate. A developer plan is a real account with real boards, so anything an action creates is created for real. The faker is the only safe way to develop against this connector, which is why every action ships with one."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developer.monday.com/api-reference/reference/items#create-an-item",
+            "install": {
+                "npm": "npm install @particle-academy/monday-ui@0.3.1 @particle-academy/monday-js@0.3.1",
+                "packagist": "composer require particle-academy/monday-php:^0.3.1",
+                "pypi": "pip install fancy-monday==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/notion_page",
+            "aliases": [
+                "notion_page"
+            ],
+            "name": "@particle-academy/notion-ui",
+            "title": "Notion page Markdown",
+            "description": "retrieve page Markdown",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": null,
+                "capabilities": [
+                    "Read content"
+                ],
+                "pkce": null,
+                "refreshTokenRotates": true,
+                "authorizeUrl": "https://api.notion.com/v1/oauth/authorize",
+                "tokenUrl": "https://api.notion.com/v1/oauth/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "notion",
+            "serviceTitle": "Notion",
+            "domain": "productivity",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/notion-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/notion-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/notion-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-notion",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "separate-account",
+                "selectable": true,
+                "warning": "A test estate on the same host, reached with credentials from a separate test account somebody has to register first.",
+                "note": "Install the public connection into a dedicated Notion development workspace and grant it only test pages. Calls use the live API and create or read real content inside that workspace."
+            },
+            "sideEffects": "none",
+            "docs": "https://developers.notion.com/reference/retrieve-page-markdown",
+            "install": {
+                "npm": "npm install @particle-academy/notion-ui@0.1.0 @particle-academy/notion-js@0.1.0",
+                "packagist": "composer require particle-academy/notion-php:^0.1.0",
+                "pypi": "pip install fancy-notion==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/resend_email_send",
+            "aliases": [
+                "resend_email_send"
+            ],
+            "name": "@particle-academy/resend-ui",
+            "title": "Send email",
+            "description": "send an email",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": "header",
+            "idempotencyMaxLength": null,
+            "idempotencyNote": "Resend honours this for 24 hours. It is what makes a retried durable run resend nothing instead of mailing the recipient twice -- the difference between `idempotent` and `unsafe-to-replay` is that this one is merely embarrassing, not financial, but the header costs nothing and removes it entirely.",
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "api_key",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "resend",
+            "serviceTitle": "Resend",
+            "domain": "email",
+            "role": "action",
+            "delivery": "both",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/resend-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/resend-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/resend-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-resend",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "Resend has NO test estate, and somebody checked. Its simulator RECIPIENTS -- delivered@resend.dev, bounced@resend.dev, complained@resend.dev, suppressed@resend.dev -- are not one: the send is real, it is billed, and it counts against the quota. Modelling them as a sandbox would put a live send behind a control labelled \"test\", so `mode` does not offer sandbox at all and `fake` is the primary development mode rather than the fallback."
+            },
+            "sideEffects": "idempotent",
+            "docs": "https://resend.com/docs/api-reference/emails/send-email",
+            "install": {
+                "npm": "npm install @particle-academy/resend-ui@0.3.1 @particle-academy/resend-js@0.3.1",
+                "packagist": "composer require particle-academy/resend-php:^0.3.1",
+                "pypi": "pip install fancy-resend==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/slack_message",
+            "aliases": [
+                "slack_message"
+            ],
+            "name": "@particle-academy/slack-ui",
+            "title": "Slack message",
+            "description": "post a Slack message",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "chat:write"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": true,
+                "authorizeUrl": "https://slack.com/oauth/v2/authorize",
+                "tokenUrl": "https://slack.com/api/oauth.v2.access",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 43200
+            },
+            "verified": true,
+            "connector": true,
+            "service": "slack",
+            "serviceTitle": "Slack",
+            "domain": "messaging",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/slack-ui",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/slack-js",
+                    "version": "0.1.0",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/slack-php",
+                    "version": "0.1.0",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-slack",
+                    "version": "0.1.0",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "separate-account",
+                "selectable": true,
+                "warning": "A test estate on the same host, reached with credentials from a separate test account somebody has to register first.",
+                "note": "Install the app into a dedicated development workspace or Slack developer sandbox. Messages are real inside that workspace, but its users and data are separate from production. Developer sandboxes expire by default and have feature and integration limits."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://docs.slack.dev/reference/methods/chat.postMessage",
+            "install": {
+                "npm": "npm install @particle-academy/slack-ui@0.1.0 @particle-academy/slack-js@0.1.0",
+                "packagist": "composer require particle-academy/slack-php:^0.1.0",
+                "pypi": "pip install fancy-slack==0.1.0"
+            }
+        },
+        {
+            "kind": "@particle-academy/square_payment_create",
+            "aliases": [
+                "square_payment_create"
+            ],
+            "name": "@particle-academy/square-ui",
+            "title": "Take payment",
+            "description": "take a payment",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": "body",
+            "idempotencyMaxLength": null,
+            "idempotencyNote": "Square takes the key in the BODY, not in a header, and lists it as REQUIRED. Every provider before this one that supported idempotency used a header, so the generator had exactly one place to put a key. The distinction is not cosmetic: it is the difference between a retried durable run charging once and charging twice.",
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "api_key",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "square",
+            "serviceTitle": "Square",
+            "domain": "payments",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/square-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/square-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/square-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-square",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "base-url",
+                "selectable": true,
+                "warning": "A separate test host. Selecting sandbox mode changes the base URL.",
+                "note": "The one sandbox kind that is genuinely a DIFFERENT PLACE. Stripe's estate is chosen by the key, Telegram's and HubSpot's by the account, SES's not at all -- Square's is another host, with its own data and its own credentials. A sandbox access token sent to the production host is refused rather than silently reaching the real ledger, which makes this the SAFEST of the four kinds and worth saying so: the failure mode is a 401, not a charge."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developer.squareup.com/reference/square/payments-api/create-payment",
+            "install": {
+                "npm": "npm install @particle-academy/square-ui@0.3.1 @particle-academy/square-js@0.3.1",
+                "packagist": "composer require particle-academy/square-php:^0.3.1",
+                "pypi": "pip install fancy-square==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/stripe_customer",
+            "aliases": [
+                "stripe_customer"
+            ],
+            "name": "@particle-academy/stripe-ui",
+            "title": "Stripe customer",
+            "description": "create a customer",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": "header",
+            "idempotencyMaxLength": null,
+            "idempotencyNote": "Retried durable runs MUST not create a second charge. This header is what makes `unsafe-to-replay` recoverable rather than merely forbidden.",
+            "needsWebhookEndpoint": true,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "api_key",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "stripe",
+            "serviceTitle": "Stripe",
+            "domain": "payments",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/stripe-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/stripe-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/stripe-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-stripe",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "credential",
+                "selectable": true,
+                "warning": "The KEY decides live-or-test, not the endpoint — the same host serves both. A live key pointed at a node marked “sandbox” reaches the real estate and SUCCEEDS. Nothing in the request distinguishes them, which is why the credential sits on the connection.",
+                "note": "Stripe's test estate is selected by the KEY, not the URL -- api.stripe.com serves both. A live key sent to a node whose mode says \"sandbox\" reaches the real ledger and succeeds. Nothing in the request distinguishes them, which is exactly why credentials sit on the connection rather than on twelve separate nodes."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://docs.stripe.com/api/customers/create",
+            "install": {
+                "npm": "npm install @particle-academy/stripe-ui@0.3.1 @particle-academy/stripe-js@0.3.1",
+                "packagist": "composer require particle-academy/stripe-php:^0.3.1",
+                "pypi": "pip install fancy-stripe==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/stripe_payment_intent",
+            "aliases": [
+                "stripe_payment_intent"
+            ],
+            "name": "@particle-academy/stripe-ui",
+            "title": "Stripe payment",
+            "description": "take a payment",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": "header",
+            "idempotencyMaxLength": null,
+            "idempotencyNote": "Retried durable runs MUST not create a second charge. This header is what makes `unsafe-to-replay` recoverable rather than merely forbidden.",
+            "needsWebhookEndpoint": true,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "api_key",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "stripe",
+            "serviceTitle": "Stripe",
+            "domain": "payments",
+            "role": "action",
+            "delivery": "both",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/stripe-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/stripe-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/stripe-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-stripe",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "credential",
+                "selectable": true,
+                "warning": "The KEY decides live-or-test, not the endpoint — the same host serves both. A live key pointed at a node marked “sandbox” reaches the real estate and SUCCEEDS. Nothing in the request distinguishes them, which is why the credential sits on the connection.",
+                "note": "Stripe's test estate is selected by the KEY, not the URL -- api.stripe.com serves both. A live key sent to a node whose mode says \"sandbox\" reaches the real ledger and succeeds. Nothing in the request distinguishes them, which is exactly why credentials sit on the connection rather than on twelve separate nodes."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://docs.stripe.com/api/payment_intents/create",
+            "install": {
+                "npm": "npm install @particle-academy/stripe-ui@0.3.1 @particle-academy/stripe-js@0.3.1",
+                "packagist": "composer require particle-academy/stripe-php:^0.3.1",
+                "pypi": "pip install fancy-stripe==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/stripe_refund",
+            "aliases": [
+                "stripe_refund"
+            ],
+            "name": "@particle-academy/stripe-ui",
+            "title": "Stripe refund",
+            "description": "refund a payment",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": "header",
+            "idempotencyMaxLength": null,
+            "idempotencyNote": "Retried durable runs MUST not create a second charge. This header is what makes `unsafe-to-replay` recoverable rather than merely forbidden.",
+            "needsWebhookEndpoint": true,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "api_key",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "stripe",
+            "serviceTitle": "Stripe",
+            "domain": "payments",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/stripe-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/stripe-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/stripe-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-stripe",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "credential",
+                "selectable": true,
+                "warning": "The KEY decides live-or-test, not the endpoint — the same host serves both. A live key pointed at a node marked “sandbox” reaches the real estate and SUCCEEDS. Nothing in the request distinguishes them, which is why the credential sits on the connection.",
+                "note": "Stripe's test estate is selected by the KEY, not the URL -- api.stripe.com serves both. A live key sent to a node whose mode says \"sandbox\" reaches the real ledger and succeeds. Nothing in the request distinguishes them, which is exactly why credentials sit on the connection rather than on twelve separate nodes."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://docs.stripe.com/api/refunds/create",
+            "install": {
+                "npm": "npm install @particle-academy/stripe-ui@0.3.1 @particle-academy/stripe-js@0.3.1",
+                "packagist": "composer require particle-academy/stripe-php:^0.3.1",
+                "pypi": "pip install fancy-stripe==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/stripe_webhook_trigger",
+            "aliases": [
+                "stripe_webhook_trigger"
+            ],
+            "name": "@particle-academy/stripe-ui",
+            "title": "Stripe event",
+            "description": "an event",
+            "category": "trigger",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": "header",
+            "idempotencyMaxLength": null,
+            "idempotencyNote": "Retried durable runs MUST not create a second charge. This header is what makes `unsafe-to-replay` recoverable rather than merely forbidden.",
+            "needsWebhookEndpoint": true,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "api_key",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "stripe",
+            "serviceTitle": "Stripe",
+            "domain": "payments",
+            "role": "trigger",
+            "delivery": "both",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/stripe-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/stripe-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/stripe-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-stripe",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "credential",
+                "selectable": true,
+                "warning": "The KEY decides live-or-test, not the endpoint — the same host serves both. A live key pointed at a node marked “sandbox” reaches the real estate and SUCCEEDS. Nothing in the request distinguishes them, which is why the credential sits on the connection.",
+                "note": "Stripe's test estate is selected by the KEY, not the URL -- api.stripe.com serves both. A live key sent to a node whose mode says \"sandbox\" reaches the real ledger and succeeds. Nothing in the request distinguishes them, which is exactly why credentials sit on the connection rather than on twelve separate nodes."
+            },
+            "sideEffects": null,
+            "docs": "https://docs.stripe.com/webhooks",
+            "install": {
+                "npm": "npm install @particle-academy/stripe-ui@0.3.1 @particle-academy/stripe-js@0.3.1",
+                "packagist": "composer require particle-academy/stripe-php:^0.3.1",
+                "pypi": "pip install fancy-stripe==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/telegram_updates_trigger",
+            "aliases": [
+                "telegram_updates_trigger"
+            ],
+            "name": "@particle-academy/telegram-ui",
+            "title": "Telegram message",
+            "description": "a new message",
+            "category": "trigger",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "token_in_path",
+                "scopes": null,
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": null,
+                "authorizeUrl": null,
+                "tokenUrl": null,
+                "flow": null,
+                "accessTokenCredential": null,
+                "refreshTokenCredential": null,
+                "accessTokenTtlSeconds": null
+            },
+            "verified": true,
+            "connector": true,
+            "service": "telegram",
+            "serviceTitle": "Telegram",
+            "domain": "messaging",
+            "role": "trigger",
+            "delivery": "both",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/telegram-ui",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/telegram-js",
+                    "version": "0.3.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/telegram-php",
+                    "version": "0.3.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-telegram",
+                    "version": "0.3.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "sandbox",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "separate-account",
+                "selectable": true,
+                "warning": "A test estate on the same host, reached with credentials from a separate test account somebody has to register first.",
+                "note": "Telegram's test environment is a genuinely SEPARATE ACCOUNT: you create a new account inside it and register a new bot there, so the sandbox credential is a different token rather than the same one pointed elsewhere. The `/test` path segment is how you reach it; the account is what makes it separate. Flood limits are NOT relaxed there, so it is a place to test, not a place to hammer."
+            },
+            "sideEffects": null,
+            "docs": "https://core.telegram.org/bots/api#getupdates",
+            "install": {
+                "npm": "npm install @particle-academy/telegram-ui@0.3.1 @particle-academy/telegram-js@0.3.1",
+                "packagist": "composer require particle-academy/telegram-php:^0.3.1",
+                "pypi": "pip install fancy-telegram==0.3.1"
+            }
+        },
+        {
+            "kind": "@particle-academy/youtube_playlist_item",
+            "aliases": [
+                "youtube_playlist_item"
+            ],
+            "name": "@particle-academy/youtube-ui",
+            "title": "YouTube playlist item",
+            "description": "add a video to a playlist",
+            "category": "io",
+            "runtimes": [
+                "ts",
+                "php",
+                "py"
+            ],
+            "idempotency": null,
+            "idempotencyMaxLength": null,
+            "idempotencyNote": null,
+            "needsWebhookEndpoint": false,
+            "status": "alpha",
+            "apiVersion": null,
+            "auth": {
+                "kind": "oauth2",
+                "scopes": [
+                    "https://www.googleapis.com/auth/youtube.force-ssl"
+                ],
+                "capabilities": null,
+                "pkce": null,
+                "refreshTokenRotates": false,
+                "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+                "tokenUrl": "https://oauth2.googleapis.com/token",
+                "flow": "authorization_code",
+                "accessTokenCredential": "accessToken",
+                "refreshTokenCredential": "refreshToken",
+                "accessTokenTtlSeconds": 3600
+            },
+            "verified": true,
+            "connector": true,
+            "service": "youtube",
+            "serviceTitle": "YouTube",
+            "domain": "marketing",
+            "role": "action",
+            "delivery": "package",
+            "packages": {
+                "ui": {
+                    "name": "@particle-academy/youtube-ui",
+                    "version": "0.2.1",
+                    "registry": "npm",
+                    "installFirst": true
+                },
+                "js": {
+                    "name": "@particle-academy/youtube-js",
+                    "version": "0.2.1",
+                    "registry": "npm",
+                    "installFirst": false
+                },
+                "php": {
+                    "name": "particle-academy/youtube-php",
+                    "version": "0.2.1",
+                    "registry": "packagist",
+                    "installFirst": false
+                },
+                "py": {
+                    "name": "fancy-youtube",
+                    "version": "0.2.1",
+                    "registry": "pypi",
+                    "installFirst": false
+                }
+            },
+            "environments": [
+                "fake",
+                "live"
+            ],
+            "sandbox": {
+                "kind": "none",
+                "selectable": false,
+                "warning": "No test estate, and somebody checked. Everything this connector does is real. Use the faker.",
+                "note": "YouTube has no sandbox. Every live-mode add changes a real playlist; use the faker during development and remove live test items afterward."
+            },
+            "sideEffects": "unsafe-to-replay",
+            "docs": "https://developers.google.com/youtube/v3/docs/playlistItems/insert",
+            "install": {
+                "npm": "npm install @particle-academy/youtube-ui@0.2.1 @particle-academy/youtube-js@0.2.1",
+                "packagist": "composer require particle-academy/youtube-php:^0.2.1",
+                "pypi": "pip install fancy-youtube==0.2.1"
+            }
+        }
+    ],
+    "services": [
+        {
+            "service": "google_analytics",
+            "title": "Google Analytics",
+            "domain": "analytics",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "hubspot",
+            "title": "HubSpot",
+            "domain": "crm",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "amazon_ses",
+            "title": "Amazon SES",
+            "domain": "email",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "gmail",
+            "title": "Gmail",
+            "domain": "email",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "resend",
+            "title": "Resend",
+            "domain": "email",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "buffer",
+            "title": "Buffer",
+            "domain": "marketing",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "facebook_lead_ads",
+            "title": "Facebook Lead Ads",
+            "domain": "marketing",
+            "nodes": 2,
+            "triggers": 1,
+            "actions": 1
+        },
+        {
+            "service": "facebook_pages",
+            "title": "Facebook Pages",
+            "domain": "marketing",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "google_ads",
+            "title": "Google Ads",
+            "domain": "marketing",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "instagram_business",
+            "title": "Instagram for Business",
+            "domain": "marketing",
+            "nodes": 2,
+            "triggers": 0,
+            "actions": 2
+        },
+        {
+            "service": "linkedin_ads",
+            "title": "LinkedIn Ads",
+            "domain": "marketing",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "youtube",
+            "title": "YouTube",
+            "domain": "marketing",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "discord",
+            "title": "Discord",
+            "domain": "messaging",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "slack",
+            "title": "Slack",
+            "domain": "messaging",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "telegram",
+            "title": "Telegram",
+            "domain": "messaging",
+            "nodes": 1,
+            "triggers": 1,
+            "actions": 0
+        },
+        {
+            "service": "square",
+            "title": "Square",
+            "domain": "payments",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "stripe",
+            "title": "Stripe",
+            "domain": "payments",
+            "nodes": 4,
+            "triggers": 1,
+            "actions": 3
+        },
+        {
+            "service": "google_docs",
+            "title": "Google Docs",
+            "domain": "productivity",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "google_drive",
+            "title": "Google Drive",
+            "domain": "productivity",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "google_sheets",
+            "title": "Google Sheets",
+            "domain": "productivity",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "google_slides",
+            "title": "Google Slides",
+            "domain": "productivity",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "monday",
+            "title": "monday.com",
+            "domain": "productivity",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        },
+        {
+            "service": "notion",
+            "title": "Notion",
+            "domain": "productivity",
+            "nodes": 1,
+            "triggers": 0,
+            "actions": 1
+        }
+    ],
+    "domains": {
+        "payments": "Payments",
+        "commerce": "Commerce",
+        "messaging": "Chat & messaging",
+        "email": "Email & SMS",
+        "crm": "CRM",
+        "support": "Support & issues",
+        "storage": "Files & storage",
+        "calendar": "Calendar",
+        "productivity": "Productivity",
+        "database": "Databases",
+        "devtools": "Developer tooling",
+        "analytics": "Analytics",
+        "marketing": "Marketing & social",
+        "ai": "AI services",
+        "forms": "Forms & documents",
+        "hr": "HR",
+        "geo": "Maps & geo"
+    }
+}

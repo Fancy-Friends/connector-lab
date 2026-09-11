@@ -1,3 +1,35 @@
+# connector-lab — `ff.gen`
+
+**Private.** The lab that dogfoods every Fancy-Friends connector as fancy-flow
+nodes, on the Fancy starter kit, hosted in Genie at `https://ff.gen`. Planned
+in `weaver.agi/.ai/plans/connector-lab.md`; this repo is its Phase 3 onward.
+
+**The one rule: the lab contains no per-connector code and no per-connector
+content.** Everything it shows is derived from what the connectors ship — the
+PUBLISHED packages and the public connector index. When the lab needs a special
+case for a provider, that is a finding: it is fixed in the connector (in Weaver)
+and released, never patched here.
+
+```bash
+php artisan lab:index:pull   # refresh resources/connectors/index.json from the PUBLIC index (network)
+php artisan lab:install      # pin every connector package to the version that index names
+php artisan test             # offline: reads the committed snapshot and the lockfiles
+```
+
+- **What a host reads, not a private copy.** The index comes from
+  `config('lab.index_url')` — the public endpoint. If it is stale or wrong, the
+  lab shows it; that is the point.
+- **Published, never local.** No path repository or `file:` dependency;
+  `PublishedNotLocalTest` fails the build on one.
+- **Current.** `CurrentTest` fails naming any connector package that is not at
+  the version the index names.
+- **Secret-free CI.** This repo is private on GitHub's Free plan, where an org
+  secret arrives EMPTY. `CiSecretFreeTest` fails on any workflow naming one.
+
+---
+
+*Scaffolded from the Fancy UI starter kit; its own notes follow.*
+
 # Fancy UI — Laravel starter kit
 
 A Laravel + Inertia + React 19 + Tailwind v4 starter kit with **Fancy UI**

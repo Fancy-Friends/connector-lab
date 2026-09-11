@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CatalogueController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -16,6 +17,7 @@ use Inertia\Inertia;
 
 Route::middleware('auth')->group(function () {
     Route::get('dashboard', fn () => Inertia::render('Dashboard'))->name('dashboard');
+    Route::get('catalogue', CatalogueController::class)->name('catalogue');
 
     Route::redirect('settings', '/settings/profile');
     Route::get('settings/profile', fn () => Inertia::render('settings/Profile'))->name('settings.profile');

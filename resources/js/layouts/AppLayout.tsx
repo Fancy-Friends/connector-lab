@@ -7,6 +7,7 @@ type Auth = { user: { name: string; email: string } | null };
 
 const NAV = [
     { label: 'Dashboard', href: '/dashboard' },
+    { label: 'Catalogue', href: '/catalogue' },
     { label: 'Settings', href: '/settings/profile' },
 ];
 

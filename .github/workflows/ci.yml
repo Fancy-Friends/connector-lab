@@ -1,0 +1,46 @@
+name: CI
+
+# The lab's CI names NO secret, and tests/Feature/Lab/CiSecretFreeTest.php
+# fails the build if one appears. This repo is PRIVATE on GitHub's Free plan,
+# where an organisation secret arrives as an empty string — a step that read
+# one would run with nothing and go green. Fake mode needs no credential.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests (PHP 8.4)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      # 8.4, not the kit's 8.3: every connector package and fancy-flow-php
+      # require ^8.4.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      # Installed from Packagist and npm — the PUBLISHED connectors, never a
+      # checkout of them. PublishedNotLocalTest holds that line.
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+
+      - run: cp .env.example .env && php artisan key:generate
+
+      # The suite reads the committed index snapshot, so it needs no network.
+      - run: php artisan test
