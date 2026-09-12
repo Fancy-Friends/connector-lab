@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9cfb94f233dd9da77bded3bc62af0ef9",
+    "content-hash": "244c9255463f396f4d08d3dea523407b",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1572,6 +1572,80 @@
                 "source": "https://github.com/laravel/framework"
             },
             "time": "2026-07-27T14:48:58+00:00"
+        },
+        {
+            "name": "laravel/mcp",
+            "version": "v0.9.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/laravel/mcp.git",
+                "reference": "923d8d8cd9ed46766d1a8b5269f8b4afc4c91c53"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/laravel/mcp/zipball/923d8d8cd9ed46766d1a8b5269f8b4afc4c91c53",
+                "reference": "923d8d8cd9ed46766d1a8b5269f8b4afc4c91c53",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "illuminate/console": "^11.45.3|^12.41.1|^13.0",
+                "illuminate/container": "^11.45.3|^12.41.1|^13.0",
+                "illuminate/contracts": "^11.45.3|^12.41.1|^13.0",
+                "illuminate/http": "^11.45.3|^12.41.1|^13.0",
+                "illuminate/json-schema": "^12.41.1|^13.0",
+                "illuminate/routing": "^11.45.3|^12.41.1|^13.0",
+                "illuminate/support": "^11.45.3|^12.41.1|^13.0",
+                "illuminate/validation": "^11.45.3|^12.41.1|^13.0",
+                "php": "^8.2",
+                "symfony/process": "^7.4.5|^8.0.5"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.20",
+                "orchestra/testbench": "^9.15|^10.8|^11.0",
+                "pestphp/pest": "^3.8.5|^4.3.2",
+                "phpstan/phpstan": "^2.1.27",
+                "rector/rector": "^2.2.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "Mcp": "Laravel\\Mcp\\Facades\\Mcp"
+                    },
+                    "providers": [
+                        "Laravel\\Mcp\\Server\\McpServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Laravel\\Mcp\\": "src/",
+                    "Laravel\\Mcp\\Server\\": "src/Server/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Taylor Otwell",
+                    "email": "taylor@laravel.com"
+                }
+            ],
+            "description": "Rapidly build MCP servers for your Laravel applications.",
+            "homepage": "https://github.com/laravel/mcp",
+            "keywords": [
+                "laravel",
+                "mcp"
+            ],
+            "support": {
+                "issues": "https://github.com/laravel/mcp/issues",
+                "source": "https://github.com/laravel/mcp"
+            },
+            "time": "2026-09-09T12:56:57+00:00"
         },
         {
             "name": "laravel/passkeys",
@@ -3330,6 +3404,73 @@
             "time": "2026-08-20T08:00:57+00:00"
         },
         {
+            "name": "particle-academy/fancy-flow-mcp",
+            "version": "v0.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Particle-Academy/fancy-flow-mcp.git",
+                "reference": "cbecfda919ad5e5a3581801084b00782119b2a1b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-flow-mcp/zipball/cbecfda919ad5e5a3581801084b00782119b2a1b",
+                "reference": "cbecfda919ad5e5a3581801084b00782119b2a1b",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "laravel/mcp": "^0.9",
+                "particle-academy/fancy-flow-php": ">=0.48 <2.0",
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^3.0|^4.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "FancyFlow\\Mcp\\FancyFlowMcpServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "FancyFlow\\Mcp\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Particle Academy",
+                    "homepage": "https://github.com/Particle-Academy"
+                }
+            ],
+            "description": "A Laravel MCP server that lets an AI agent build fancy-flow workflows headlessly — list node kinds, add/connect/configure nodes, validate, export the WorkflowSchema, and run — as a thin, deterministic wrapper over particle-academy/fancy-flow-php.",
+            "homepage": "https://github.com/Particle-Academy/fancy-flow-mcp",
+            "keywords": [
+                "agentic",
+                "ai",
+                "fancy-flow",
+                "flow",
+                "laravel",
+                "mcp",
+                "model-context-protocol",
+                "particle-academy",
+                "workflow"
+            ],
+            "support": {
+                "issues": "https://github.com/Particle-Academy/fancy-flow-mcp/issues",
+                "source": "https://github.com/Particle-Academy/fancy-flow-mcp"
+            },
+            "time": "2026-08-27T03:22:57+00:00"
+        },
+        {
             "name": "particle-academy/fancy-flow-php",
             "version": "v0.51.0",
             "source": {
@@ -4280,6 +4421,83 @@
                 "source": "https://github.com/Particle-Academy/prism-harness/tree/v0.8.2"
             },
             "time": "2026-09-10T18:43:55+00:00"
+        },
+        {
+            "name": "particle-academy/prism-mcp",
+            "version": "v0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Particle-Academy/prism-mcp.git",
+                "reference": "2baa139b8553d3877b84ed9b216576c314b5e5d2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Particle-Academy/prism-mcp/zipball/2baa139b8553d3877b84ed9b216576c314b5e5d2",
+                "reference": "2baa139b8553d3877b84ed9b216576c314b5e5d2",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "laravel/framework": "^12.61.1|^13.12.0",
+                "particle-academy/prism": ">=0.114 <1.0",
+                "php": "^8.2",
+                "symfony/console": "^7.2|^8.0"
+            },
+            "replace": {
+                "prism-php/relay": "*"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.30",
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^3.0|^4.0",
+                "phpstan/phpstan": "^2.0"
+            },
+            "suggest": {
+                "laravel/mcp": "Expose your own application's tools over MCP. prism-mcp consumes servers; laravel/mcp serves them.",
+                "particle-academy/laravel-fms": "Gate remote MCP tools on Fancy's Feature Management System (FeatureGate)."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "PrismMcp": "Prism\\Mcp\\Facades\\PrismMcp"
+                    },
+                    "providers": [
+                        "Prism\\Mcp\\PrismMcpServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Prism\\Mcp\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Wish Born",
+                    "email": "wish@impact.do"
+                }
+            ],
+            "description": "Model Context Protocol for Prism — consume remote MCP tools as Prism tools, across a trust boundary you can see.",
+            "keywords": [
+                "agents",
+                "ai",
+                "laravel",
+                "llm",
+                "mcp",
+                "model-context-protocol",
+                "prism"
+            ],
+            "support": {
+                "issues": "https://github.com/Particle-Academy/prism-mcp/issues",
+                "source": "https://github.com/Particle-Academy/prism-mcp/tree/v0.2.0"
+            },
+            "time": "2026-09-05T06:49:49+00:00"
         },
         {
             "name": "particle-academy/resend-php",

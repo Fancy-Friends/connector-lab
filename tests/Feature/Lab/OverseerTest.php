@@ -327,11 +327,15 @@ class OverseerTest extends TestCase
         // Every tool the planner may use is free and cannot change anything. A
         // planner that could write would be a planner whose proposals are not the
         // only thing it produced.
+        // The invariant is FREE and READ-ONLY, not a name prefix: the lab's own
+        // four are `describe_*`, and the six adopted from fancy-flow-mcp keep the
+        // names that package gave them (`list_node_kinds`, `export_workflow`, …).
+        // A name is not evidence either way; FlowMcpToolsTest counts rows.
         foreach (Catalogue::tools() as $name => $tool) {
-            $this->assertStringStartsWith('describe_', $name, "{$name} is not a describe_ tool");
             $this->assertSame('free', $tool['cost'], "{$name} does not state a free cost");
             $this->assertTrue($tool['readOnly'], "{$name} is not declared read-only");
         }
+        $this->assertCount(10, Catalogue::tools());
     }
 
     public function test_the_page_lists_proposals(): void

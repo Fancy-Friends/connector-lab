@@ -7,6 +7,9 @@ namespace App\Lab\Overseer;
 use App\Lab\ConnectorIndex;
 use App\Lab\Lanes\LaneRegistry;
 use App\Lab\Parity\ParitySuite;
+use FancyFlow\Mcp\Server\FlowBuilderServer;
+use Laravel\Mcp\Server\Tool;
+use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 /**
  * Everything the Overseer is allowed to KNOW — and nothing it can change.
@@ -46,7 +49,61 @@ final class Catalogue
             'describe_kind' => ['cost' => 'free', 'readOnly' => true, 'describes' => 'one kind: its role, its service, its side effects and what it needs configured'],
             'describe_goldens' => ['cost' => 'free', 'readOnly' => true, 'describes' => 'the authored expectations that already exist, so a proposal does not duplicate one'],
             'describe_lanes' => ['cost' => 'free', 'readOnly' => true, 'describes' => 'the language lanes, their engines and which of them can currently run'],
-        ];
+        ] + self::flowTools();
+    }
+
+    /**
+     * The `fancy-flow-mcp` tools the package itself declares read-only.
+     *
+     * Derived, twice over: the candidate list is `FlowBuilderServer::$tools`, read
+     * by reflection off the server's own declaration, and the filter is the
+     * `#[IsReadOnly]` attribute on each class. Never a list of names here — a
+     * write tool that arrives in a later version without the attribute is simply
+     * never offered, and a read-only one that arrives is offered without an edit.
+     *
+     * What this withholds, and why it matters more here than in most hosts: of
+     * the nine writes, seven touch a scratch draft and would be survivable under
+     * the propose-only guard, but `run_workflow` EXECUTES a graph and
+     * `delete_workflow` destroys one. For a connector lab, the first is the
+     * difference between a planner sketching a graph and a planner firing real
+     * calls at Stripe. FlowMcpSurfaceTest pins that both are declared writes.
+     *
+     * @return array<string, array{cost: string, readOnly: bool, describes: string}>
+     */
+    public static function flowTools(): array
+    {
+        $declared = (new \ReflectionClass(FlowBuilderServer::class))
+            ->getProperty('tools')
+            ->getDefaultValue();
+
+        $tools = [];
+        foreach ((array) $declared as $class) {
+            if ((new \ReflectionClass($class))->getAttributes(IsReadOnly::class) === []) {
+                continue;
+            }
+            $tool = app($class);
+            $tools[$tool->name()] = ['cost' => 'free', 'readOnly' => true, 'describes' => $tool->description()];
+        }
+
+        return $tools;
+    }
+
+    /**
+     * The read-only flow tool CLASSES, for wrapping.
+     *
+     * @return list<class-string<Tool>>
+     */
+    public static function flowToolClasses(): array
+    {
+        $declared = (new \ReflectionClass(FlowBuilderServer::class))
+            ->getProperty('tools')
+            ->getDefaultValue();
+
+        return array_values(array_filter(
+            (array) $declared,
+            static fn (string $class): bool => (new \ReflectionClass($class))
+                ->getAttributes(IsReadOnly::class) !== [],
+        ));
     }
 
     /** @return list<array<string,mixed>> */

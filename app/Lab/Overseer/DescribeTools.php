@@ -27,6 +27,40 @@ final class DescribeTools
     {
         $declared = Catalogue::tools();
 
+        return [...self::own($declared), ...self::flow()];
+    }
+
+    /**
+     * The six read-only `fancy-flow-mcp` tools, through Prism's own adapter.
+     *
+     * `Tool::make()` wraps a `\Laravel\Mcp\Server\Tool` as a Prism tool IN
+     * PROCESS — name, description and input schema read off the tool itself, a
+     * call's named arguments becoming a laravel/mcp `Request`. No server process,
+     * no transport: `prism-mcp` ships only HTTP, and a queue worker calling its
+     * own site for kinds it already holds in memory is a hop with no upside. The
+     * trust and pinning that bridge buys are for REMOTE servers.
+     *
+     * Which six is not decided here — see {@see Catalogue::flowToolClasses()}.
+     *
+     * @return list<Tool>
+     */
+    private static function flow(): array
+    {
+        return array_map(
+            static fn (string $class): Tool => \Prism\Prism\Facades\Tool::make($class),
+            Catalogue::flowToolClasses(),
+        );
+    }
+
+    /**
+     * The lab's own four — what fancy-flow-mcp cannot know: the lanes, the goldens,
+     * and a connector kind's config schema, which the PHP kind does not carry.
+     *
+     * @param  array<string, array{cost: string, readOnly: bool, describes: string}>  $declared
+     * @return list<Tool>
+     */
+    private static function own(array $declared): array
+    {
         return [
             (new Tool)
                 ->as('describe_connectors')

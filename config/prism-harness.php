@@ -272,7 +272,19 @@ return [
                     'Use the describe_* tools to look before you propose; they are free and read-only. Fill every field describe_kind marks required.',
                     'Answer with the single JSON document the brief specifies and nothing else.',
                 ]),
-                'tools' => ['describe_connectors', 'describe_kind', 'describe_goldens', 'describe_lanes'],
+                'tools' => [
+                    // The lab's own four — lanes, goldens, and a connector kind's
+                    // config schema, which its PHP kind does not carry.
+                    'describe_connectors', 'describe_kind', 'describe_goldens', 'describe_lanes',
+                    // fancy-flow-mcp's six, exactly those it declares #[IsReadOnly].
+                    // Listed EXPLICITLY rather than derived, so the test comparing
+                    // this list with the catalogue and the registry has something to
+                    // catch: a tool declared and never registered, or the reverse.
+                    // run_workflow and delete_workflow are deliberately absent —
+                    // one executes a graph, one destroys it.
+                    'list_node_kinds', 'describe_node_kind',
+                    'get_workflow', 'list_workflows', 'validate_workflow', 'export_workflow',
+                ],
                 'skills' => [],
                 'max_steps' => 12,
                 'requires_approval' => [],

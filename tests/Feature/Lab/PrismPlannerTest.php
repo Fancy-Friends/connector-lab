@@ -44,8 +44,11 @@ class PrismPlannerTest extends TestCase
         $mode = $this->app->make(ModeRegistry::class)->resolve('plan');
 
         $this->assertSame(array_keys(Catalogue::tools()), $mode->tools, 'the plan mode offers tools the catalogue does not declare');
-        foreach ($mode->tools as $tool) {
-            $this->assertStringStartsWith('describe_', $tool);
+        // Not a name prefix — the six adopted from fancy-flow-mcp keep their own
+        // names. The assertion that matters is that nothing offered can ACT: no
+        // tool that creates a flow here, and none of the package's nine writes.
+        foreach (['run_workflow', 'delete_workflow', 'create_workflow', 'import_workflow', 'add_node', 'connect_nodes', 'configure_node', 'remove_node', 'remove_edge', 'create_flow', 'accept_proposal'] as $write) {
+            $this->assertNotContains($write, $mode->tools, "{$write} is offered to the planner — it can act");
         }
         $this->assertSame([], $mode->requiresApproval, 'nothing should need approval — nothing offered can act');
         $this->assertNotSame('', trim($mode->systemPrompt));
@@ -59,13 +62,22 @@ class PrismPlannerTest extends TestCase
 
         $this->assertCount(count(Catalogue::tools()), $resolved, 'a declared tool did not resolve — the model would be told it exists and never be given it');
 
+        // The lab's own four. The six adopted from fancy-flow-mcp take their own
+        // arguments and are exercised, argument by argument, in FlowMcpToolsTest.
+        $own = ['describe_connectors', 'describe_kind', 'describe_goldens', 'describe_lanes'];
+        $seen = 0;
         foreach (DescribeTools::all() as $tool) {
+            if (! in_array($tool->name(), $own, true)) {
+                continue;
+            }
             $answer = $tool->name() === 'describe_kind'
                 ? $tool->handle('@particle-academy/stripe_customer')
                 : $tool->handle();
 
             $this->assertJson((string) $answer, "{$tool->name()} did not answer JSON");
+            $seen++;
         }
+        $this->assertSame(count($own), $seen, 'one of the lab\'s own tools is no longer offered');
     }
 
     public function test_describe_kind_carries_the_config_schema_php_cannot_see(): void
