@@ -31,7 +31,24 @@ use RuntimeException;
  *
  * The reply is JSON, and a reply that is not is REFUSED rather than read as
  * "nothing proposed": an empty list would settle the batch as done, which reads
- * as a considered answer.
+ * as a considered answer. Text-then-parse is the only shape the harness offers
+ * today — it has no structured path; Prism has recorded that as a gap with this
+ * planner as the named consumer — and the refusal stays even if a schema
+ * arrives, because a valid-but-empty document is the same false negative.
+ *
+ * Two bounds, and which layer holds each (from Prism, out of the source):
+ *
+ *  - WITHIN a turn the bound is the mode's `max_steps`, not compaction. Each
+ *    step appends a tool call and its result to what the model sees and nothing
+ *    trims it, so the `describe_*` payloads are kept small on purpose —
+ *    `describe_connectors` is a summary, and detail is per kind on request.
+ *  - BETWEEN turns compaction is moot: one `send()` on a fresh scope has nothing
+ *    stored to compact, so `HARNESS_KEEP_RECENT` is deliberately unset. The scope
+ *    persists, though, so a second `send()` on the same batch key would inherit
+ *    the unbounded default. What prevents that today is the Overseer refusing to
+ *    re-plan a settled row — a guard in OUR job, not the harness. If a pass ever
+ *    becomes multi-turn, set `keep_recent` and bind an `EvictionSink` in the same
+ *    commit.
  */
 final class PrismPlanner implements Planner
 {

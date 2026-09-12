@@ -3,7 +3,15 @@
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          colors="true"
+         failOnRisky="true"
 >
+    <!--
+        failOnRisky: a test that makes no assertions FAILS the run instead of
+        being reported and ignored. The vacuity failure in its purest form — a
+        guard that passes because it asserted nothing — shipped here once:
+        assertions inside a loop over a list that had become empty. PHPUnit
+        flagged it risky, and the flag was advisory. Now it is not.
+    -->
     <testsuites>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>

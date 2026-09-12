@@ -11,6 +11,7 @@ use App\Models\OverseerBatch;
 use App\Models\OverseerProposal;
 use FancyFlow\Laravel\FancyFlowManager;
 use Illuminate\Support\Str;
+use Prism\Harness\Exceptions\SessionLocked;
 use RuntimeException;
 use Throwable;
 
@@ -81,6 +82,13 @@ final class Overseer
             return;
         }
 
+        // A pass OWNS its rows. A worker killed mid-pass leaves the row RUNNING
+        // with the proposals it had stored so far; once the harness's lock TTL
+        // expires a redelivery re-plans it — the right recovery — and without
+        // this it would APPEND a second full set to the half that survived.
+        // Prism's point, verified: the idempotence guard is ours, not the lock's.
+        OverseerProposal::query()->where('batch', $batch->key)->delete();
+
         $spec = Spec::fromArray($batch->spec);
         $batch->update([
             'status' => OverseerBatch::RUNNING,
@@ -125,6 +133,13 @@ final class Overseer
 
                 $covered = [...$covered, ...$proposal->covers];
             }
+        } catch (SessionLocked) {
+            // Someone else has the turn. The harness throws this at once
+            // (`lock_wait: 0`) when a redelivered job finds another worker
+            // mid-turn on the same batch; that worker will settle the row, and
+            // marking it FAILED here would clobber a `done` that is minutes away.
+            // A contended pass and a dead pass deserve different words.
+            return;
         } catch (Throwable $e) {
             $batch->update([
                 'status' => OverseerBatch::FAILED,

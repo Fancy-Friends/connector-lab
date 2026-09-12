@@ -11,6 +11,7 @@ use App\Models\OverseerProposal;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
+use Prism\Harness\Exceptions\SessionLocked;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -134,6 +135,59 @@ class OverseerQueueTest extends TestCase
             ->assertInertia(fn ($page) => $page
                 ->where('batches.0.status', OverseerBatch::QUEUED)
                 ->where('batches.0.key', $batch->key));
+    }
+
+    public function test_a_locked_session_means_someone_else_has_the_turn_not_that_it_died(): void
+    {
+        // The harness throws SessionLocked at once (`lock_wait: 0`) when a
+        // redelivered job finds another worker mid-turn on the same batch. That
+        // is not a failure of the pass — the other worker will settle the row —
+        // and marking it FAILED here would clobber a `done` that is minutes away.
+        $this->app->bind(Planner::class, fn () => new class implements Planner
+        {
+            public function name(): string
+            {
+                return 'contended';
+            }
+
+            public function plan(Spec $spec, OverseerBatch $batch): array
+            {
+                throw SessionLocked::forKey("overseer:{$batch->key}", 0);
+            }
+        });
+
+        $batch = $this->aQueuedBatch();
+
+        (new PlanProposals($batch->id))->handle($this->app->make(Overseer::class));
+
+        $batch->refresh();
+        $this->assertSame(OverseerBatch::RUNNING, $batch->status, 'a contended pass was recorded as dead');
+        $this->assertNull($batch->error);
+        $this->assertSame(0, OverseerProposal::count());
+    }
+
+    public function test_a_replanned_unsettled_batch_replaces_its_stale_proposals(): void
+    {
+        // A worker killed mid-pass leaves the row RUNNING with a partial set of
+        // proposals. After the lock TTL a redelivery re-plans it — which is the
+        // right recovery — and without this it would APPEND a second full set to
+        // the half that survived. A pass owns its rows.
+        $batch = $this->aQueuedBatch();
+        $batch->update(['status' => OverseerBatch::RUNNING]);
+        foreach (['stale one', 'stale two'] as $title) {
+            OverseerProposal::create([
+                'batch' => $batch->key, 'planner' => 'coverage', 'spec' => $batch->spec, 'spec_digest' => $batch->spec_digest,
+                'title' => $title, 'rationale' => 'left by a killed worker', 'graph' => ['version' => 1, 'graph' => ['nodes' => [], 'edges' => []]],
+                'graph_digest' => str_repeat('0', 64), 'covers' => [],
+            ]);
+        }
+
+        (new PlanProposals($batch->id))->handle($this->app->make(Overseer::class));
+
+        $batch->refresh();
+        $this->assertSame(OverseerBatch::DONE, $batch->status);
+        $this->assertSame(0, OverseerProposal::query()->where('title', 'like', 'stale%')->count(), 'stale proposals survived the re-plan');
+        $this->assertSame($batch->proposals()->count(), OverseerProposal::count(), 'proposals exist outside the batch that planned them');
     }
 
     private function aQueuedBatch(): OverseerBatch
