@@ -74,7 +74,20 @@ class OverseerTest extends TestCase
     {
         // The guard's whole point: a proposal that cannot run must not be sitting in
         // the list looking reviewable.
+        //
+        // The count assertion is what stops this passing VACUOUSLY. It did: once the
+        // planner learned to fill a quantity field, nothing was refused, the loop
+        // body stopped executing, and the test made no assertions at all — PHPUnit
+        // flagged it risky and it would otherwise have read as a guard still being
+        // checked. Stored + refused must account for every design, whichever is
+        // empty.
         $batch = $this->app->make(Overseer::class)->propose(Spec::coverEverything());
+
+        $this->assertSame(
+            count(Catalogue::actionKinds()),
+            count($batch->proposals) + count($batch->refused),
+            'a design went missing: it was neither stored nor refused',
+        );
 
         foreach ($batch->refused as $entry) {
             $this->assertFalse(
