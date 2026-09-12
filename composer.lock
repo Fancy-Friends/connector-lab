@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fc260efc68ca31bad95af5ac56af6d0a",
+    "content-hash": "99d5f93df345757392523091e2f3ce9f",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2970,25 +2970,31 @@
         },
         {
             "name": "particle-academy/amazon-ses-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/amazon-ses.git",
-                "reference": "986b37fbc82096890636ebb13e00b530a204bfed"
+                "reference": "ef95cc59d7c99940b0584cb5941de1684e662f75"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/amazon-ses/zipball/986b37fbc82096890636ebb13e00b530a204bfed",
-                "reference": "986b37fbc82096890636ebb13e00b530a204bfed",
+                "url": "https://api.github.com/repos/Fancy-Friends/amazon-ses/zipball/ef95cc59d7c99940b0584cb5941de1684e662f75",
+                "reference": "ef95cc59d7c99940b0584cb5941de1684e662f75",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3006,7 +3012,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Amazon SES for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Amazon SES for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/amazon-ses",
             "keywords": [
                 "amazon_ses",
@@ -3020,29 +3026,35 @@
                 "issues": "https://github.com/Fancy-Friends/amazon-ses/issues",
                 "source": "https://github.com/Fancy-Friends/amazon-ses"
             },
-            "time": "2026-08-25T02:49:03+00:00"
+            "time": "2026-09-11T08:06:28+00:00"
         },
         {
             "name": "particle-academy/buffer-php",
-            "version": "v0.1.0",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/buffer.git",
-                "reference": "d2cd0c0a82723534b4d104722c12ab52fa1bb56f"
+                "reference": "60ba70cedec6ce438a916525b862dcff4782a363"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/buffer/zipball/d2cd0c0a82723534b4d104722c12ab52fa1bb56f",
-                "reference": "d2cd0c0a82723534b4d104722c12ab52fa1bb56f",
+                "url": "https://api.github.com/repos/Fancy-Friends/buffer/zipball/60ba70cedec6ce438a916525b862dcff4782a363",
+                "reference": "60ba70cedec6ce438a916525b862dcff4782a363",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3060,7 +3072,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Buffer for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Buffer for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/buffer",
             "keywords": [
                 "Buffer",
@@ -3074,29 +3086,35 @@
                 "issues": "https://github.com/Fancy-Friends/buffer/issues",
                 "source": "https://github.com/Fancy-Friends/buffer"
             },
-            "time": "2026-08-26T05:02:08+00:00"
+            "time": "2026-09-11T08:06:01+00:00"
         },
         {
             "name": "particle-academy/discord-php",
-            "version": "v0.1.0",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/discord.git",
-                "reference": "059b36daad59f78e6c3f21e44f02e700184cdd1f"
+                "reference": "fde7c455032991652e3f86390884b52e5d2ac200"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/discord/zipball/059b36daad59f78e6c3f21e44f02e700184cdd1f",
-                "reference": "059b36daad59f78e6c3f21e44f02e700184cdd1f",
+                "url": "https://api.github.com/repos/Fancy-Friends/discord/zipball/fde7c455032991652e3f86390884b52e5d2ac200",
+                "reference": "fde7c455032991652e3f86390884b52e5d2ac200",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3114,7 +3132,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Discord for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Discord for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/discord",
             "keywords": [
                 "api",
@@ -3128,29 +3146,35 @@
                 "issues": "https://github.com/Fancy-Friends/discord/issues",
                 "source": "https://github.com/Fancy-Friends/discord"
             },
-            "time": "2026-09-01T03:25:44+00:00"
+            "time": "2026-09-11T08:06:20+00:00"
         },
         {
             "name": "particle-academy/facebook-lead-ads-php",
-            "version": "v0.1.0",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/facebook-lead-ads.git",
-                "reference": "1a920e7456e351770cfe8ab0e0b6da2b02c8252f"
+                "reference": "f571af9e5c192571fb0a0b83031ecc84907342eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/facebook-lead-ads/zipball/1a920e7456e351770cfe8ab0e0b6da2b02c8252f",
-                "reference": "1a920e7456e351770cfe8ab0e0b6da2b02c8252f",
+                "url": "https://api.github.com/repos/Fancy-Friends/facebook-lead-ads/zipball/f571af9e5c192571fb0a0b83031ecc84907342eb",
+                "reference": "f571af9e5c192571fb0a0b83031ecc84907342eb",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3168,7 +3192,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Facebook Lead Ads for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Facebook Lead Ads for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/facebook-lead-ads",
             "keywords": [
                 "api",
@@ -3182,29 +3206,35 @@
                 "issues": "https://github.com/Fancy-Friends/facebook-lead-ads/issues",
                 "source": "https://github.com/Fancy-Friends/facebook-lead-ads"
             },
-            "time": "2026-08-26T05:07:20+00:00"
+            "time": "2026-09-11T08:04:56+00:00"
         },
         {
             "name": "particle-academy/facebook-pages-php",
-            "version": "v0.4.0",
+            "version": "v0.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/facebook-pages.git",
-                "reference": "f4feb9a238666ad95d673d36a25ecfb0191855f3"
+                "reference": "189aa7b71be716944f6b59ed158769fb2fd1849e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/facebook-pages/zipball/f4feb9a238666ad95d673d36a25ecfb0191855f3",
-                "reference": "f4feb9a238666ad95d673d36a25ecfb0191855f3",
+                "url": "https://api.github.com/repos/Fancy-Friends/facebook-pages/zipball/189aa7b71be716944f6b59ed158769fb2fd1849e",
+                "reference": "189aa7b71be716944f6b59ed158769fb2fd1849e",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3222,7 +3252,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Facebook Pages for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Facebook Pages for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/facebook-pages",
             "keywords": [
                 "api",
@@ -3236,7 +3266,7 @@
                 "issues": "https://github.com/Fancy-Friends/facebook-pages/issues",
                 "source": "https://github.com/Fancy-Friends/facebook-pages"
             },
-            "time": "2026-09-04T05:18:05+00:00"
+            "time": "2026-09-11T08:06:06+00:00"
         },
         {
             "name": "particle-academy/fancy-connector-core",
@@ -3300,26 +3330,107 @@
             "time": "2026-08-20T08:00:57+00:00"
         },
         {
-            "name": "particle-academy/gmail-php",
-            "version": "v0.3.1",
+            "name": "particle-academy/fancy-flow-php",
+            "version": "v0.51.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/Fancy-Friends/gmail.git",
-                "reference": "f1c64d6dd1f823291e9a529b9db73972194cdeba"
+                "url": "https://github.com/Particle-Academy/fancy-flow-php.git",
+                "reference": "73b7a2be0f60c34b181df2ec26ea30a6dd697fc9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/gmail/zipball/f1c64d6dd1f823291e9a529b9db73972194cdeba",
-                "reference": "f1c64d6dd1f823291e9a529b9db73972194cdeba",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-flow-php/zipball/73b7a2be0f60c34b181df2ec26ea30a6dd697fc9",
+                "reference": "73b7a2be0f60c34b181df2ec26ea30a6dd697fc9",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "laravel/ai": "^0.9",
+                "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+                "particle-academy/fancy-conformance": "^0.20.0",
+                "particle-academy/prism": ">=0.114 <1.0",
+                "pestphp/pest": "^2.0|^3.0|^4.0",
+                "phpunit/phpunit": "^10.0|^11.0|^12.0"
+            },
+            "suggest": {
+                "illuminate/support": "Enables the optional Laravel layer — service provider, facade, queued durable runs, #[FlowNode] discovery, Artisan, and RunEvent → Laravel events. Compatible with 10.x through 13.x. The framework-free core (Workflow, FlowRunner, registries, the 26 built-ins) needs no framework.",
+                "laravel/ai": "Makes the `llm_branch` node work with zero glue — auto-detected and wired through the shipped laravel/ai adapter (structured output constrained to the declared routes).",
+                "particle-academy/prism": "Makes the `llm_branch` node work with zero glue — auto-detected and wired through the shipped Prism adapter (structured output constrained to the declared routes). Particle Academy’s maintained fork of prism-php/prism, carrying the same Prism\\Prism\\ namespace — do not install both."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "FancyFlow": "FancyFlow\\Laravel\\Facades\\FancyFlow"
+                    },
+                    "providers": [
+                        "FancyFlow\\Laravel\\FancyFlowServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "FancyFlow\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Particle Academy",
+                    "homepage": "https://github.com/Particle-Academy"
+                }
+            ],
+            "description": "PHP runtime for fancy-flow workflow graphs — the framework-free twin of @particle-academy/fancy-flow's engine. Same WorkflowSchema JSON in, same outputs out; author in <FlowEditor>, run on PHP.",
+            "homepage": "https://github.com/Particle-Academy/fancy-flow-php",
+            "keywords": [
+                "DAG",
+                "agentic",
+                "ai",
+                "automation",
+                "fancy-flow",
+                "flow",
+                "orchestration",
+                "particle-academy",
+                "workflow"
+            ],
+            "support": {
+                "issues": "https://github.com/Particle-Academy/fancy-flow-php/issues",
+                "source": "https://github.com/Particle-Academy/fancy-flow-php"
+            },
+            "time": "2026-09-06T03:18:57+00:00"
+        },
+        {
+            "name": "particle-academy/gmail-php",
+            "version": "v0.3.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Fancy-Friends/gmail.git",
+                "reference": "368494be029c3be2816f151da3285dec96046c06"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Fancy-Friends/gmail/zipball/368494be029c3be2816f151da3285dec96046c06",
+                "reference": "368494be029c3be2816f151da3285dec96046c06",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3337,7 +3448,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Gmail for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Gmail for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/gmail",
             "keywords": [
                 "api",
@@ -3351,29 +3462,35 @@
                 "issues": "https://github.com/Fancy-Friends/gmail/issues",
                 "source": "https://github.com/Fancy-Friends/gmail"
             },
-            "time": "2026-08-25T02:49:20+00:00"
+            "time": "2026-09-11T08:05:28+00:00"
         },
         {
             "name": "particle-academy/google-ads-php",
-            "version": "v0.1.0",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-ads.git",
-                "reference": "c969f5666a44fb15fbf60849d036262e5161a411"
+                "reference": "6b4e368a9fac8bd8bfc2adffc6d7dd3c2dda8454"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-ads/zipball/c969f5666a44fb15fbf60849d036262e5161a411",
-                "reference": "c969f5666a44fb15fbf60849d036262e5161a411",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-ads/zipball/6b4e368a9fac8bd8bfc2adffc6d7dd3c2dda8454",
+                "reference": "6b4e368a9fac8bd8bfc2adffc6d7dd3c2dda8454",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3391,7 +3508,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Google Ads for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Google Ads for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/google-ads",
             "keywords": [
                 "api",
@@ -3405,29 +3522,35 @@
                 "issues": "https://github.com/Fancy-Friends/google-ads/issues",
                 "source": "https://github.com/Fancy-Friends/google-ads"
             },
-            "time": "2026-08-26T07:07:07+00:00"
+            "time": "2026-09-11T08:05:01+00:00"
         },
         {
             "name": "particle-academy/google-analytics-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-analytics.git",
-                "reference": "747b1f51f8e4f74f7db1abf6d3ed416d761f2f19"
+                "reference": "f614c6400978a2766c72db6c67948c5b69e12cd6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-analytics/zipball/747b1f51f8e4f74f7db1abf6d3ed416d761f2f19",
-                "reference": "747b1f51f8e4f74f7db1abf6d3ed416d761f2f19",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-analytics/zipball/f614c6400978a2766c72db6c67948c5b69e12cd6",
+                "reference": "f614c6400978a2766c72db6c67948c5b69e12cd6",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3445,7 +3568,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Google Analytics for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Google Analytics for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/google-analytics",
             "keywords": [
                 "analytics",
@@ -3459,29 +3582,35 @@
                 "issues": "https://github.com/Fancy-Friends/google-analytics/issues",
                 "source": "https://github.com/Fancy-Friends/google-analytics"
             },
-            "time": "2026-08-25T02:49:24+00:00"
+            "time": "2026-09-11T08:05:47+00:00"
         },
         {
             "name": "particle-academy/google-docs-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-docs.git",
-                "reference": "b1dad2c06a65dcbdb41e9079c8c634e70eff02c9"
+                "reference": "ecee072c1670c1ed83d9a907aca1d8c97d7ec4ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-docs/zipball/b1dad2c06a65dcbdb41e9079c8c634e70eff02c9",
-                "reference": "b1dad2c06a65dcbdb41e9079c8c634e70eff02c9",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-docs/zipball/ecee072c1670c1ed83d9a907aca1d8c97d7ec4ce",
+                "reference": "ecee072c1670c1ed83d9a907aca1d8c97d7ec4ce",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3499,7 +3628,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Google Docs for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Google Docs for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/google-docs",
             "keywords": [
                 "api",
@@ -3513,29 +3642,35 @@
                 "issues": "https://github.com/Fancy-Friends/google-docs/issues",
                 "source": "https://github.com/Fancy-Friends/google-docs"
             },
-            "time": "2026-08-25T02:49:29+00:00"
+            "time": "2026-09-11T08:05:14+00:00"
         },
         {
             "name": "particle-academy/google-drive-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-drive.git",
-                "reference": "ea3f6f9835acdac053868a01455ce0a63beb84e2"
+                "reference": "5a1c74b91813a639649915f5e42aea95c64db090"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-drive/zipball/ea3f6f9835acdac053868a01455ce0a63beb84e2",
-                "reference": "ea3f6f9835acdac053868a01455ce0a63beb84e2",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-drive/zipball/5a1c74b91813a639649915f5e42aea95c64db090",
+                "reference": "5a1c74b91813a639649915f5e42aea95c64db090",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3553,7 +3688,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Google Drive for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Google Drive for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/google-drive",
             "keywords": [
                 "api",
@@ -3567,29 +3702,35 @@
                 "issues": "https://github.com/Fancy-Friends/google-drive/issues",
                 "source": "https://github.com/Fancy-Friends/google-drive"
             },
-            "time": "2026-08-25T02:49:38+00:00"
+            "time": "2026-09-11T08:05:33+00:00"
         },
         {
             "name": "particle-academy/google-sheets-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-sheets.git",
-                "reference": "1237bcfc0615c2628e4e64230e72a6a3409a89d4"
+                "reference": "6540e88efc151846e072adb4cf3e7d536296bad3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-sheets/zipball/1237bcfc0615c2628e4e64230e72a6a3409a89d4",
-                "reference": "1237bcfc0615c2628e4e64230e72a6a3409a89d4",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-sheets/zipball/6540e88efc151846e072adb4cf3e7d536296bad3",
+                "reference": "6540e88efc151846e072adb4cf3e7d536296bad3",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3607,7 +3748,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Google Sheets for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Google Sheets for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/google-sheets",
             "keywords": [
                 "api",
@@ -3621,29 +3762,35 @@
                 "issues": "https://github.com/Fancy-Friends/google-sheets/issues",
                 "source": "https://github.com/Fancy-Friends/google-sheets"
             },
-            "time": "2026-08-25T02:49:16+00:00"
+            "time": "2026-09-11T08:06:15+00:00"
         },
         {
             "name": "particle-academy/google-slides-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-slides.git",
-                "reference": "b4f4228d6cac12f7273d26d87abca49b45711564"
+                "reference": "0007761c5db01afe5eac2618284ae8511849961a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-slides/zipball/b4f4228d6cac12f7273d26d87abca49b45711564",
-                "reference": "b4f4228d6cac12f7273d26d87abca49b45711564",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-slides/zipball/0007761c5db01afe5eac2618284ae8511849961a",
+                "reference": "0007761c5db01afe5eac2618284ae8511849961a",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3661,7 +3808,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Google Slides for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Google Slides for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/google-slides",
             "keywords": [
                 "api",
@@ -3675,29 +3822,35 @@
                 "issues": "https://github.com/Fancy-Friends/google-slides/issues",
                 "source": "https://github.com/Fancy-Friends/google-slides"
             },
-            "time": "2026-08-25T02:49:34+00:00"
+            "time": "2026-09-11T08:05:19+00:00"
         },
         {
             "name": "particle-academy/hubspot-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/hubspot.git",
-                "reference": "add0ff9e0c0a0d0000c763c0d94fffe6a068bb71"
+                "reference": "a345f590b2c8d60b2409cd1ac7f458d3d1d2bab0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/hubspot/zipball/add0ff9e0c0a0d0000c763c0d94fffe6a068bb71",
-                "reference": "add0ff9e0c0a0d0000c763c0d94fffe6a068bb71",
+                "url": "https://api.github.com/repos/Fancy-Friends/hubspot/zipball/a345f590b2c8d60b2409cd1ac7f458d3d1d2bab0",
+                "reference": "a345f590b2c8d60b2409cd1ac7f458d3d1d2bab0",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3715,7 +3868,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "HubSpot for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "HubSpot for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/hubspot",
             "keywords": [
                 "api",
@@ -3729,29 +3882,35 @@
                 "issues": "https://github.com/Fancy-Friends/hubspot/issues",
                 "source": "https://github.com/Fancy-Friends/hubspot"
             },
-            "time": "2026-08-25T02:48:59+00:00"
+            "time": "2026-09-11T08:05:10+00:00"
         },
         {
             "name": "particle-academy/instagram-business-php",
-            "version": "v0.1.0",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/instagram-business.git",
-                "reference": "449f4985425c597ee4dccbb56bd4bbafd57b331e"
+                "reference": "0d896fa1e9dd6a23851f53b75d6206e69f61b099"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/instagram-business/zipball/449f4985425c597ee4dccbb56bd4bbafd57b331e",
-                "reference": "449f4985425c597ee4dccbb56bd4bbafd57b331e",
+                "url": "https://api.github.com/repos/Fancy-Friends/instagram-business/zipball/0d896fa1e9dd6a23851f53b75d6206e69f61b099",
+                "reference": "0d896fa1e9dd6a23851f53b75d6206e69f61b099",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3769,7 +3928,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Instagram for Business for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Instagram for Business for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/instagram-business",
             "keywords": [
                 "api",
@@ -3783,29 +3942,35 @@
                 "issues": "https://github.com/Fancy-Friends/instagram-business/issues",
                 "source": "https://github.com/Fancy-Friends/instagram-business"
             },
-            "time": "2026-08-26T05:09:49+00:00"
+            "time": "2026-09-11T08:06:11+00:00"
         },
         {
             "name": "particle-academy/linkedin-ads-php",
-            "version": "v0.1.0",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/linkedin-ads.git",
-                "reference": "518620afc1718c0d949dac3e7ad7e6a85bc51da3"
+                "reference": "e97581f81b0e5258ca54dc0da6e4fb6a23c8ca01"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/linkedin-ads/zipball/518620afc1718c0d949dac3e7ad7e6a85bc51da3",
-                "reference": "518620afc1718c0d949dac3e7ad7e6a85bc51da3",
+                "url": "https://api.github.com/repos/Fancy-Friends/linkedin-ads/zipball/e97581f81b0e5258ca54dc0da6e4fb6a23c8ca01",
+                "reference": "e97581f81b0e5258ca54dc0da6e4fb6a23c8ca01",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3823,7 +3988,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "LinkedIn Ads for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "LinkedIn Ads for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/linkedin-ads",
             "keywords": [
                 "api",
@@ -3837,29 +4002,35 @@
                 "issues": "https://github.com/Fancy-Friends/linkedin-ads/issues",
                 "source": "https://github.com/Fancy-Friends/linkedin-ads"
             },
-            "time": "2026-08-25T02:31:19+00:00"
+            "time": "2026-09-11T08:05:05+00:00"
         },
         {
             "name": "particle-academy/monday-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/monday.git",
-                "reference": "a1bf31dcc1165c42297ee514b8ee2c5324aa13cc"
+                "reference": "dfa0608052b760f838357e59feaacfbb9f5ac9f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/monday/zipball/a1bf31dcc1165c42297ee514b8ee2c5324aa13cc",
-                "reference": "a1bf31dcc1165c42297ee514b8ee2c5324aa13cc",
+                "url": "https://api.github.com/repos/Fancy-Friends/monday/zipball/dfa0608052b760f838357e59feaacfbb9f5ac9f9",
+                "reference": "dfa0608052b760f838357e59feaacfbb9f5ac9f9",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3877,7 +4048,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "monday.com for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "monday.com for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/monday",
             "keywords": [
                 "api",
@@ -3891,29 +4062,35 @@
                 "issues": "https://github.com/Fancy-Friends/monday/issues",
                 "source": "https://github.com/Fancy-Friends/monday"
             },
-            "time": "2026-08-25T02:49:11+00:00"
+            "time": "2026-09-11T08:05:52+00:00"
         },
         {
             "name": "particle-academy/notion-php",
-            "version": "v0.1.0",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/notion.git",
-                "reference": "afcffd4323e1a0b4eca91b42840c3308608d1e2e"
+                "reference": "b2ca29df83026945aad380492dfadc26bb85610f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/notion/zipball/afcffd4323e1a0b4eca91b42840c3308608d1e2e",
-                "reference": "afcffd4323e1a0b4eca91b42840c3308608d1e2e",
+                "url": "https://api.github.com/repos/Fancy-Friends/notion/zipball/b2ca29df83026945aad380492dfadc26bb85610f",
+                "reference": "b2ca29df83026945aad380492dfadc26bb85610f",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3931,7 +4108,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Notion for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Notion for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/notion",
             "keywords": [
                 "api",
@@ -3945,29 +4122,35 @@
                 "issues": "https://github.com/Fancy-Friends/notion/issues",
                 "source": "https://github.com/Fancy-Friends/notion"
             },
-            "time": "2026-08-31T17:07:08+00:00"
+            "time": "2026-09-11T08:05:23+00:00"
         },
         {
             "name": "particle-academy/resend-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/resend.git",
-                "reference": "57e2e1318d0e75bea5b8ef907029ca3a6eb9bbe9"
+                "reference": "26cbbc163fd35c859baf0c5d873f9171f06f0377"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/resend/zipball/57e2e1318d0e75bea5b8ef907029ca3a6eb9bbe9",
-                "reference": "57e2e1318d0e75bea5b8ef907029ca3a6eb9bbe9",
+                "url": "https://api.github.com/repos/Fancy-Friends/resend/zipball/26cbbc163fd35c859baf0c5d873f9171f06f0377",
+                "reference": "26cbbc163fd35c859baf0c5d873f9171f06f0377",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -3985,7 +4168,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Resend for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Resend for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/resend",
             "keywords": [
                 "api",
@@ -3999,29 +4182,35 @@
                 "issues": "https://github.com/Fancy-Friends/resend/issues",
                 "source": "https://github.com/Fancy-Friends/resend"
             },
-            "time": "2026-08-25T02:48:48+00:00"
+            "time": "2026-09-11T08:06:37+00:00"
         },
         {
             "name": "particle-academy/slack-php",
-            "version": "v0.1.0",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/slack.git",
-                "reference": "c58f20968474660fa0003e470bebc4111a95fa37"
+                "reference": "206806c6729766a39267cfdcf3093b0bb5beaa04"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/slack/zipball/c58f20968474660fa0003e470bebc4111a95fa37",
-                "reference": "c58f20968474660fa0003e470bebc4111a95fa37",
+                "url": "https://api.github.com/repos/Fancy-Friends/slack/zipball/206806c6729766a39267cfdcf3093b0bb5beaa04",
+                "reference": "206806c6729766a39267cfdcf3093b0bb5beaa04",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -4039,7 +4228,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Slack for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Slack for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/slack",
             "keywords": [
                 "api",
@@ -4053,29 +4242,35 @@
                 "issues": "https://github.com/Fancy-Friends/slack/issues",
                 "source": "https://github.com/Fancy-Friends/slack"
             },
-            "time": "2026-08-26T09:07:07+00:00"
+            "time": "2026-09-11T08:06:24+00:00"
         },
         {
             "name": "particle-academy/square-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/square.git",
-                "reference": "b72c2b923f50039b6e131a66d662707489a0f623"
+                "reference": "7e6f82dfabdd37f2911601b0a361511cd62e12c1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/square/zipball/b72c2b923f50039b6e131a66d662707489a0f623",
-                "reference": "b72c2b923f50039b6e131a66d662707489a0f623",
+                "url": "https://api.github.com/repos/Fancy-Friends/square/zipball/7e6f82dfabdd37f2911601b0a361511cd62e12c1",
+                "reference": "7e6f82dfabdd37f2911601b0a361511cd62e12c1",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -4093,7 +4288,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Square for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Square for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/square",
             "keywords": [
                 "api",
@@ -4107,29 +4302,35 @@
                 "issues": "https://github.com/Fancy-Friends/square/issues",
                 "source": "https://github.com/Fancy-Friends/square"
             },
-            "time": "2026-08-25T02:49:07+00:00"
+            "time": "2026-09-11T08:05:37+00:00"
         },
         {
             "name": "particle-academy/stripe-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/stripe.git",
-                "reference": "f11faceedfcf319dde8357b7921b63e3c1240597"
+                "reference": "5f28b105b19acfe17c7037ced88e95e02b560b10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/stripe/zipball/f11faceedfcf319dde8357b7921b63e3c1240597",
-                "reference": "f11faceedfcf319dde8357b7921b63e3c1240597",
+                "url": "https://api.github.com/repos/Fancy-Friends/stripe/zipball/5f28b105b19acfe17c7037ced88e95e02b560b10",
+                "reference": "5f28b105b19acfe17c7037ced88e95e02b560b10",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -4147,7 +4348,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Stripe for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Stripe for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/stripe",
             "keywords": [
                 "api",
@@ -4161,29 +4362,35 @@
                 "issues": "https://github.com/Fancy-Friends/stripe/issues",
                 "source": "https://github.com/Fancy-Friends/stripe"
             },
-            "time": "2026-08-25T02:48:42+00:00"
+            "time": "2026-09-11T08:05:42+00:00"
         },
         {
             "name": "particle-academy/telegram-php",
-            "version": "v0.3.1",
+            "version": "v0.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/telegram.git",
-                "reference": "8db10544ad818c7985a4cc1161f5e81841decf25"
+                "reference": "91733d52d54b8b9e841273797aacd5b908fa6dde"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/telegram/zipball/8db10544ad818c7985a4cc1161f5e81841decf25",
-                "reference": "8db10544ad818c7985a4cc1161f5e81841decf25",
+                "url": "https://api.github.com/repos/Fancy-Friends/telegram/zipball/91733d52d54b8b9e841273797aacd5b908fa6dde",
+                "reference": "91733d52d54b8b9e841273797aacd5b908fa6dde",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -4201,7 +4408,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Telegram for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "Telegram for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/telegram",
             "keywords": [
                 "api",
@@ -4215,29 +4422,35 @@
                 "issues": "https://github.com/Fancy-Friends/telegram/issues",
                 "source": "https://github.com/Fancy-Friends/telegram"
             },
-            "time": "2026-08-25T02:48:54+00:00"
+            "time": "2026-09-11T08:05:56+00:00"
         },
         {
             "name": "particle-academy/youtube-php",
-            "version": "v0.2.1",
+            "version": "v0.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/youtube.git",
-                "reference": "5075a964ce82ef3d245cda042ecff02c1eb56466"
+                "reference": "999153bbd7d6762ded43fdd607c15de06b70dfbb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/youtube/zipball/5075a964ce82ef3d245cda042ecff02c1eb56466",
-                "reference": "5075a964ce82ef3d245cda042ecff02c1eb56466",
+                "url": "https://api.github.com/repos/Fancy-Friends/youtube/zipball/999153bbd7d6762ded43fdd607c15de06b70dfbb",
+                "reference": "999153bbd7d6762ded43fdd607c15de06b70dfbb",
                 "shasum": ""
             },
             "require": {
                 "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
                 "php": "^8.4"
             },
+            "conflict": {
+                "particle-academy/fancy-flow-php": "<0.51.0 || >=2.0"
+            },
             "require-dev": {
                 "laravel/pint": "^1.26",
                 "pestphp/pest": "^3.0|^4.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": ">=0.51.0 <2.0 — runs this connector's nodes on a fancy-flow-php host (src/Flow/). Everything outside Flow\\ works without it."
             },
             "type": "library",
             "autoload": {
@@ -4255,7 +4468,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "YouTube for PHP — the service descriptor, its faker, its webhook verification, and one class per operation. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
+            "description": "YouTube for PHP — the service descriptor, its faker, its webhook verification, one class per operation, and a fancy-flow-php executor per node. Plain HTTP on particle-academy/fancy-connector-core; no vendor SDK.",
             "homepage": "https://github.com/Fancy-Friends/youtube",
             "keywords": [
                 "api",
@@ -4269,7 +4482,7 @@
                 "issues": "https://github.com/Fancy-Friends/youtube/issues",
                 "source": "https://github.com/Fancy-Friends/youtube"
             },
-            "time": "2026-08-25T02:49:46+00:00"
+            "time": "2026-09-11T08:06:33+00:00"
         },
         {
             "name": "phpdocumentor/reflection-common",
