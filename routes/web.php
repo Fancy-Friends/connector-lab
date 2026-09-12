@@ -50,6 +50,7 @@ Route::get('lanes', [LaneController::class, 'index'])->name('lanes.index');
 */
 Route::get('overseer', [OverseerController::class, 'index'])->name('overseer.index');
 Route::post('overseer/plan', [OverseerController::class, 'plan'])->name('overseer.plan');
+Route::post('overseer/brief', [OverseerController::class, 'brief'])->name('overseer.brief');
 Route::post('overseer/proposals/{proposal}/accept', [OverseerController::class, 'accept'])->name('overseer.accept');
 Route::post('overseer/proposals/{proposal}/reject', [OverseerController::class, 'reject'])->name('overseer.reject');
 

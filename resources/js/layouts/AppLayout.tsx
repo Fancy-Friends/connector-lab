@@ -1,3 +1,4 @@
+import { OverseerCompanion } from '../components/OverseerCompanion';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { cn } from '@particle-academy/react-fancy';
@@ -60,7 +61,11 @@ export function AppLayout({ title, children }: { title?: string; children: React
                     <ThemeToggle />
                 </div>
             </header>
-            <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">{children}</main>
+            {/* pb-28 reserves the space the Overseer trigger floats in. Without it
+                the pill covers the last control on a long page — visible enough to
+                look present, not clickable. */}
+            <main className="mx-auto w-full max-w-6xl flex-1 px-6 pb-28 pt-10">{children}</main>
+            <OverseerCompanion />
         </div>
     );
 }

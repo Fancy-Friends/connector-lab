@@ -14,6 +14,7 @@ use FancyFlow\Laravel\Models\Workflow;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -107,6 +108,38 @@ final class OverseerController extends Controller
         PlanProposals::dispatch($batch->id);
 
         return back()->with('status', 'Planning pass queued. The page refreshes as it runs.');
+    }
+
+    /**
+     * A brief typed into the companion becomes a queued pass.
+     *
+     * The intent is the person's words; the kinds are what they `@`-mentioned.
+     * A kind this host has not installed is REFUSED here, where they can see it,
+     * rather than dropped: a brief that silently came back covering everything
+     * reads as the planner ignoring the person. The mode is not theirs to set.
+     */
+    public function brief(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'brief' => ['required', 'string', 'min:3', 'max:2000'],
+            'kinds' => ['nullable', 'array', 'max:50'],
+            'kinds.*' => ['string', Rule::in(Catalogue::actionKinds())],
+        ], [
+            'kinds.*.in' => 'The :attribute is not a connector kind this host can run.',
+        ]);
+
+        $spec = Spec::for($validated['brief'], $validated['kinds'] ?? []);
+
+        $batch = OverseerBatch::create([
+            'key' => (string) Str::ulid(),
+            'planner' => $this->planner->name(),
+            'spec' => $spec->toArray(),
+            'spec_digest' => $spec->digest(),
+        ]);
+
+        PlanProposals::dispatch($batch->id);
+
+        return back()->with('status', 'Brief queued. The Overseer will propose; you decide.');
     }
 
     public function accept(OverseerProposal $proposal): RedirectResponse

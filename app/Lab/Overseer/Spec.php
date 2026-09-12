@@ -65,6 +65,27 @@ final class Spec
         );
     }
 
+    /**
+     * A brief a PERSON typed, as a Spec.
+     *
+     * The intent is their words; the kinds are what they `@`-mentioned, or
+     * nothing, which means every action kind. The mode is NOT theirs to set —
+     * "run this against the live account" typed into a composer still yields a
+     * fake-mode brief, because a real estate is chosen on a flow by a person
+     * looking at it, never by a sentence a planner will act on.
+     *
+     * @param  list<string>  $kinds
+     */
+    public static function for(string $intent, array $kinds = []): self
+    {
+        return new self(
+            intent: trim($intent),
+            kinds: array_values(array_unique(array_filter($kinds, 'is_string'))),
+            mode: 'fake',
+            lanes: ['php', 'node', 'python'],
+        );
+    }
+
     /** @param list<string> $kinds */
     public function only(array $kinds): self
     {

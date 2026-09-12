@@ -2,6 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Lab\Overseer\Catalogue;
+use App\Models\OverseerBatch;
+use App\Models\OverseerProposal;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -57,6 +60,43 @@ class HandleInertiaRequests extends Middleware
             // shares it, and shows once even then. Both mistakes were made and
             // both are fixed by not flashing findings at all.
             'status' => fn () => $request->session()->get('status'),
+            // The Overseer, on EVERY page. A companion rather than a destination:
+            // the moment somebody wants a sharper trial is the moment they are
+            // reading a verdict, and a navigation costs them the thing they were
+            // reacting to. The layout mounts a trigger and a flyout from this;
+            // OverseerBriefTest asserts every lab page carries it, because
+            // "remember to mount it" holds until someone adds a page.
+            'overseer' => fn (): array => [
+                'mode' => 'plan',
+                'planner' => (string) config('lab.planner', 'coverage'),
+                'awaitingReview' => OverseerProposal::query()->where('status', OverseerProposal::PROPOSED)->count(),
+                'inFlight' => OverseerBatch::query()
+                    ->whereIn('status', [OverseerBatch::QUEUED, OverseerBatch::RUNNING])
+                    ->exists(),
+                'latest' => (function (): ?array {
+                    $batch = OverseerBatch::query()->withCount('proposals')->latest('id')->first();
+
+                    return $batch === null ? null : [
+                        'key' => $batch->key,
+                        'status' => $batch->status,
+                        'planner' => $batch->planner,
+                        'proposals' => $batch->proposals_count,
+                        'refused' => count($batch->refused ?? []),
+                        'error' => $batch->error,
+                        'intent' => (string) ($batch->spec['intent'] ?? ''),
+                    ];
+                })(),
+                // What a brief can `@`-mention: exactly the action kinds this host
+                // can run, so the picker offers nothing a pass would then refuse.
+                'mentions' => array_values(array_map(
+                    static fn (array $item): array => [
+                        'id' => $item['kind'],
+                        'name' => $item['serviceTitle'].' — '.$item['title'],
+                        'kind' => 'connector',
+                    ],
+                    array_filter(Catalogue::describeConnectors(), static fn (array $item): bool => $item['role'] === 'action'),
+                )),
+            ],
         ];
     }
 }
