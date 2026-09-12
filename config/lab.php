@@ -20,4 +20,24 @@ return [
 
     'index_url' => env('LAB_INDEX_URL', 'https://ui.particle.academy/r/connectors/index.json'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | The Overseer's planner
+    |--------------------------------------------------------------------------
+    |
+    | `coverage` is deterministic and needs no model: one runnable workflow per
+    | connector action, derived from the index. `prism` runs on the Prism
+    | harness and answers the questions coverage cannot — a flow across two
+    | providers, a graph shaped to reproduce a reported failure. Both are bound
+    | through the same seam under the same guards, so switching changes what is
+    | PROPOSED and nothing about what is allowed.
+    |
+    | `prism` needs the harness configured (config/prism-harness.php — provider
+    | and model come from HARNESS_PROVIDER / HARNESS_MODEL) and Prism's standard
+    | key for that provider, e.g. ANTHROPIC_API_KEY. Neither is invented here.
+    |
+    */
+
+    'planner' => env('LAB_PLANNER', 'coverage'),
+
 ];

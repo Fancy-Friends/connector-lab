@@ -7,10 +7,13 @@ use App\Lab\Lanes\NodeLane;
 use App\Lab\Lanes\PhpLane;
 use App\Lab\Lanes\PythonLane;
 use App\Lab\Overseer\CoveragePlanner;
+use App\Lab\Overseer\DescribeTools;
 use App\Lab\Overseer\KindSchemas;
 use App\Lab\Overseer\Planner;
+use App\Lab\Overseer\PrismPlanner;
 use FancyFlow\Laravel\FancyFlowManager;
 use Illuminate\Support\ServiceProvider;
+use Prism\Harness\Tools\ToolRegistry;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,12 +35,16 @@ class AppServiceProvider extends ServiceProvider
 
         // The Overseer's planner, bound in ONE place.
         //
-        // `CoveragePlanner` is deterministic and needs no model. An LLM-backed
-        // planner replaces this binding and nothing else: every guard — propose
-        // only, fake mode, strict import, the frozen spec — lives in the Overseer
-        // and applies to whatever is bound here, so a planner that can argue
-        // cannot argue its way past them.
-        $this->app->bind(Planner::class, CoveragePlanner::class);
+        // `CoveragePlanner` is deterministic and needs no model; `PrismPlanner`
+        // runs on the Prism harness and is opted into with `LAB_PLANNER=prism`.
+        // Nothing else changes between them: every guard — propose only, fake
+        // mode, strict import, must actually run, the frozen spec — lives in the
+        // Overseer and applies to whatever is bound here, so a planner that can
+        // argue cannot argue its way past them.
+        $this->app->bind(Planner::class, fn ($app): Planner => match (config('lab.planner', 'coverage')) {
+            'prism' => $app->make(PrismPlanner::class),
+            default => $app->make(CoveragePlanner::class),
+        });
 
         // Generated data, loaded once: what each kind REQUIRES configured, which
         // only the TypeScript `-ui` packages know.
@@ -49,6 +56,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // The Overseer's read-only tools, offered to the harness by name. The
+        // `plan` mode in config/prism-harness.php lists the same four names as
+        // its ceiling; a test asserts both equal Catalogue::tools().
+        $this->app->make(ToolRegistry::class)->registerMany(DescribeTools::all());
     }
 }

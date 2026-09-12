@@ -95,7 +95,7 @@ final class Overseer
         $refused = [];
 
         try {
-            foreach ($this->planner->plan($spec) as $proposal) {
+            foreach ($this->planner->plan($spec, $batch) as $proposal) {
                 // REFUSED, and the batch carries on.
                 //
                 // Throwing aborted the whole pass on the first stubborn connector,

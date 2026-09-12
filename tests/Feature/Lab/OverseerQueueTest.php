@@ -76,7 +76,7 @@ class OverseerQueueTest extends TestCase
                 return 'broken';
             }
 
-            public function plan(Spec $spec): array
+            public function plan(Spec $spec, OverseerBatch $batch): array
             {
                 throw new RuntimeException('the model is on fire');
             }

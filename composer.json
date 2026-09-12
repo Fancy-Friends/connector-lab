@@ -36,6 +36,7 @@
         "particle-academy/linkedin-ads-php": "0.1.2",
         "particle-academy/monday-php": "0.3.3",
         "particle-academy/notion-php": "0.1.2",
+        "particle-academy/prism-harness": "^0.8.2",
         "particle-academy/resend-php": "0.3.3",
         "particle-academy/slack-php": "0.1.2",
         "particle-academy/square-php": "0.3.3",

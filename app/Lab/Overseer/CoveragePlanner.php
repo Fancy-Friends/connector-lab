@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lab\Overseer;
 
 use App\Lab\Lanes\LaneRegistry;
+use App\Models\OverseerBatch;
 
 /**
  * The default planner: one runnable workflow per connector action.
@@ -42,7 +43,7 @@ final class CoveragePlanner implements Planner
         return 'coverage';
     }
 
-    public function plan(Spec $spec): array
+    public function plan(Spec $spec, OverseerBatch $batch): array
     {
         $proposals = [];
 

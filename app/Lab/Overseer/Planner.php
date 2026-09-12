@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Lab\Overseer;
 
+use App\Models\OverseerBatch;
+
 /**
  * How the Overseer decides what to propose.
  *
@@ -26,7 +28,11 @@ interface Planner
     /**
      * Design the workflows this brief asks for.
      *
+     * The batch is passed so a model-backed planner can scope its session to
+     * THIS pass — one fresh scope per run, never a thread that replays every
+     * earlier pass into the next. A deterministic planner ignores it.
+     *
      * @return list<Proposal>
      */
-    public function plan(Spec $spec): array;
+    public function plan(Spec $spec, OverseerBatch $batch): array;
 }
