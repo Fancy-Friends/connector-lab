@@ -36,8 +36,14 @@ async function main() {
   const { registerNodeKind } = await import("@particle-academy/fancy-flow/registry");
   const { importWorkflow } = await import("@particle-academy/fancy-flow/schema");
 
-  // The connector kinds, from whatever is installed.
-  const executors = { ...builtinExecutors() };
+  // The connector kinds, from whatever is installed. The builtins need no entry
+  // here: since 0.69.0 the engine ships executors for its deps-free kinds
+  // (`manual_trigger`, `output`, `log`, `variable`, `switch_case`), ported from
+  // the PHP twin line for line, and `pickExecutor` falls back to them when the
+  // host registry has nothing. The two one-liners this lane used to carry were
+  // the LAB's implementation on this lane and the ENGINE's on PHP — a parity
+  // suite comparing an engine with itself on one side and with us on the other.
+  const executors = {};
   for (const pkg of installedConnectorPackages()) {
     let flow;
     try {
@@ -104,39 +110,6 @@ function engineVersion() {
   } catch {
     return null;
   }
-}
-
-/**
- * The builtin executors, supplied by the HOST — which on this engine is us.
- *
- * An asymmetry between the twins, and worth knowing about rather than papering
- * over: `fancy-flow-php` SHIPS executors for its 22 builtins
- * (`Builtin::executors()`), while the TypeScript engine ships the kinds and
- * leaves every executor to the host. Reasonable for a library that runs in a
- * browser — `wait` and `webhook_out` need host decisions — but it means these
- * two functions are the LAB's implementation on this lane and the ENGINE's on
- * the PHP one.
- *
- * So they are kept to the minimum the parity graphs need, and each mirrors its
- * PHP counterpart line for line:
- *
- *   ManualTriggerExecutor::execute  →  return $ctx->inputs;
- *   OutputExecutor::execute         →  return $ctx->input('in', $ctx->inputs);
- *
- * If a parity run ever disagrees on a node of these two kinds, suspect this
- * function first — that is what this comment is for.
- */
-function builtinExecutors() {
-  const manual = (ctx) => ctx.inputs ?? {};
-  const output = (ctx) => ctx.inputs?.in ?? ctx.inputs ?? {};
-
-  const bind = {};
-  for (const [bare, fn] of Object.entries({ manual_trigger: manual, output })) {
-    bind[bare] = fn;
-    bind[`@particle-academy/${bare}`] = fn;
-  }
-
-  return bind;
 }
 
 /**
