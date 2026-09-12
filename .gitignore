@@ -26,3 +26,7 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /bootstrap/ssr
+
+# The Python lane's venv — 23 `fancy-<slug>` packages plus the engine, all
+# reproducible from `php artisan lab:lanes:setup`.
+/lanes/python/.venv

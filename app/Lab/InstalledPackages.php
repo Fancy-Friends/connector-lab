@@ -15,8 +15,18 @@ final class InstalledPackages
     /** @param array<string,string> $versions package name => version, no leading `v` */
     private function __construct(private array $versions) {}
 
-    public static function fromLocks(string $composerLock, string $npmLock): self
+    /**
+     * Both paths default to the app's own lockfiles.
+     *
+     * Four call sites were repeating `base_path('composer.lock')` and its npm
+     * twin, which is four places to change one fact. A test that wants other
+     * lockfiles still passes them.
+     */
+    public static function fromLocks(?string $composerLock = null, ?string $npmLock = null): self
     {
+        $composerLock ??= base_path('composer.lock');
+        $npmLock ??= base_path('package-lock.json');
+
         $versions = [];
 
         $composer = json_decode((string) file_get_contents($composerLock), true, flags: JSON_THROW_ON_ERROR);

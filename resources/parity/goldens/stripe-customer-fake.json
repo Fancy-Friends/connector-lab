@@ -1,0 +1,19 @@
+{
+  "$comment": "AUTHORED, not captured. Every value below was derived by reading the provider's own faker fixture and the node's config in the graph — no runtime produced this file. That is the whole point: three engines agreeing proves they agree, and nothing about whether any of them is right. See `why`.",
+  "flow": "stripe-customer-fake",
+  "source": "weaver.agi: providers/stripe/provider/fixtures/customer-create.json",
+  "why": "`created` is a LITERAL in the authored fixture (1767225600). An engine fabricating plausible customer data could not produce that number, and a faker that drifted would stop producing it. `email` and `name` come from the node's config, which is how a connector proves it read the graph rather than its own defaults. `id` cannot be authored — it is drawn from the seeded sequence — so it is pinned by shape AND by determinism, which is a separate assertion.",
+  "$idShape": "`cus_fake_<12 lowercase hex>` is FakeValues::id()'s contract in all three runtimes, and the `_fake_` infix is the half worth pinning: a faked id announces itself as faked, so a fake record can never be mistaken for a real one in a log, a database or a screenshot. A looser `^cus_[A-Za-z0-9]+$` — which is what this golden asked for first — would accept an id indistinguishable from a real Stripe customer.",
+  "equals": {
+    "out.mode": "fake",
+    "out.data.object": "customer",
+    "out.data.email": "ada@example.test",
+    "out.data.name": "Ada Lovelace",
+    "out.data.created": 1767225600,
+    "out.data.livemode": false
+  },
+  "matches": {
+    "out.data.id": "^cus_fake_[0-9a-f]{12}$"
+  },
+  "deterministic": ["out.data.id"]
+}

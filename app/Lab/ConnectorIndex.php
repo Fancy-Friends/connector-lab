@@ -16,6 +16,17 @@ use RuntimeException;
  */
 final class ConnectorIndex
 {
+    /**
+     * The four packages every provider ships, named ONCE.
+     *
+     * This list was `['php', 'ui']` while the lab had one lane, and widening it
+     * was the whole fix for a Node lane that could not run a node: `providers()`
+     * is a shaping gate, and a gate that drops a fact makes the fact invisible
+     * from the other side rather than absent. Each slot feeds a lane — ui draws,
+     * php runs, js runs, py runs.
+     */
+    public const SLOTS = ['ui', 'js', 'php', 'py'];
+
     /** @param list<array<string,mixed>> $items the non-planned kinds */
     private function __construct(public readonly array $items) {}
 
@@ -79,7 +90,7 @@ final class ConnectorIndex
                     $problems[] = "item {$i} has no `{$key}`";
                 }
             }
-            foreach (['php', 'ui'] as $package) {
+            foreach (self::SLOTS as $package) {
                 if (empty($item['packages'][$package]['name']) || empty($item['packages'][$package]['version'])) {
                     $problems[] = "item {$i} names no {$package} package and version";
                 }
@@ -92,7 +103,7 @@ final class ConnectorIndex
     /**
      * One entry per provider, keyed and sorted by service.
      *
-     * @return array<string, array{service: string, title: string, domain: ?string, packages: array{php: array{name: string, version: string}, ui: array{name: string, version: string}}, kinds: list<array{kind: string, title: string, role: string}>}>
+     * @return array<string, array{service: string, title: string, domain: ?string, packages: array<string, array{name: string, version: string}>, kinds: list<array{kind: string, title: string, role: string}>}>
      */
     public function providers(): array
     {
@@ -100,10 +111,13 @@ final class ConnectorIndex
 
         foreach ($this->items as $item) {
             $service = $item['service'];
-            $packages = [
-                'php' => ['name' => $item['packages']['php']['name'], 'version' => $item['packages']['php']['version']],
-                'ui' => ['name' => $item['packages']['ui']['name'], 'version' => $item['packages']['ui']['version']],
-            ];
+            $packages = [];
+            foreach (self::SLOTS as $slot) {
+                $packages[$slot] = [
+                    'name' => $item['packages'][$slot]['name'],
+                    'version' => $item['packages'][$slot]['version'],
+                ];
+            }
 
             $providers[$service] ??= [
                 'service' => $service,

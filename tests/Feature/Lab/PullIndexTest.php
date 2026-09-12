@@ -35,7 +35,14 @@ class PullIndexTest extends TestCase
     {
         $item = [
             'kind' => '@scope/svc_thing', 'service' => 'svc', 'serviceTitle' => 'Svc', 'status' => 'alpha', 'role' => 'action',
-            'packages' => ['php' => ['name' => 'scope/svc-php', 'version' => '1.2.3'], 'ui' => ['name' => '@scope/svc-ui', 'version' => '1.2.3']],
+            // All four, because the lab has four lanes and each needs its own
+            // package. An index naming fewer is refused at the pull.
+            'packages' => [
+                'ui' => ['name' => '@scope/svc-ui', 'version' => '1.2.3'],
+                'js' => ['name' => '@scope/svc-js', 'version' => '1.2.3'],
+                'php' => ['name' => 'scope/svc-php', 'version' => '1.2.3'],
+                'py' => ['name' => 'fancy-svc', 'version' => '1.2.3'],
+            ],
         ];
 
         return ['count' => $count, 'items' => [$item]];
