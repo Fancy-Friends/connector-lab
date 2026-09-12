@@ -50,13 +50,13 @@ class HandleInertiaRequests extends Middleware
                 'error' => fn () => $request->session()->get('error'),
             ],
             // Fortify sets a session `status` after actions like the password-reset email.
+            //
+            // The only flash the lab shares. Anything that has to survive a reload
+            // — a parity verdict, a planning pass's refusals — is a ROW the page
+            // reads, never a flash: a flash reaches Inertia only if something here
+            // shares it, and shows once even then. Both mistakes were made and
+            // both are fixed by not flashing findings at all.
             'status' => fn () => $request->session()->get('status'),
-            // What the Overseer designed and REFUSED to store, each with the
-            // connector's own reason. Shared here because a flash reaches Inertia
-            // only if something shares it — `->with('refused', …)` alone puts it in
-            // the session and the page renders nothing, which is a finding that
-            // silently does not arrive. The same mistake cost the parity panel once.
-            'refused' => fn () => $request->session()->get('refused'),
         ];
     }
 }

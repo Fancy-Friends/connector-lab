@@ -1,6 +1,6 @@
 import { Badge, Button, Callout } from '@particle-academy/react-fancy';
 import { Link, router, usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AppLayout } from '@/layouts/AppLayout';
 
 type Proposal = {
@@ -18,9 +18,32 @@ type Proposal = {
     at: string | null;
 };
 
+type Batch = {
+    id: number;
+    key: string;
+    planner: string;
+    status: 'queued' | 'running' | 'done' | 'failed';
+    proposals: number;
+    uncovered: string[];
+    outsideBrief: string[];
+    refused: Array<{ title: string; covers: string[]; why: string }>;
+    error: string | null;
+    specDigest: string;
+    startedAt: string | null;
+    finishedAt: string | null;
+    at: string | null;
+};
+
 type Tool = { cost: string; readOnly: boolean; describes: string };
 
-type Props = { proposals: Proposal[]; tools: Record<string, Tool>; intent: string };
+type Props = { batches: Batch[]; proposals: Proposal[]; tools: Record<string, Tool>; intent: string };
+
+const BATCH_COLOR: Record<Batch['status'], 'sky' | 'amber' | 'emerald' | 'rose'> = {
+    queued: 'sky',
+    running: 'amber',
+    done: 'emerald',
+    failed: 'rose',
+};
 
 /**
  * The Overseer's review surface.
@@ -29,13 +52,27 @@ type Props = { proposals: Proposal[]; tools: Record<string, Tool>; intent: strin
  * happens here — in a request a person made. An agent that could both design a
  * test and enact it would have no reviewable step, and in a lab whose output is a
  * verdict about somebody else's API, the reviewable step is the product.
+ *
+ * A planning pass is QUEUED and this page reads its ROW. Nothing is planned in the
+ * request: a pass runs 28 fake-mode graphs before it stores anything, and one of
+ * those in a request holds a PHP worker for the duration. While a pass is queued
+ * or running the page polls, so the person who pressed the button sees it land.
  */
-export default function OverseerIndex({ proposals, tools, intent }: Props) {
-    const { props } = usePage<{ status?: string | null; refused?: Array<{ title: string; why: string }> }>();
+export default function OverseerIndex({ batches, proposals, tools, intent }: Props) {
+    const { props } = usePage<{ status?: string | null }>();
     const [rejecting, setRejecting] = useState<number | null>(null);
     const [reason, setReason] = useState('');
 
     const open = proposals.filter((p) => p.status === 'proposed');
+    const inFlight = batches.some((b) => b.status === 'queued' || b.status === 'running');
+
+    // Poll only while something is unsettled. A settled page polling forever is
+    // a worker's worth of requests for nothing.
+    useEffect(() => {
+        if (!inFlight) return;
+        const timer = setInterval(() => router.reload({ only: ['batches', 'proposals'] }), 2_000);
+        return () => clearInterval(timer);
+    }, [inFlight]);
 
     return (
         <AppLayout title="Overseer">
@@ -47,8 +84,8 @@ export default function OverseerIndex({ proposals, tools, intent }: Props) {
                         one, run one, or decide whether one passed.
                     </p>
                 </div>
-                <Button id="plan-proposals" onClick={() => router.post('/overseer/plan')} color="violet">
-                    Design proposals
+                <Button id="plan-proposals" onClick={() => router.post('/overseer/plan')} color="violet" disabled={inFlight}>
+                    {inFlight ? 'Designing…' : 'Design proposals'}
                 </Button>
             </div>
 
@@ -58,25 +95,68 @@ export default function OverseerIndex({ proposals, tools, intent }: Props) {
                 </Callout>
             )}
 
-            {/* The refusals, in the connector's own words. A connector the Overseer
-                could not design a runnable test for is a finding about that
-                connector's config surface — its schema does not describe what it
-                actually accepts — and it is the half worth reading. */}
-            {props.refused && props.refused.length > 0 && (
-                <Callout
-                    className="mt-4"
-                    color="amber"
-                    title={`${props.refused.length} connector(s) refused every config the planner could synthesize`}
-                >
-                    <ul className="space-y-1.5 text-sm">
-                        {props.refused.map((entry) => (
-                            <li key={entry.title}>
-                                <strong>{entry.title}</strong>
-                                <span className="ml-2 font-mono text-xs text-zinc-600 dark:text-zinc-400">{entry.why}</span>
+            {batches.length > 0 && (
+                <section className="mt-8">
+                    <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Planning passes</h2>
+                    <ul className="mt-3 space-y-3">
+                        {batches.map((batch) => (
+                            <li
+                                key={batch.id}
+                                id={`batch-${batch.key}`}
+                                className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+                            >
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <Badge color={BATCH_COLOR[batch.status]} variant="soft">
+                                        {batch.status}
+                                    </Badge>
+                                    <span className="text-sm text-zinc-800 dark:text-zinc-200 tabular-nums">
+                                        {batch.proposals} proposal{batch.proposals === 1 ? '' : 's'}
+                                    </span>
+                                    <span className="font-mono text-xs text-zinc-400">
+                                        {batch.planner} · spec {batch.specDigest}
+                                        {batch.at ? ` · ${new Date(batch.at).toLocaleString()}` : ''}
+                                    </span>
+                                </div>
+
+                                {batch.error && (
+                                    <p className="mt-2 font-mono text-xs text-rose-600">{batch.error}</p>
+                                )}
+
+                                {/* The refusals, in the connector's own words. A connector
+                                    the Overseer could not design a runnable test for is a
+                                    finding about that connector's config surface — its
+                                    schema does not describe what it accepts — and it is the
+                                    half worth reading. */}
+                                {batch.refused.length > 0 && (
+                                    <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 dark:border-amber-900 dark:bg-amber-950/40">
+                                        <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
+                                            {batch.refused.length} connector(s) refused every config the planner could synthesize
+                                        </p>
+                                        <ul className="mt-1.5 space-y-1 text-sm">
+                                            {batch.refused.map((entry) => (
+                                                <li key={entry.title}>
+                                                    <strong>{entry.title}</strong>
+                                                    <span className="ml-2 font-mono text-xs text-zinc-600 dark:text-zinc-400">{entry.why}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+
+                                {batch.uncovered.length > 0 && (
+                                    <p className="mt-2 text-xs text-rose-600">
+                                        Asked for and NOT covered: <span className="font-mono">{batch.uncovered.join(', ')}</span>
+                                    </p>
+                                )}
+                                {batch.status === 'done' && batch.outsideBrief.length > 0 && (
+                                    <p className="mt-2 text-xs text-zinc-500">
+                                        Outside this brief: <span className="font-mono">{batch.outsideBrief.join(', ')}</span>
+                                    </p>
+                                )}
                             </li>
                         ))}
                     </ul>
-                </Callout>
+                </section>
             )}
 
             <section className="mt-8 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">

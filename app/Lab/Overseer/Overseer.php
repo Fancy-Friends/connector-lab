@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Lab\Overseer;
 
+use App\Jobs\PlanProposals;
 use App\Lab\Lanes\LaneRegistry;
 use App\Models\LaneRun;
+use App\Models\OverseerBatch;
 use App\Models\OverseerProposal;
 use FancyFlow\Laravel\FancyFlowManager;
 use Illuminate\Support\Str;
 use RuntimeException;
+use Throwable;
 
 /**
  * The Overseer: it designs test workflows, and it stops.
@@ -41,58 +44,122 @@ final class Overseer
         private readonly LaneRegistry $lanes,
     ) {}
 
+    /**
+     * Create a batch row and plan it NOW, in this process.
+     *
+     * For tests and for callers that already are on a worker. A request must not
+     * call this — it creates the row and dispatches {@see PlanProposals}
+     * instead, because a pass runs 28 fake-mode graphs before it stores anything
+     * and a hosted PHP site has a handful of workers to hold.
+     */
     public function propose(Spec $spec): Batch
     {
-        $batch = (string) Str::ulid();
-        $asked = $spec->resolvedKinds();
-        $stored = [];
-        $covered = [];
+        $batch = OverseerBatch::create([
+            'key' => (string) Str::ulid(),
+            'planner' => $this->planner->name(),
+            'spec' => $spec->toArray(),
+            'spec_digest' => $spec->digest(),
+        ]);
 
-        $refused = [];
+        $this->plan($batch);
 
-        foreach ($this->planner->plan($spec) as $proposal) {
-            // REFUSED, and the batch carries on.
-            //
-            // Throwing aborted the whole pass on the first stubborn connector, so
-            // one provider whose semantics a synthetic config cannot satisfy —
-            // Square wants `amount` as a positive integer in the smallest currency
-            // unit — cost coverage of the other twenty-seven. Worse, the failure
-            // arrived as an exception from a planning run, which reads as the
-            // Overseer being broken rather than as a finding about a connector.
-            if (($why = $this->unsafeBecause($proposal)) !== null) {
-                $refused[] = ['title' => $proposal->title, 'covers' => $proposal->covers, 'why' => $why];
+        return $this->batchOf($batch->fresh());
+    }
 
-                continue;
-            }
-
-            $stored[] = OverseerProposal::create([
-                'batch' => $batch,
-                'planner' => $this->planner->name(),
-                'spec' => $spec->toArray(),
-                'spec_digest' => $spec->digest(),
-                'title' => $proposal->title,
-                'rationale' => $proposal->rationale,
-                'graph' => $proposal->graph,
-                'graph_digest' => LaneRun::digestOf($proposal->graph),
-                'covers' => $proposal->covers,
-            ]);
-
-            $covered = [...$covered, ...$proposal->covers];
+    /**
+     * Run one planning pass and settle its row.
+     *
+     * Idempotent on a settled row: a redelivered job must not re-plan a batch that
+     * already has proposals, because the second pass would double every one of
+     * them. A pass that throws is recorded as FAILED with the planner's own error —
+     * a pass that died is a different fact from one that found nothing, and the
+     * queue's exit code is not where anybody looks.
+     */
+    public function plan(OverseerBatch $batch): void
+    {
+        if ($batch->isSettled()) {
+            return;
         }
 
-        return new Batch(
-            batch: $batch,
-            planner: $this->planner->name(),
-            specDigest: $spec->digest(),
-            proposals: $stored,
+        $spec = Spec::fromArray($batch->spec);
+        $batch->update([
+            'status' => OverseerBatch::RUNNING,
+            // The planner that actually RAN, which may differ from the one bound
+            // when the row was created.
+            'planner' => $this->planner->name(),
+            'started_at' => now(),
+        ]);
+
+        $asked = $spec->resolvedKinds();
+        $covered = [];
+        $refused = [];
+
+        try {
+            foreach ($this->planner->plan($spec) as $proposal) {
+                // REFUSED, and the batch carries on.
+                //
+                // Throwing aborted the whole pass on the first stubborn connector,
+                // so one provider whose semantics a synthetic config cannot
+                // satisfy — Square wants `amount` as a positive integer in the
+                // smallest currency unit — cost coverage of the other
+                // twenty-seven. Worse, the failure arrived as an exception from a
+                // planning run, which reads as the Overseer being broken rather
+                // than as a finding about a connector.
+                if (($why = $this->unsafeBecause($proposal)) !== null) {
+                    $refused[] = ['title' => $proposal->title, 'covers' => $proposal->covers, 'why' => $why];
+
+                    continue;
+                }
+
+                OverseerProposal::create([
+                    'batch' => $batch->key,
+                    'planner' => $this->planner->name(),
+                    'spec' => $spec->toArray(),
+                    'spec_digest' => $spec->digest(),
+                    'title' => $proposal->title,
+                    'rationale' => $proposal->rationale,
+                    'graph' => $proposal->graph,
+                    'graph_digest' => LaneRun::digestOf($proposal->graph),
+                    'covers' => $proposal->covers,
+                ]);
+
+                $covered = [...$covered, ...$proposal->covers];
+            }
+        } catch (Throwable $e) {
+            $batch->update([
+                'status' => OverseerBatch::FAILED,
+                'error' => $e->getMessage(),
+                'finished_at' => now(),
+            ]);
+
+            return;
+        }
+
+        $batch->update([
+            'status' => OverseerBatch::DONE,
             // What the brief ASKED for and nothing proposed covers — the planner
             // failing at the job it was given.
-            uncovered: array_values(array_diff($asked, $covered)),
+            'uncovered' => array_values(array_diff($asked, $covered)),
             // What this batch does not touch AT ALL. Scope, not a fault, and the
             // field that stops a narrow brief reading as full coverage: a
             // one-connector brief has an empty `uncovered` and is not coverage.
-            outsideBrief: array_values(array_diff(Catalogue::actionKinds(), $covered)),
-            refused: $refused,
+            'outside_brief' => array_values(array_diff(Catalogue::actionKinds(), $covered)),
+            'refused' => $refused,
+            'finished_at' => now(),
+        ]);
+    }
+
+    /** The row, as the value object the callers of {@see propose()} read. */
+    private function batchOf(OverseerBatch $batch): Batch
+    {
+        return new Batch(
+            batch: $batch->key,
+            planner: $batch->planner,
+            specDigest: $batch->spec_digest,
+            proposals: $batch->proposals()->orderBy('id')->get()->all(),
+            uncovered: $batch->uncovered ?? [],
+            outsideBrief: $batch->outside_brief ?? [],
+            refused: $batch->refused ?? [],
         );
     }
 

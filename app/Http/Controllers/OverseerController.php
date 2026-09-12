@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Jobs\PlanProposals;
 use App\Lab\Overseer\Catalogue;
-use App\Lab\Overseer\Overseer;
+use App\Lab\Overseer\Planner;
 use App\Lab\Overseer\Spec;
+use App\Models\OverseerBatch;
 use App\Models\OverseerProposal;
 use FancyFlow\Laravel\Models\Workflow;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -23,11 +26,36 @@ use Inertia\Response;
  */
 final class OverseerController extends Controller
 {
-    public function __construct(private readonly Overseer $overseer) {}
+    public function __construct(private readonly Planner $planner) {}
 
     public function index(): Response
     {
         return Inertia::render('overseer/Index', [
+            // The passes, newest first, read from their ROWS. The gaps a pass
+            // reports — asked-for-but-missing, untouched, and REFUSED with the
+            // connector's own reason — used to be flashed, which showed them once
+            // and lost them on reload. The refusals are the interesting half.
+            'batches' => OverseerBatch::query()
+                ->withCount('proposals')
+                ->latest('id')
+                ->limit(10)
+                ->get()
+                ->map(fn (OverseerBatch $batch): array => [
+                    'id' => $batch->id,
+                    'key' => $batch->key,
+                    'planner' => $batch->planner,
+                    'status' => $batch->status,
+                    'proposals' => $batch->proposals_count,
+                    'uncovered' => $batch->uncovered ?? [],
+                    'outsideBrief' => $batch->outside_brief ?? [],
+                    'refused' => $batch->refused ?? [],
+                    'error' => $batch->error,
+                    'specDigest' => substr((string) $batch->spec_digest, 0, 12),
+                    'startedAt' => $batch->started_at?->toIso8601String(),
+                    'finishedAt' => $batch->finished_at?->toIso8601String(),
+                    'at' => $batch->created_at?->toIso8601String(),
+                ])
+                ->all(),
             'proposals' => OverseerProposal::query()
                 ->orderByRaw("case status when 'proposed' then 0 else 1 end")
                 ->latest('id')
@@ -56,25 +84,29 @@ final class OverseerController extends Controller
         ]);
     }
 
+    /**
+     * Queue a planning pass. NOTHING is planned in this request.
+     *
+     * A pass runs 28 fake-mode graphs before it stores anything, and a model-
+     * backed planner adds a model turn on top. A hosted PHP site has a handful of
+     * workers; one pass in a request holds one for the duration, and every other
+     * visitor gets an empty body — which is exactly how Prism's lab went down.
+     * So: create the row, dispatch, return. The page reads the row.
+     */
     public function plan(): RedirectResponse
     {
-        $batch = $this->overseer->propose(Spec::coverEverything());
+        $spec = Spec::coverEverything();
 
-        $status = sprintf('%d proposal(s) designed by the %s planner.', count($batch->proposals), $batch->planner);
-        if ($batch->uncovered !== []) {
-            $status .= ' NOT covered: '.implode(', ', $batch->uncovered).'.';
-        }
+        $batch = OverseerBatch::create([
+            'key' => (string) Str::ulid(),
+            'planner' => $this->planner->name(),
+            'spec' => $spec->toArray(),
+            'spec_digest' => $spec->digest(),
+        ]);
 
-        // The refusals are the interesting half, so they are flashed as their own
-        // thing rather than folded into a count. Each is a connector the Overseer
-        // could not design a runnable test for, with the connector's own words —
-        // which is a finding about that connector's config surface.
-        return back()
-            ->with('status', $status)
-            ->with('refused', array_map(static fn (array $entry): array => [
-                'title' => $entry['title'],
-                'why' => $entry['why'],
-            ], $batch->refused));
+        PlanProposals::dispatch($batch->id);
+
+        return back()->with('status', 'Planning pass queued. The page refreshes as it runs.');
     }
 
     public function accept(OverseerProposal $proposal): RedirectResponse

@@ -45,6 +45,26 @@ final class Spec
         );
     }
 
+    /**
+     * Rehydrate a brief from its stored array — the inverse of {@see toArray()}.
+     *
+     * A queued pass reads its brief off the batch row, so the round trip has to
+     * be exact: the digest is computed over `toArray()`, and a brief that came
+     * back different would answer a question with a digest that no longer names
+     * it.
+     *
+     * @param  array<string,mixed>  $raw
+     */
+    public static function fromArray(array $raw): self
+    {
+        return new self(
+            intent: (string) ($raw['intent'] ?? ''),
+            kinds: array_values((array) ($raw['kinds'] ?? [])),
+            mode: (string) ($raw['mode'] ?? 'fake'),
+            lanes: array_values((array) ($raw['lanes'] ?? [])),
+        );
+    }
+
     /** @param list<string> $kinds */
     public function only(array $kinds): self
     {
