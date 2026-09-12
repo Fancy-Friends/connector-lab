@@ -1,0 +1,1775 @@
+{
+    "@particle-academy/amazon_ses_email_send": {
+        "name": "@particle-academy/amazon_ses_email_send",
+        "aliases": [
+            "amazon_ses_email_send"
+        ],
+        "label": "Send email",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Amazon SES connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "from",
+                "type": "text",
+                "label": "From",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "to",
+                "type": "expression",
+                "label": "To",
+                "required": true,
+                "example": "{{ $json.email }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "cc",
+                "type": "expression",
+                "label": "Cc",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "replyTo",
+                "type": "expression",
+                "label": "Reply-To",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "subject",
+                "type": "expression",
+                "label": "Subject",
+                "required": true,
+                "example": "Your order {{ $json.order_id }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "text",
+                "type": "textarea",
+                "label": "Plain-text body",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "html",
+                "type": "textarea",
+                "label": "HTML body",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "configurationSet",
+                "type": "text",
+                "label": "Configuration set",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/buffer_post": {
+        "name": "@particle-academy/buffer_post",
+        "aliases": [
+            "buffer_post"
+        ],
+        "label": "Buffer post",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Buffer connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "channelId",
+                "type": "text",
+                "label": "Channel ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "text",
+                "type": "textarea",
+                "label": "Post text",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "schedulingType",
+                "type": "select",
+                "label": "Publishing method",
+                "required": true,
+                "example": null,
+                "default": "automatic",
+                "options": [
+                    "automatic",
+                    "notification"
+                ]
+            },
+            {
+                "key": "shareMode",
+                "type": "select",
+                "label": "Queue position",
+                "required": true,
+                "example": null,
+                "default": "addToQueue",
+                "options": [
+                    "addToQueue",
+                    "shareNow",
+                    "shareNext"
+                ]
+            }
+        ]
+    },
+    "@particle-academy/discord_message": {
+        "name": "@particle-academy/discord_message",
+        "aliases": [
+            "discord_message"
+        ],
+        "label": "Discord message",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Discord connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "channelId",
+                "type": "text",
+                "label": "Channel ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "content",
+                "type": "textarea",
+                "label": "Message",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/facebook_lead_ads_lead": {
+        "name": "@particle-academy/facebook_lead_ads_lead",
+        "aliases": [
+            "facebook_lead_ads_lead"
+        ],
+        "label": "Facebook lead",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Facebook Lead Ads connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "leadId",
+                "type": "text",
+                "label": "Lead ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/facebook_lead_ads_webhook_trigger": {
+        "name": "@particle-academy/facebook_lead_ads_webhook_trigger",
+        "aliases": [
+            "facebook_lead_ads_webhook_trigger"
+        ],
+        "label": "Facebook lead",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Facebook Lead Ads connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "formIds",
+                "type": "text",
+                "label": "Form IDs",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/facebook_pages_post": {
+        "name": "@particle-academy/facebook_pages_post",
+        "aliases": [
+            "facebook_pages_post"
+        ],
+        "label": "Facebook Page post",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Facebook Pages connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "pageId",
+                "type": "text",
+                "label": "Page ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "message",
+                "type": "textarea",
+                "label": "Message",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "link",
+                "type": "text",
+                "label": "Link",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "published",
+                "type": "switch",
+                "label": "Publish immediately",
+                "required": false,
+                "example": null,
+                "default": true,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/gmail_message": {
+        "name": "@particle-academy/gmail_message",
+        "aliases": [
+            "gmail_message"
+        ],
+        "label": "Gmail message",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Gmail connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "userId",
+                "type": "text",
+                "label": "Send as",
+                "required": true,
+                "example": null,
+                "default": "me",
+                "options": []
+            },
+            {
+                "key": "to",
+                "type": "text",
+                "label": "To",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "cc",
+                "type": "text",
+                "label": "Cc",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "subject",
+                "type": "text",
+                "label": "Subject",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "body",
+                "type": "textarea",
+                "label": "Message",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/google_ads_customer_list": {
+        "name": "@particle-academy/google_ads_customer_list",
+        "aliases": [
+            "google_ads_customer_list"
+        ],
+        "label": "Accessible Google Ads customers",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Google Ads connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            }
+        ]
+    },
+    "@particle-academy/google_analytics_report": {
+        "name": "@particle-academy/google_analytics_report",
+        "aliases": [
+            "google_analytics_report"
+        ],
+        "label": "Google Analytics report",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Google Analytics connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "property",
+                "type": "text",
+                "label": "Property",
+                "required": true,
+                "example": null,
+                "default": "properties/",
+                "options": []
+            },
+            {
+                "key": "startDate",
+                "type": "text",
+                "label": "Start date",
+                "required": true,
+                "example": null,
+                "default": "28daysAgo",
+                "options": []
+            },
+            {
+                "key": "endDate",
+                "type": "text",
+                "label": "End date",
+                "required": true,
+                "example": null,
+                "default": "today",
+                "options": []
+            },
+            {
+                "key": "metrics",
+                "type": "text",
+                "label": "Metrics",
+                "required": true,
+                "example": null,
+                "default": "activeUsers,sessions",
+                "options": []
+            },
+            {
+                "key": "dimensions",
+                "type": "text",
+                "label": "Dimensions",
+                "required": false,
+                "example": null,
+                "default": "date",
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/google_docs_document": {
+        "name": "@particle-academy/google_docs_document",
+        "aliases": [
+            "google_docs_document"
+        ],
+        "label": "Google Docs document",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Google Docs connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "title",
+                "type": "text",
+                "label": "Title",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/google_drive_folder": {
+        "name": "@particle-academy/google_drive_folder",
+        "aliases": [
+            "google_drive_folder"
+        ],
+        "label": "Google Drive folder",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Google Drive connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "name",
+                "type": "text",
+                "label": "Folder name",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "parents",
+                "type": "text",
+                "label": "Parent folder IDs",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/google_sheets_row": {
+        "name": "@particle-academy/google_sheets_row",
+        "aliases": [
+            "google_sheets_row"
+        ],
+        "label": "Google Sheets row",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Google Sheets connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "spreadsheetId",
+                "type": "text",
+                "label": "Spreadsheet ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "range",
+                "type": "text",
+                "label": "Range",
+                "required": true,
+                "example": null,
+                "default": "Sheet1!A:Z",
+                "options": []
+            },
+            {
+                "key": "values",
+                "type": "text",
+                "label": "Row values",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "valueInputOption",
+                "type": "select",
+                "label": "How to interpret the values",
+                "required": false,
+                "example": null,
+                "default": "USER_ENTERED",
+                "options": [
+                    "USER_ENTERED",
+                    "RAW"
+                ]
+            },
+            {
+                "key": "insertDataOption",
+                "type": "select",
+                "label": "When the range already has data below",
+                "required": false,
+                "example": null,
+                "default": "INSERT_ROWS",
+                "options": [
+                    "INSERT_ROWS",
+                    "OVERWRITE"
+                ]
+            }
+        ]
+    },
+    "@particle-academy/google_slides_presentation": {
+        "name": "@particle-academy/google_slides_presentation",
+        "aliases": [
+            "google_slides_presentation"
+        ],
+        "label": "Google Slides presentation",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Google Slides connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "title",
+                "type": "text",
+                "label": "Title",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/hubspot_contact_create": {
+        "name": "@particle-academy/hubspot_contact_create",
+        "aliases": [
+            "hubspot_contact_create"
+        ],
+        "label": "Create contact",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "HubSpot connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "email",
+                "type": "expression",
+                "label": "Email",
+                "required": true,
+                "example": "{{ $json.email }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "firstName",
+                "type": "expression",
+                "label": "First name",
+                "required": false,
+                "example": "{{ $json.first_name }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "lastName",
+                "type": "expression",
+                "label": "Last name",
+                "required": false,
+                "example": "{{ $json.last_name }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "company",
+                "type": "text",
+                "label": "Company",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "phone",
+                "type": "text",
+                "label": "Phone",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "lifecycleStage",
+                "type": "select",
+                "label": "Lifecycle stage",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": [
+                    "subscriber",
+                    "lead",
+                    "marketingqualifiedlead",
+                    "salesqualifiedlead",
+                    "customer"
+                ]
+            }
+        ]
+    },
+    "@particle-academy/instagram_business_media_container": {
+        "name": "@particle-academy/instagram_business_media_container",
+        "aliases": [
+            "instagram_business_media_container"
+        ],
+        "label": "Instagram media container",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Instagram for Business connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "igUserId",
+                "type": "text",
+                "label": "Instagram user ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "imageUrl",
+                "type": "text",
+                "label": "Image URL",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "caption",
+                "type": "textarea",
+                "label": "Caption",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/instagram_business_media_publish": {
+        "name": "@particle-academy/instagram_business_media_publish",
+        "aliases": [
+            "instagram_business_media_publish"
+        ],
+        "label": "Publish Instagram media",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Instagram for Business connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "igUserId",
+                "type": "text",
+                "label": "Instagram user ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "creationId",
+                "type": "text",
+                "label": "Creation ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/linkedin_ads_campaign": {
+        "name": "@particle-academy/linkedin_ads_campaign",
+        "aliases": [
+            "linkedin_ads_campaign"
+        ],
+        "label": "LinkedIn ad campaign",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "LinkedIn Ads connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "adAccountId",
+                "type": "text",
+                "label": "Ad Account ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "campaignId",
+                "type": "text",
+                "label": "Campaign ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/monday_item": {
+        "name": "@particle-academy/monday_item",
+        "aliases": [
+            "monday_item"
+        ],
+        "label": "monday.com item",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "monday.com connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "boardId",
+                "type": "text",
+                "label": "Board ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "itemName",
+                "type": "text",
+                "label": "Item name",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "groupId",
+                "type": "text",
+                "label": "Group ID",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "columnValues",
+                "type": "keyvalue",
+                "label": "Column values",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/notion_page": {
+        "name": "@particle-academy/notion_page",
+        "aliases": [
+            "notion_page"
+        ],
+        "label": "Notion page Markdown",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Notion connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "pageId",
+                "type": "text",
+                "label": "Page ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "includeTranscript",
+                "type": "switch",
+                "label": "Include transcript",
+                "required": false,
+                "example": null,
+                "default": false,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/resend_email_send": {
+        "name": "@particle-academy/resend_email_send",
+        "aliases": [
+            "resend_email_send"
+        ],
+        "label": "Send email",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Resend connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "from",
+                "type": "text",
+                "label": "From",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "to",
+                "type": "expression",
+                "label": "To",
+                "required": true,
+                "example": "{{ $json.email }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "subject",
+                "type": "expression",
+                "label": "Subject",
+                "required": false,
+                "example": "Your order {{ $json.order_id }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "html",
+                "type": "textarea",
+                "label": "HTML body",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "text",
+                "type": "textarea",
+                "label": "Plain-text body",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "replyTo",
+                "type": "text",
+                "label": "Reply-To",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "headers",
+                "type": "keyvalue",
+                "label": "Custom headers",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/slack_message": {
+        "name": "@particle-academy/slack_message",
+        "aliases": [
+            "slack_message"
+        ],
+        "label": "Slack message",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Slack connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "channel",
+                "type": "text",
+                "label": "Channel",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "text",
+                "type": "textarea",
+                "label": "Message",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/square_payment_create": {
+        "name": "@particle-academy/square_payment_create",
+        "aliases": [
+            "square_payment_create"
+        ],
+        "label": "Take payment",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Square connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "sourceId",
+                "type": "expression",
+                "label": "Payment source",
+                "required": true,
+                "example": "{{ $json.card_nonce }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "amount",
+                "type": "expression",
+                "label": "Amount",
+                "required": true,
+                "example": "{{ $json.total_cents }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "currency",
+                "type": "text",
+                "label": "Currency",
+                "required": false,
+                "example": null,
+                "default": "USD",
+                "options": []
+            },
+            {
+                "key": "locationId",
+                "type": "expression",
+                "label": "Location",
+                "required": false,
+                "example": "{{ $json.location_id }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "customerId",
+                "type": "expression",
+                "label": "Customer",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "referenceId",
+                "type": "expression",
+                "label": "Reference",
+                "required": false,
+                "example": "Order {{ $json.order_id }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "note",
+                "type": "textarea",
+                "label": "Note",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/stripe_customer": {
+        "name": "@particle-academy/stripe_customer",
+        "aliases": [
+            "stripe_customer"
+        ],
+        "label": "Stripe customer",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Stripe connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "email",
+                "type": "expression",
+                "label": "Email",
+                "required": true,
+                "example": "{{ $json.email }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "name",
+                "type": "expression",
+                "label": "Name",
+                "required": false,
+                "example": "{{ $json.name }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "phone",
+                "type": "expression",
+                "label": "Phone",
+                "required": false,
+                "example": "{{ $json.phone }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "metadata",
+                "type": "keyvalue",
+                "label": "Metadata",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/stripe_payment_intent": {
+        "name": "@particle-academy/stripe_payment_intent",
+        "aliases": [
+            "stripe_payment_intent"
+        ],
+        "label": "Stripe payment",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Stripe connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "amount",
+                "type": "expression",
+                "label": "Amount",
+                "required": true,
+                "example": "{{ $json.total_cents }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "currency",
+                "type": "text",
+                "label": "Currency",
+                "required": false,
+                "example": null,
+                "default": "usd",
+                "options": []
+            },
+            {
+                "key": "customer",
+                "type": "expression",
+                "label": "Customer",
+                "required": false,
+                "example": "{{ $json.customer_id }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "description",
+                "type": "expression",
+                "label": "Description",
+                "required": false,
+                "example": "Order {{ $json.order_id }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "receiptEmail",
+                "type": "expression",
+                "label": "Receipt email",
+                "required": false,
+                "example": "{{ $json.email }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "metadata",
+                "type": "keyvalue",
+                "label": "Metadata",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/stripe_refund": {
+        "name": "@particle-academy/stripe_refund",
+        "aliases": [
+            "stripe_refund"
+        ],
+        "label": "Stripe refund",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Stripe connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "paymentIntent",
+                "type": "expression",
+                "label": "Payment intent",
+                "required": true,
+                "example": "{{ $json.data.id }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "amount",
+                "type": "expression",
+                "label": "Amount",
+                "required": false,
+                "example": "{{ $json.data.amount }}",
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "reason",
+                "type": "select",
+                "label": "Reason",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": [
+                    "",
+                    "duplicate",
+                    "fraudulent",
+                    "requested_by_customer"
+                ]
+            },
+            {
+                "key": "metadata",
+                "type": "keyvalue",
+                "label": "Metadata",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/stripe_webhook_trigger": {
+        "name": "@particle-academy/stripe_webhook_trigger",
+        "aliases": [
+            "stripe_webhook_trigger"
+        ],
+        "label": "Stripe event",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Stripe connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "eventTypes",
+                "type": "text",
+                "label": "Event types",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "sample",
+                "type": "select",
+                "label": "Sample event",
+                "required": false,
+                "example": null,
+                "default": "payment_intent.succeeded",
+                "options": [
+                    "payment_intent.succeeded",
+                    "charge.refunded",
+                    "checkout.session.completed",
+                    "customer.subscription.deleted"
+                ]
+            }
+        ]
+    },
+    "@particle-academy/telegram_updates_trigger": {
+        "name": "@particle-academy/telegram_updates_trigger",
+        "aliases": [
+            "telegram_updates_trigger"
+        ],
+        "label": "Telegram message",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "Telegram connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "sandbox",
+                    "live"
+                ]
+            },
+            {
+                "key": "offset",
+                "type": "number",
+                "label": "Offset",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "limit",
+                "type": "number",
+                "label": "Limit",
+                "required": false,
+                "example": null,
+                "default": 100,
+                "options": []
+            },
+            {
+                "key": "allowedUpdates",
+                "type": "text",
+                "label": "Update types",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "sampleText",
+                "type": "text",
+                "label": "Sample message (fake mode)",
+                "required": false,
+                "example": null,
+                "default": "hello from the faker",
+                "options": []
+            }
+        ]
+    },
+    "@particle-academy/youtube_playlist_item": {
+        "name": "@particle-academy/youtube_playlist_item",
+        "aliases": [
+            "youtube_playlist_item"
+        ],
+        "label": "YouTube playlist item",
+        "fields": [
+            {
+                "key": "connection",
+                "type": "credential",
+                "label": "YouTube connection",
+                "required": false,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "mode",
+                "type": "select",
+                "label": "Environment",
+                "required": false,
+                "example": null,
+                "default": "auto",
+                "options": [
+                    "auto",
+                    "fake",
+                    "live"
+                ]
+            },
+            {
+                "key": "playlistId",
+                "type": "text",
+                "label": "Playlist ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            },
+            {
+                "key": "videoId",
+                "type": "text",
+                "label": "Video ID",
+                "required": true,
+                "example": null,
+                "default": null,
+                "options": []
+            }
+        ]
+    }
+}

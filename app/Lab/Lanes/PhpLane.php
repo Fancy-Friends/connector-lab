@@ -7,6 +7,7 @@ namespace App\Lab\Lanes;
 use App\Lab\InstalledPackages;
 use FancyFlow\Laravel\FancyFlowManager;
 use FancyFlow\Runtime\RunEvent;
+use FancyFlow\Runtime\RunOptions;
 use Throwable;
 
 /**
@@ -100,6 +101,19 @@ final class PhpLane implements Lane
                         ], static fn ($v) => $v !== null);
                     }
                 },
+                // The identity goes in RunOptions, not in `runId`.
+                //
+                // `runId` only LABELS the event stream; `$ctx->run` — which is what
+                // a connector derives an idempotency key from — comes from
+                // `RunOptions::$run`, and the manager does not pass one through.
+                // Setting `runId` alone left every connector still seeing no
+                // identity, which is a fix that changes nothing and reads like one
+                // that worked.
+                options: new RunOptions(
+                    initialInputs: $initialInputs,
+                    run: self::runIdentityFor($schema),
+                ),
+                runId: self::runIdentityFor($schema),
                 // A parity run must not dispatch the app's WorkflowFinished /
                 // WorkflowFailed events: it is a measurement, not an automation,
                 // and a listener acting on it would make the measurement a side
@@ -129,6 +143,38 @@ final class PhpLane implements Lane
             engineVersion: $this->engineVersion(),
             durationMs: self::sinceMs($started),
         );
+    }
+
+    /**
+     * A run identity derived from the GRAPH, shared by every lane.
+     *
+     * Two reasons, and the second is why it is derived rather than minted.
+     *
+     * Some connectors REFUSE to write without one. Stripe warns and proceeds;
+     * Discord raises `an idempotencyKey is required`. The engine deliberately does
+     * not default an identity — a minted-per-call key changes on every whole-run
+     * retry, which is exactly what an idempotency key exists to prevent — so a
+     * synchronous caller has to supply one, and a lane that did not could never run
+     * those connectors at all.
+     *
+     * Deriving it from the graph digest makes the key IDENTICAL on every lane and
+     * on every run of an unchanged graph. That is the stronger property: the three
+     * runtimes then send the same idempotency key for the same step, so parity
+     * covers the key as well as the payload. A per-lane random identity would have
+     * made that one field differ forever, for no reason anybody could see.
+     *
+     * SHORT on purpose, and this is a finding rather than a preference.
+     * `<runKey>:<nodeId>` is what a connector receives, and Discord declares
+     * `idempotencyMaxLength: 25`. A longer key is REFUSED by the connector's own
+     * validation — `Idempotency::fit()` shortens only at the catalogue-wide 255, so
+     * a provider with a small limit rejects a perfectly legitimate engine-derived
+     * key instead of being handed a fitted one. That gap is Weaver's to close in
+     * the emitter, which already knows each provider's limit; until it does, the
+     * lane keeps its own key well inside the smallest one in the estate.
+     */
+    public static function runIdentityFor(array $schema): string
+    {
+        return 'lab'.substr(hash('sha256', (string) json_encode($schema)), 0, 8);
     }
 
     /**

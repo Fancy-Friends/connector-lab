@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocsController;
 use App\Http\Controllers\FlowController;
 use App\Http\Controllers\LaneController;
+use App\Http\Controllers\OverseerController;
 use App\Http\Controllers\ParityController;
 use App\Http\Controllers\RunController;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,15 @@ Route::get('runs', [RunController::class, 'index'])->name('runs.index');
 Route::get('runs/{run}', [RunController::class, 'show'])->name('runs.show');
 
 Route::get('lanes', [LaneController::class, 'index'])->name('lanes.index');
+
+/*
+| The Overseer designs test workflows and stops. ACCEPTING is what creates a
+| flow, and it is a route a person hits — never something the agent can reach.
+*/
+Route::get('overseer', [OverseerController::class, 'index'])->name('overseer.index');
+Route::post('overseer/plan', [OverseerController::class, 'plan'])->name('overseer.plan');
+Route::post('overseer/proposals/{proposal}/accept', [OverseerController::class, 'accept'])->name('overseer.accept');
+Route::post('overseer/proposals/{proposal}/reject', [OverseerController::class, 'reject'])->name('overseer.reject');
 
 Route::get('docs', [DocsController::class, 'index'])->name('docs');
 Route::get('docs/connectors/{service}', [DocsController::class, 'connector'])->name('docs.connector');

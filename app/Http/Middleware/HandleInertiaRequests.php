@@ -51,6 +51,12 @@ class HandleInertiaRequests extends Middleware
             ],
             // Fortify sets a session `status` after actions like the password-reset email.
             'status' => fn () => $request->session()->get('status'),
+            // What the Overseer designed and REFUSED to store, each with the
+            // connector's own reason. Shared here because a flash reaches Inertia
+            // only if something shares it — `->with('refused', …)` alone puts it in
+            // the session and the page renders nothing, which is a finding that
+            // silently does not arrive. The same mistake cost the parity panel once.
+            'refused' => fn () => $request->session()->get('refused'),
         ];
     }
 }

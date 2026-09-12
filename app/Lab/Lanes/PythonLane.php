@@ -92,7 +92,12 @@ final class PythonLane implements Lane
             return LaneOutcome::failed($this->name(), $why);
         }
 
-        $payload = json_encode(['schema' => $schema, 'initialInputs' => $initialInputs]);
+        // The same derived identity as the other lanes — see PhpLane::runIdentityFor.
+        $payload = json_encode([
+            'schema' => $schema,
+            'initialInputs' => $initialInputs,
+            'run' => PhpLane::runIdentityFor($schema),
+        ]);
 
         $result = Process::path(base_path())
             ->timeout(120)

@@ -145,7 +145,14 @@ def main() -> None:
         imported.graph,
         executors,
         on_event,
-        ff.RunOptions(initial_inputs=payload.get("initialInputs") or {}),
+        # `run` is the identity the HOST derives from the graph, shared by every
+        # lane. Some connectors refuse to write without one, and the engine
+        # deliberately does not default it: a minted-per-call key changes on every
+        # retry, which is what an idempotency key exists to prevent.
+        ff.RunOptions(
+            initial_inputs=payload.get("initialInputs") or {},
+            run=ff.RunIdentity.from_value(payload["run"]) if payload.get("run") else None,
+        ),
     )
 
     answer(

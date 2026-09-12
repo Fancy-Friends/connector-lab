@@ -65,7 +65,13 @@ final class NodeLane implements Lane
             return LaneOutcome::failed($this->name(), $why);
         }
 
-        $payload = json_encode(['schema' => $schema, 'initialInputs' => $initialInputs]);
+        // The SAME identity the PHP lane derives, so every lane sends the same
+        // idempotency key for the same step and parity covers the key too.
+        $payload = json_encode([
+            'schema' => $schema,
+            'initialInputs' => $initialInputs,
+            'run' => PhpLane::runIdentityFor($schema),
+        ]);
 
         $result = Process::path(base_path())
             ->timeout(120)
