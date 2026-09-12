@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 /**
  * What one lane published for one graph, in one parity check.
@@ -60,5 +61,24 @@ class LaneRun extends Model
     public function satisfiedGolden(): bool
     {
         return $this->ok && ($this->golden_failures === null || $this->golden_failures === []);
+    }
+
+    /**
+     * The most recent parity check for one flow — every lane's row from one batch.
+     *
+     * READ from the ledger rather than carried in a flash. A flash shows the result
+     * once and is gone on refresh, which for a comparison somebody is reading off
+     * the screen is the wrong lifetime: the question "what did the lanes say about
+     * this flow" has a durable answer, and this is it.
+     *
+     * @return Collection<int, LaneRun>
+     */
+    public static function latestBatchFor(int $workflowId): Collection
+    {
+        $batch = static::query()->where('workflow_id', $workflowId)->max('batch');
+
+        return $batch === null
+            ? collect()
+            : static::query()->where('batch', $batch)->orderBy('lane')->get();
     }
 }

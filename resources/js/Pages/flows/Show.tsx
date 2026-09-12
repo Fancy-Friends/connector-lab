@@ -20,9 +20,20 @@ type ParityLane = {
     error: string | null;
     goldenFailures: string[];
     durationMs: number | null;
+    satisfiedGolden: boolean;
 };
 
-type Props = { flow: Flow; kinds: Kind[]; runs: Run[] };
+type Parity = {
+    batch: string;
+    digest: string;
+    stale: boolean;
+    at: string | null;
+    agree: boolean;
+    hadGolden: boolean;
+    lanes: ParityLane[];
+};
+
+type Props = { flow: Flow; kinds: Kind[]; runs: Run[]; parity: Parity | null };
 
 // Registered once, at module scope: the editor's palette is the registry, and
 // re-registering on every render would rebuild it under the component.
@@ -38,9 +49,8 @@ registerConnectorKinds();
  *  - **Check parity** runs the same graph on every ready lane and compares each
  *    against the authored golden. That is the measurement.
  */
-export default function FlowShow({ flow, kinds, runs }: Props) {
-    const { props } = usePage<{ parity?: { agree: boolean; differences: string[]; skipped: Record<string, string>; hadGolden: boolean; lanes: ParityLane[] } }>();
-    const parity = props.parity;
+export default function FlowShow({ flow, kinds, runs, parity }: Props) {
+    const { props } = usePage<{ status?: string | null }>();
 
     const initial = useMemo<FlowGraph | undefined>(() => {
         const imported = importWorkflow(flow.schema, { lenient: true });
@@ -109,23 +119,42 @@ export default function FlowShow({ flow, kinds, runs }: Props) {
                 </div>
             </div>
 
+            {props.status && (
+                <Callout className="mt-6" color="sky" title="Parity check">
+                    <p className="text-sm">{props.status}</p>
+                </Callout>
+            )}
+
             {parity && (
                 <Callout
                     className="mt-6"
-                    color={parity.agree && parity.lanes.every((l) => l.goldenFailures.length === 0) ? 'emerald' : 'rose'}
-                    title={parity.agree ? 'The lanes agree' : 'The lanes disagree'}
+                    color={parity.stale ? 'amber' : parity.agree && parity.lanes.every((l) => l.satisfiedGolden) ? 'emerald' : 'rose'}
+                    title={
+                        parity.stale
+                            ? 'This comparison ran against an older version of the graph'
+                            : parity.agree && parity.lanes.every((l) => l.satisfiedGolden)
+                              ? 'Every lane satisfied the golden, and the lanes agree'
+                              : 'Parity is not clean'
+                    }
                 >
                     <div className="space-y-2">
+                        {/* The digest, not just a timestamp. A verdict on a document
+                            that has since changed is not a verdict on this one, and
+                            a stale green is the reading worth preventing. */}
+                        <p className="font-mono text-xs text-zinc-500">
+                            graph {parity.digest}
+                            {parity.at ? ` · ${new Date(parity.at).toLocaleString()}` : ''}
+                        </p>
                         {!parity.hadGolden && (
                             <p className="text-xs">
-                                No authored golden for this flow, so this compares the lanes with each other only — which proves they
-                                agree, not that any of them is right.
+                                No authored golden for this flow, so this compares the lanes with each other only — which proves they agree,
+                                not that any of them is right.
                             </p>
                         )}
                         <ul className="space-y-1 text-sm">
                             {parity.lanes.map((lane) => (
                                 <li key={lane.lane} className="flex flex-wrap items-center gap-2">
-                                    <Badge color={lane.ok && lane.goldenFailures.length === 0 ? 'emerald' : 'rose'} variant="soft">
+                                    <Badge color={lane.satisfiedGolden ? 'emerald' : 'rose'} variant="soft">
                                         {lane.lane}
                                     </Badge>
                                     <span className="font-mono text-xs text-zinc-500">
@@ -140,21 +169,6 @@ export default function FlowShow({ flow, kinds, runs }: Props) {
                                 </li>
                             ))}
                         </ul>
-                        {parity.differences.length > 0 && (
-                            <ul className="list-inside list-disc font-mono text-xs text-rose-600">
-                                {parity.differences.map((difference) => (
-                                    <li key={difference}>{difference}</li>
-                                ))}
-                            </ul>
-                        )}
-                        {Object.entries(parity.skipped).length > 0 && (
-                            <p className="text-xs">
-                                <strong>Nothing was compared on:</strong>{' '}
-                                {Object.entries(parity.skipped)
-                                    .map(([lane, why]) => `${lane} (${why})`)
-                                    .join('; ')}
-                            </p>
-                        )}
                     </div>
                 </Callout>
             )}

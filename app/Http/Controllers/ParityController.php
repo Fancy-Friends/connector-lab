@@ -40,21 +40,19 @@ final class ParityController extends Controller
 
         $result = $this->check->run($workflow->schema, $name, $golden, $workflow->id);
 
-        return back()->with('parity', [
-            'batch' => $result['batch'],
-            'agree' => $result['agree'],
-            'differences' => $result['differences'],
-            'skipped' => $result['skipped'],
-            'hadGolden' => $golden !== null,
-            'lanes' => array_map(static fn ($row): array => [
-                'lane' => $row->lane,
-                'engine' => $row->engine,
-                'engineVersion' => $row->engine_version,
-                'ok' => $row->ok,
-                'error' => $row->error,
-                'goldenFailures' => $row->golden_failures ?? [],
-                'durationMs' => $row->duration_ms,
-            ], $result['rows']),
-        ]);
+        // The rows are the record; the flow page reads the latest batch from the
+        // ledger. Only the SKIPPED lanes come back as a flash, because a lane that
+        // did not run leaves no row to be read — and that absence is precisely
+        // what must not pass silently.
+        $status = sprintf('%d lane(s) compared.', count($result['rows']));
+        if ($result['skipped'] !== []) {
+            $status .= ' Nothing was compared on: '.implode('; ', array_map(
+                static fn (string $lane, string $why): string => "{$lane} ({$why})",
+                array_keys($result['skipped']),
+                array_values($result['skipped']),
+            ));
+        }
+
+        return back()->with('status', $status);
     }
 }

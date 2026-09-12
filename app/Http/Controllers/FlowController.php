@@ -6,10 +6,12 @@ namespace App\Http\Controllers;
 
 use App\Lab\ConnectorIndex;
 use App\Lab\Parity\ParitySuite;
+use App\Models\LaneRun;
 use FancyFlow\Laravel\FancyFlowManager;
 use FancyFlow\Laravel\Models\Workflow;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -85,7 +87,57 @@ final class FlowController extends Controller
                     'startedAt' => $run->created_at?->toIso8601String(),
                 ])
                 ->all(),
+            'parity' => $this->parityFor($workflow),
         ]);
+    }
+
+    /**
+     * The last parity check for this flow, read from the ledger.
+     *
+     * Not a flash. A flash shows the comparison once and loses it on refresh,
+     * and "what did the three engines say about this flow" is a question with a
+     * durable answer — the rows are in `lane_runs` either way.
+     *
+     * @return array<string,mixed>|null
+     */
+    private function parityFor(Workflow $workflow): ?array
+    {
+        $rows = LaneRun::latestBatchFor($workflow->id);
+
+        if ($rows->isEmpty()) {
+            return null;
+        }
+
+        return [
+            'batch' => $rows->first()->batch,
+            'digest' => substr((string) $rows->first()->graph_digest, 0, 12),
+            // STALE when the graph has moved since: a comparison of a document
+            // nobody is looking at any more must not read as a verdict on this one.
+            'stale' => $rows->first()->graph_digest !== LaneRun::digestOf($workflow->schema),
+            'at' => $rows->first()->created_at?->toIso8601String(),
+            'agree' => $this->lanesAgree($rows),
+            'hadGolden' => $rows->contains(fn (LaneRun $row): bool => $row->golden_failures !== null),
+            'lanes' => $rows->map(fn (LaneRun $row): array => [
+                'lane' => $row->lane,
+                'engine' => $row->engine,
+                'engineVersion' => $row->engine_version,
+                'ok' => $row->ok,
+                'error' => $row->error,
+                'goldenFailures' => $row->golden_failures ?? [],
+                'durationMs' => $row->duration_ms,
+                'satisfiedGolden' => $row->satisfiedGolden(),
+            ])->values()->all(),
+        ];
+    }
+
+    /** @param Collection<int, LaneRun> $rows */
+    private function lanesAgree(Collection $rows): bool
+    {
+        $ran = $rows->filter(fn (LaneRun $row): bool => $row->ok);
+
+        return $ran->isNotEmpty()
+            && $ran->count() === $rows->count()
+            && $ran->map(fn (LaneRun $row): string => (string) json_encode($row->outputs['out'] ?? null))->unique()->count() === 1;
     }
 
     public function store(Request $request): RedirectResponse
