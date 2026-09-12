@@ -13,6 +13,9 @@ import type { ReactNode } from 'react';
  */
 const NAV = [
     { label: 'Dashboard', href: '/dashboard' },
+    { label: 'Flows', href: '/flows' },
+    { label: 'Runs', href: '/runs' },
+    { label: 'Lanes', href: '/lanes' },
     { label: 'Catalogue', href: '/catalogue' },
     { label: 'Docs', href: '/docs' },
 ];

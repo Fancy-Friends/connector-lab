@@ -23,4 +23,24 @@ return [
 
     'discover' => glob(base_path('vendor/particle-academy/*-php/packages/php/src/Flow')) ?: [],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Persistence — the engine's own workflow + run tables
+    |--------------------------------------------------------------------------
+    |
+    | ON, and the lab keeps NO flow store of its own. A second `flows` table
+    | beside `fancy_flow_workflows` would be two places holding one fact, which
+    | is this estate's most reliable defect shape — and the lab exists to
+    | dogfood the engine, so storing workflows anywhere else would be testing
+    | the thing we wrote instead of the thing we ship.
+    |
+    | It also turns on what a Zapier clone actually needs: durable runs through
+    | `FancyFlow::dispatch()`, per-node checkpoints, and a run a worker can
+    | resume after being killed.
+    |
+    */
+    'persistence' => [
+        'enabled' => true,
+    ],
+
 ];

@@ -7,6 +7,7 @@ namespace App\Console\Commands;
 use App\Lab\ConnectorIndex;
 use App\Lab\Lanes\LaneRegistry;
 use App\Lab\Lanes\PythonEnv;
+use App\Lab\Lanes\PythonLane;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Process;
 
@@ -36,7 +37,13 @@ final class SetupLanes extends Command
 
         // The ENGINE. No connector package depends on it — the engine is suggested,
         // not required, in every language — so nothing else will pull it in.
-        $pip = [PythonEnv::venvPython(), '-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', 'fancy-flow'];
+        //
+        // Floored at the version that owns connector discovery: below it the lane
+        // finds no kinds and blames the packages for it.
+        $pip = [
+            PythonEnv::venvPython(), '-m', 'pip', 'install', '--quiet', '--disable-pip-version-check',
+            'fancy-flow>='.PythonLane::MINIMUM_ENGINE,
+        ];
 
         foreach (ConnectorIndex::fromSnapshot()->providers() as $provider) {
             $py = $provider['packages']['py'];

@@ -26,6 +26,17 @@ final class PythonLane implements Lane
 {
     private const RUNNER = 'lanes/python/run.py';
 
+    /**
+     * The version that owns connector discovery.
+     *
+     * 0.19.0 added `load_installed_kinds()` and the
+     * `[project.entry-points."fancy_flow.nodes"]` group. Below it the runner finds
+     * no connectors at all — and would report every package as declaring no entry
+     * point, which is true and misleading: the engine has nothing to read them
+     * with. A wrong diagnosis is worse than a missing one, so the lane refuses.
+     */
+    public const MINIMUM_ENGINE = '0.19.0';
+
     public function name(): string
     {
         return 'python';
@@ -49,8 +60,12 @@ final class PythonLane implements Lane
         if (! PythonEnv::hasVenv()) {
             return 'no venv at lanes/python/.venv — run `php artisan lab:lanes:setup`';
         }
-        if ($this->engineVersion() === null) {
+        if (($version = $this->engineVersion()) === null) {
             return $this->engine().' is not installed in the venv — run `php artisan lab:lanes:setup`';
+        }
+        if (version_compare($version, self::MINIMUM_ENGINE, '<')) {
+            return $this->engine()." {$version} is older than ".self::MINIMUM_ENGINE
+                .', which is the version that discovers connector kinds — run `php artisan lab:lanes:setup`';
         }
 
         return null;

@@ -3,6 +3,10 @@
 use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocsController;
+use App\Http\Controllers\FlowController;
+use App\Http\Controllers\LaneController;
+use App\Http\Controllers\ParityController;
+use App\Http\Controllers\RunController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +25,23 @@ Route::redirect('/', '/dashboard')->name('home');
 
 Route::get('dashboard', DashboardController::class)->name('dashboard');
 Route::get('catalogue', CatalogueController::class)->name('catalogue');
+
+/*
+| The automations. Flows live in the engine's own workflow table, and a run is
+| QUEUED through `FancyFlow::dispatch()` rather than executed in the request —
+| the whole point of the engine's persistence being on.
+*/
+Route::get('flows', [FlowController::class, 'index'])->name('flows.index');
+Route::post('flows', [FlowController::class, 'store'])->name('flows.store');
+Route::get('flows/{workflow}', [FlowController::class, 'show'])->name('flows.show');
+Route::put('flows/{workflow}', [FlowController::class, 'update'])->name('flows.update');
+Route::post('flows/{workflow}/runs', [RunController::class, 'store'])->name('flows.runs.store');
+Route::post('flows/{workflow}/parity', [ParityController::class, 'store'])->name('flows.parity.store');
+
+Route::get('runs', [RunController::class, 'index'])->name('runs.index');
+Route::get('runs/{run}', [RunController::class, 'show'])->name('runs.show');
+
+Route::get('lanes', [LaneController::class, 'index'])->name('lanes.index');
 
 Route::get('docs', [DocsController::class, 'index'])->name('docs');
 Route::get('docs/connectors/{service}', [DocsController::class, 'connector'])->name('docs.connector');

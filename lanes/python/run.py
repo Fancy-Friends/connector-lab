@@ -5,17 +5,16 @@ on ``fancy-flow``, and writes ONE JSON object to stdout. Nothing else may reach
 stdout — a stray ``print`` in a connector would corrupt the answer — so anything
 this script wants to say goes to stderr or into ``notes``.
 
-Every installed ``fancy_<slug>`` package is loaded and its kinds registered.
-Derived from what is installed, exactly as the PHP lane's discovery is: a
-connector added to the venv is on this lane at the next run, and no lane carries
-a list of providers that could disagree with another's.
+Connector kinds come from the ENGINE's own discovery —
+``fancy_flow.load_installed_kinds`` over the
+``[project.entry-points."fancy_flow.nodes"]`` group — so a connector added to the
+venv is on this lane at the next run and no lane carries a list of providers that
+could disagree with another's.
 """
 
 from __future__ import annotations
 
-import importlib
 import json
-import pkgutil
 import sys
 import time
 from typing import Any
@@ -46,54 +45,61 @@ def engine_version() -> str | None:
         return None
 
 
-def connector_modules() -> list[str]:
-    """Installed ``fancy_<slug>`` packages, excluding the engine itself."""
-    found = [
-        module.name
-        for module in pkgutil.iter_modules()
-        if module.name.startswith("fancy_") and module.name not in {"fancy_flow", "fancy_connector_core"}
-    ]
-    return sorted(found)
+def installed_connector_distributions() -> list[str]:
+    """Installed ``fancy-<slug>`` distributions, excluding the engine itself.
+
+    Only used to say what is PRESENT but not discoverable. The engine decides
+    what loads; this decides what to complain about.
+    """
+    from importlib.metadata import distributions
+
+    names = {
+        (dist.metadata["Name"] or "")
+        for dist in distributions()
+        if (dist.metadata["Name"] or "").startswith("fancy-")
+    }
+    return sorted(names - {"fancy-flow", "fancy-connector-core"})
 
 
 def register_connectors(kinds: Any, executors: Any) -> int:
-    """Register every installed connector's node kinds. Returns how many."""
+    """Register every installed connector's node kinds, through the ENGINE.
+
+    ``fancy_flow.load_installed_kinds`` reads the
+    ``[project.entry-points."fancy_flow.nodes"]`` group and calls each named
+    module's ``register(kinds, executors)`` — the direct analogue of the PHP
+    twin's ``<Service>Flow::register()``. One pass registers the kind AND binds
+    its executor, so a kind cannot reach the editor with nothing behind it.
+
+    This lane used to discover connectors itself by scanning ``pkgutil`` for
+    ``fancy_*`` and importing ``<pkg>.flow``, which put the CONVENTION in the lane
+    instead of the engine — the same inversion as writing the builtin executors
+    here. ``fancy-flow`` 0.19.0 made it the engine's, so the scan is gone.
+
+    Both registries are passed EXPLICITLY, per the loader's own docstring: its
+    defaults fill a shared catalogue and a fresh executor registry, and bindings
+    made into a registry the run never consults are bindings that do nothing,
+    silently.
+    """
     import fancy_flow as ff
 
-    registered = 0
+    result = ff.load_installed_kinds(kinds, executors)
 
-    for name in connector_modules():
-        try:
-            flow = importlib.import_module(f"{name}.flow")
-        except ModuleNotFoundError:
-            # NAMED, not swallowed. A connector package with no `flow` module
-            # ships no node executors, so this lane simply does not have that
-            # kind — and a kind missing from one lane is exactly the asymmetry
-            # that makes a parity run compare two different sets of nodes.
-            NOTES.append(f"{name} ships no flow module — its nodes cannot run on this lane")
-            continue
-        except Exception as error:  # noqa: BLE001
-            NOTES.append(f"{name}.flow did not import: {error}")
-            continue
+    # Failures are REPORTED, one per package. The engine collects rather than
+    # swallowing them for the same reason this lane refuses to skip: a discovery
+    # pass that catches ImportError and carries on turns "this connector is
+    # broken" into "this connector is absent", and absent reads as fine.
+    for name, error in (result.failed or {}).items():
+        NOTES.append(f"{name} failed to register: {error}")
 
-        for attr in dir(flow):
-            if not attr.endswith("RUNNABLE_KINDS"):
-                continue
-            for entry in getattr(flow, attr) or []:
-                definition = entry.get("kind") if isinstance(entry, dict) else entry
-                executor = entry.get("executor") if isinstance(entry, dict) else getattr(entry, "executor", None)
-                if definition is None or executor is None:
-                    continue
-                kind = definition if isinstance(definition, ff.NodeKind) else ff.NodeKind.from_dict(definition)
-                kinds.register(kind)
-                # By id AND by alias: a graph saved with the short alias must find
-                # the same executor as one saved with the canonical id.
-                executors.bind(kind.name, executor)
-                for alias in getattr(kind, "aliases", None) or []:
-                    executors.bind(alias, executor)
-                registered += 1
+    # And what is installed but exposes no entry point at all — the state every
+    # `fancy-<slug>` is in until the flow modules are emitted. Invisible to the
+    # loader, because a package that declares nothing is indistinguishable from a
+    # package that is not there.
+    for dist in installed_connector_distributions():
+        if dist.replace("-", "_") not in {loaded.replace("-", "_") for loaded in result.loaded}:
+            NOTES.append(f"{dist} declares no fancy_flow.nodes entry point — its nodes cannot run on this lane")
 
-    return registered
+    return len(result.loaded)
 
 
 def main() -> None:

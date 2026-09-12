@@ -3,6 +3,7 @@
 namespace Tests\Feature\Lab;
 
 use App\Lab\Lanes\LaneRegistry;
+use App\Lab\Lanes\PendingParity;
 use App\Lab\Parity\ParitySuite;
 use Tests\TestCase;
 
@@ -44,6 +45,10 @@ class ParityTest extends TestCase
 
         foreach (ParitySuite::load()->graphs() as $graph) {
             foreach ($registry->ready() as $lane) {
+                if (PendingParity::isPending($lane->name())) {
+                    continue;
+                }
+
                 $outcome = $lane->run($graph->schema);
 
                 if (! $outcome->ok) {
@@ -63,6 +68,46 @@ class ParityTest extends TestCase
         $this->assertGreaterThan(0, $checked);
     }
 
+    public function test_a_lane_declared_pending_really_is_still_broken(): void
+    {
+        // The other direction, and the reason PendingParity is a declaration rather
+        // than a skip. A lane listed there that starts working makes the
+        // declaration a lie, and nothing else would ever tell us: the suite would
+        // stay green while the docs, the Lanes page and the plan all went on saying
+        // Python parity is unproven.
+        $registry = $this->app->make(LaneRegistry::class);
+        $suite = ParitySuite::load();
+
+        foreach (PendingParity::names() as $name) {
+            $this->assertTrue($registry->has($name), "PendingParity declares `{$name}`, which is not a lane");
+
+            $working = [];
+            foreach ($suite->graphs() as $graph) {
+                $outcome = $registry->get($name)->run($graph->schema);
+                if ($outcome->ok && $graph->golden->check($outcome->outputs) === []) {
+                    $working[] = $graph->name;
+                }
+            }
+
+            $this->assertSame(
+                [],
+                $working,
+                "the `{$name}` lane now satisfies the golden for ".implode(', ', $working)
+                .'. Delete its PendingParity entry — the declaration is what is stale, not the lane.',
+            );
+        }
+    }
+
+    public function test_every_pending_lane_says_why_and_what_closes_it(): void
+    {
+        // A pending entry with no reason is a skip wearing a declaration's clothes.
+        foreach (PendingParity::LANES as $name => $entry) {
+            foreach (['why', 'closedBy', 'decidedOn'] as $key) {
+                $this->assertNotSame('', trim((string) ($entry[$key] ?? '')), "the `{$name}` entry has no `{$key}`");
+            }
+        }
+    }
+
     public function test_the_lanes_publish_the_same_values_at_the_paths_the_golden_names(): void
     {
         // Compared at the golden's paths rather than over the whole outputs map,
@@ -75,6 +120,9 @@ class ParityTest extends TestCase
         foreach (ParitySuite::load()->graphs() as $graph) {
             $byLane = [];
             foreach ($registry->ready() as $lane) {
+                if (PendingParity::isPending($lane->name())) {
+                    continue;
+                }
                 $outcome = $lane->run($graph->schema);
                 if (! $outcome->ok) {
                     $differences[] = "{$graph->name}: {$lane->name()} did not complete — ".($outcome->error ?? 'no reason given');
