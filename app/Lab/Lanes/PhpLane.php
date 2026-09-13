@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lab\Lanes;
 
 use App\Lab\InstalledPackages;
+use App\Models\LaneRun;
 use FancyFlow\Laravel\FancyFlowManager;
 use FancyFlow\Runtime\RunEvent;
 use FancyFlow\Runtime\RunOptions;
@@ -163,18 +164,24 @@ final class PhpLane implements Lane
      * covers the key as well as the payload. A per-lane random identity would have
      * made that one field differ forever, for no reason anybody could see.
      *
-     * SHORT on purpose, and this is a finding rather than a preference.
+     * The derivation is the conformance case's, not the lab's: `"lab" +
+     * sha256(canonicalJson(schema))[0:8]`, with `canonicalJson` defined ONCE on
+     * the case (`input.runIdentity.canonicalJson`) and implemented here by
+     * `LaneRun::digestOf`. Every runner of that suite — this lab's three lanes
+     * and anybody else's — derives the same key from the same document, which is
+     * what lets the resulting literal be pinned and disagreed about.
+     *
+     * SHORT, and that started as a finding rather than a preference.
      * `<runKey>:<nodeId>` is what a connector receives, and Discord declares
-     * `idempotencyMaxLength: 25`. A longer key is REFUSED by the connector's own
-     * validation — `Idempotency::fit()` shortens only at the catalogue-wide 255, so
-     * a provider with a small limit rejects a perfectly legitimate engine-derived
-     * key instead of being handed a fitted one. That gap is Weaver's to close in
-     * the emitter, which already knows each provider's limit; until it does, the
-     * lane keeps its own key well inside the smallest one in the estate.
+     * `idempotencyMaxLength: 25`; `Idempotency::fit()` shortened only at the
+     * catalogue-wide 255, so a legitimate engine-derived key was refused by the
+     * connector's own validation. fancy-connector-core 0.4.0 closed that and the
+     * emitter now passes each provider's limit through — the short key is kept
+     * because a stable short key is good practice, not because it is required.
      */
     public static function runIdentityFor(array $schema): string
     {
-        return 'lab'.substr(hash('sha256', (string) json_encode($schema)), 0, 8);
+        return 'lab'.substr(LaneRun::digestOf($schema), 0, 8);
     }
 
     /**

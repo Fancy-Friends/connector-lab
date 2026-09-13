@@ -12,9 +12,11 @@ namespace App\Lab\Parity;
  * is right, and a faker that drifted in the shared definition would move all
  * three together, silently, in the one place the comparison is load-bearing.
  *
- * So every value here was read off the provider's own faker fixture by a human.
- * `why` carries the argument for each golden's trustworthiness and is required —
- * a golden nobody can justify is a number somebody copied out of a test run.
+ * So every value here was read off the provider's own faker fixture by a human,
+ * and lives in the estate's conformance table (`flow/connector-runs`) rather
+ * than in this repo — `ParitySuite` builds one of these per case. `why` carries
+ * the argument for each golden's trustworthiness and is required — a golden
+ * nobody can justify is a number somebody copied out of a test run.
  */
 final class Golden
 {
@@ -31,19 +33,6 @@ final class Golden
         public readonly array $deterministic = [],
         public readonly ?string $source = null,
     ) {}
-
-    /** @param array<string,mixed> $raw */
-    public static function fromArray(array $raw): self
-    {
-        return new self(
-            flow: (string) ($raw['flow'] ?? ''),
-            why: (string) ($raw['why'] ?? ''),
-            equals: (array) ($raw['equals'] ?? []),
-            matches: (array) ($raw['matches'] ?? []),
-            deterministic: array_values((array) ($raw['deterministic'] ?? [])),
-            source: isset($raw['source']) ? (string) $raw['source'] : null,
-        );
-    }
 
     /**
      * What is wrong with this outcome — one sentence per failure, each NAMING the

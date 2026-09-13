@@ -30,7 +30,7 @@ class PhpLaneTest extends TestCase
 
     public function test_it_runs_the_parity_graph_and_satisfies_the_golden(): void
     {
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
         $lane = $this->app->make(LaneRegistry::class)->get('php');
 
         $outcome = $lane->run($graph->schema);
@@ -44,7 +44,7 @@ class PhpLaneTest extends TestCase
         // The graph says `mode: fake`. If that were ignored the node would try to
         // reach api.stripe.com, and a lab whose parity suite quietly calls a
         // payment provider is not a lab.
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
 
         $outcome = $this->app->make(LaneRegistry::class)->get('php')->run($graph->schema);
 
@@ -57,7 +57,7 @@ class PhpLaneTest extends TestCase
         // unchanged graph must publish an identical payload. Without this the
         // cross-lane comparison is untrustworthy in the boring direction: two
         // lanes could differ because either one is simply non-deterministic.
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
         $lane = $this->app->make(LaneRegistry::class)->get('php');
 
         $first = $lane->run($graph->schema);
@@ -74,7 +74,7 @@ class PhpLaneTest extends TestCase
     {
         // The executor emits `stripe customer_create cus_… (fake)`. A run whose
         // log is empty is indistinguishable from one that skipped the node.
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
 
         $outcome = $this->app->make(LaneRegistry::class)->get('php')->run($graph->schema);
 

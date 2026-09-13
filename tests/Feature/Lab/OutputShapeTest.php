@@ -32,7 +32,7 @@ class OutputShapeTest extends TestCase
     {
         // The corrected finding. Not TS-only, not PHP-only: both.
         foreach (['php', 'node'] as $name) {
-            $outcome = $this->lane($name)->run(ParitySuite::load()->graph('stripe-customer-fake')->schema);
+            $outcome = $this->lane($name)->run(ParitySuite::load()->graph('0001-stripe-customer-fake')->schema);
 
             $this->assertTrue($outcome->ok, "{$name}: ".($outcome->error ?? ''));
             $this->assertArrayHasKey(
@@ -49,7 +49,7 @@ class OutputShapeTest extends TestCase
         // The surface a host actually reads, and the reason the envelope is not
         // worth filing as a defect: a flow's RESULT is identical in both runtimes.
         foreach (['php', 'node'] as $name) {
-            $outcome = $this->lane($name)->run(ParitySuite::load()->graph('stripe-customer-fake')->schema);
+            $outcome = $this->lane($name)->run(ParitySuite::load()->graph('0001-stripe-customer-fake')->schema);
 
             $this->assertArrayNotHasKey('__port', (array) $outcome->outputs['out'], "{$name} wraps the terminal output");
             $this->assertSame('fake', $outcome->outputs['out']['mode'] ?? null);
@@ -61,7 +61,7 @@ class OutputShapeTest extends TestCase
         // The strongest statement the evidence supports, and stronger than the one
         // that was reported: not "identical at the paths the golden names" but
         // identical across EVERY node, envelope included.
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
 
         $php = $this->lane('php')->run($graph->schema);
         $node = $this->lane('node')->run($graph->schema);

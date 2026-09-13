@@ -16,6 +16,7 @@
  * share state with it.
  */
 import { readFileSync } from "node:fs";
+import { runIdentityFor } from "./identity.mjs";
 
 /** Everything this run wants to say that is not the answer. */
 const notes = [];
@@ -31,6 +32,14 @@ async function main() {
   const { schema, initialInputs = {}, run } = payload;
 
   if (!schema) fail("no schema was given on stdin");
+
+  // The identity PHP sent must be the one this lane derives. Taking PHP's word
+  // for it would make "every lane sends the same key" true by construction and
+  // false in fact the day the two canonical forms diverge — which they did,
+  // silently, until this lane started checking.
+  if (run && run !== runIdentityFor(schema)) {
+    fail(`the run identity supplied (${run}) is not the one this lane derives (${runIdentityFor(schema)}) — the lanes disagree on canonical JSON`);
+  }
 
   const { runFlow } = await import("@particle-academy/fancy-flow/engine");
   const { registerNodeKind } = await import("@particle-academy/fancy-flow/registry");

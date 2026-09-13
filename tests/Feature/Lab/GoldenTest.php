@@ -20,8 +20,10 @@ use Tests\TestCase;
  */
 class GoldenTest extends TestCase
 {
-    public function test_every_parity_graph_has_a_golden_and_every_golden_a_graph(): void
+    public function test_every_parity_graph_has_a_golden(): void
     {
+        // A graph and its golden are ONE conformance case now, so the other
+        // direction — a golden naming a graph that is not there — cannot occur.
         $suite = ParitySuite::load();
 
         $this->assertNotEmpty($suite->graphs(), 'no parity graphs — the lanes would agree about nothing');
@@ -29,8 +31,6 @@ class GoldenTest extends TestCase
         foreach ($suite->graphs() as $graph) {
             $this->assertNotNull($graph->golden, "{$graph->name} has no golden expectation");
         }
-
-        $this->assertSame([], $suite->goldensWithoutGraph(), 'goldens naming a graph that is not there');
     }
 
     public function test_a_golden_asserts_something(): void
@@ -49,14 +49,14 @@ class GoldenTest extends TestCase
 
     public function test_a_golden_accepts_the_outcome_it_describes(): void
     {
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
 
         $this->assertSame([], $graph->golden->check($this->goodOutputs()));
     }
 
     public function test_a_golden_refuses_a_wrong_value_and_names_the_path(): void
     {
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
 
         $outputs = $this->goodOutputs();
         $outputs['out']['data']['created'] = 1767225601;
@@ -72,7 +72,7 @@ class GoldenTest extends TestCase
         // An absent path and a matching one must not reach the same verdict: a
         // lane that published nothing at all would otherwise satisfy every
         // golden it was checked against.
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
 
         $failures = $graph->golden->check([]);
 
@@ -84,7 +84,7 @@ class GoldenTest extends TestCase
     {
         // `"1767225600"` and `1767225600` are different answers, and a loose
         // comparison would let a runtime that JSON-stringified its numbers pass.
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
 
         $outputs = $this->goodOutputs();
         $outputs['out']['data']['created'] = '1767225600';
@@ -97,7 +97,7 @@ class GoldenTest extends TestCase
         // `cus_NffrFeUfNV2Hib` is the shape of a REAL Stripe customer id. The
         // golden's first pattern accepted it, which is the reassuring reading: a
         // faked record indistinguishable from a real one in a log or a database.
-        $graph = ParitySuite::load()->graph('stripe-customer-fake');
+        $graph = ParitySuite::load()->graph('0001-stripe-customer-fake');
 
         $outputs = $this->goodOutputs();
         $outputs['out']['data']['id'] = 'cus_NffrFeUfNV2Hib';

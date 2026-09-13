@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Lab;
 
+use App\Lab\Parity\ParitySuite;
 use FancyFlow\Laravel\Jobs\AdvanceWorkflowJob;
 use FancyFlow\Laravel\Models\Workflow;
 use FancyFlow\Laravel\Models\WorkflowRun;
@@ -50,7 +51,7 @@ class FlowsTest extends TestCase
         // Seeding from the parity suite is the point: the graph the lanes compare
         // is the same graph a person opens in the editor, so a defect in one is
         // visible in the other.
-        $this->post('/flows', ['from' => 'stripe-customer-fake'])->assertRedirect();
+        $this->post('/flows', ['from' => '0001-stripe-customer-fake'])->assertRedirect();
 
         $flow = Workflow::latest('id')->first();
 
@@ -110,7 +111,7 @@ class FlowsTest extends TestCase
             'graph' => ['nodes' => [['id' => 'x', 'kind' => 'no_such_kind', 'config' => [], 'position' => ['x' => 0, 'y' => 0]]], 'edges' => []],
         ]])->assertSessionHasErrors('schema');
 
-        $this->assertSame('stripe-customer-fake', $flow->fresh()->schema['$name'] ?? 'stripe-customer-fake');
+        $this->assertSame($flow->schema, $flow->fresh()->schema, 'a refused graph must leave the stored one untouched');
     }
 
     public function test_running_a_flow_queues_a_durable_run(): void
@@ -165,7 +166,7 @@ class FlowsTest extends TestCase
 
     private function aFlow(): Workflow
     {
-        $schema = json_decode((string) file_get_contents(resource_path('parity/flows/stripe-customer-fake.json')), true);
+        $schema = ParitySuite::load()->graph('0001-stripe-customer-fake')->schema;
 
         return Workflow::create(['name' => $schema['name'], 'schema' => $schema, 'version' => 1]);
     }

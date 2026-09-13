@@ -32,29 +32,52 @@ class LaneRun extends Model
     /**
      * The frozen identity of a graph.
      *
-     * Canonical JSON — keys sorted at every depth — so the digest moves when the
-     * graph moves and not when a key order does.
+     * Canonical JSON, in the form fancy-conformance DEFINES on the connector-runs
+     * case (`input.runIdentity.canonicalJson`): keys sorted by code unit at every
+     * depth, array order kept, separators `,` and `:` only, slashes and unicode
+     * unescaped, numbers as they came. The run identity every lane sends is
+     * derived from this digest, so the definition is not the lab's to vary — a
+     * PHP runner and a Node runner must reach the same bytes from the same
+     * document or they send different idempotency keys for the same step.
+     *
+     * Pinned by `CanonicalJsonTest`, which found this method emitting a LIST
+     * with its indices as keys. It had been doing so since it was written, and
+     * nothing noticed because the digest only ever met itself.
      */
     public static function digestOf(array $schema): string
     {
         return hash('sha256', self::canonical($schema));
     }
 
+    private const JSON = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+
     private static function canonical(mixed $value): string
     {
-        if (is_array($value)) {
-            if (! array_is_list($value)) {
-                ksort($value);
-            }
-            $parts = [];
-            foreach ($value as $key => $item) {
-                $parts[] = json_encode((string) $key).':'.self::canonical($item);
-            }
-
-            return array_is_list($value) ? '['.implode(',', $parts).']' : '{'.implode(',', $parts).'}';
+        if (! is_array($value)) {
+            return (string) json_encode($value, self::JSON | JSON_PRESERVE_ZERO_FRACTION);
         }
 
-        return (string) json_encode($value, JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);
+        // An empty PHP array is a list here, so `{}` in a document arrives as
+        // `[]`: json_decode(assoc) — which the conformance loader itself uses —
+        // has already lost the distinction and nothing downstream can recover
+        // it. So the rule, sent upstream for the definition: an EMPTY OBJECT
+        // canonicalises as `[]`. The Node lane applies it on its side
+        // (`lanes/node/identity.mjs`); without it the two runtimes derive
+        // different keys from the case graph, which has three `config: {}`.
+        if (array_is_list($value)) {
+            return '['.implode(',', array_map(self::canonical(...), $value)).']';
+        }
+
+        // SORT_STRING: bytewise, which is code-point order for UTF-8 — and PHP
+        // has already turned "9" and "10" into integers, which the default
+        // flags would order numerically.
+        ksort($value, SORT_STRING);
+        $parts = [];
+        foreach ($value as $key => $item) {
+            $parts[] = json_encode((string) $key, self::JSON).':'.self::canonical($item);
+        }
+
+        return '{'.implode(',', $parts).'}';
     }
 
     /** Did this row satisfy its golden? A run that completed is not the same as a run that was right. */
