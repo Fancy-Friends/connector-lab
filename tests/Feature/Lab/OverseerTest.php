@@ -346,4 +346,29 @@ class OverseerTest extends TestCase
             ->assertOk()
             ->assertInertia(fn ($page) => $page->component('overseer/Index')->has('proposals'));
     }
+
+    public function test_a_decided_proposal_stays_on_the_page_past_the_open_proposal_cut(): void
+    {
+        // Every planning pass adds its proposals and nothing retires the earlier
+        // ones, so open proposals outgrow any page cut. A proposal somebody has
+        // JUST rejected sorts after every open one, and behind a single cut it
+        // vanished from the page without trace — the browser suite found it on
+        // the day's third pass, with 243 open proposals against a cut of 200.
+        $row = fn (string $status): array => [
+            'batch' => 'b', 'planner' => 'coverage', 'spec' => [], 'spec_digest' => 'd',
+            'title' => 't', 'rationale' => 'r', 'graph' => [], 'graph_digest' => 'g', 'covers' => [],
+            'status' => $status,
+        ];
+        for ($i = 0; $i < 205; $i++) {
+            OverseerProposal::create($row(OverseerProposal::PROPOSED));
+        }
+        $rejected = OverseerProposal::create($row(OverseerProposal::REJECTED) + ['decided_reason' => 'covered already', 'decided_at' => now()]);
+
+        $this->get('/overseer')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where(
+                'proposals',
+                fn ($proposals) => collect($proposals)->contains(fn (array $p): bool => $p['id'] === $rejected->id && $p['reason'] === 'covered already'),
+            ));
+    }
 }

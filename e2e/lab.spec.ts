@@ -62,8 +62,9 @@ test.describe('flows', () => {
         await expect(panel.getByText(/particle-academy\/fancy-flow-php \d+\.\d+\.\d+/)).toBeVisible();
         await expect(panel.getByText(/@particle-academy\/fancy-flow \d+\.\d+\.\d+/)).toBeVisible();
         // The declared gap is on the page, in the engine's own words — never a
-        // lane silently missing from the list.
-        await expect(panel.getByText(/fancy-flow \d+\.\d+\.\d+/)).toBeVisible();
+        // lane silently missing from the list. Anchored: the Python engine is
+        // plain `fancy-flow`, which is also the tail of Node's package name.
+        await expect(panel.getByText(/^fancy-flow \d+\.\d+\.\d+/)).toBeVisible();
     });
 
     test('run queues a durable run that completes through the worker', async ({ page }) => {
@@ -166,13 +167,18 @@ test.describe('lanes', () => {
         await page.goto('/lanes');
         await expectLabShell(page);
 
+        // Each lane's card carries its engine version. Scoped to the card: the
+        // recent-runs table below repeats a version per row, so a page-wide
+        // count says how many runs there have been, not how many lanes.
         for (const language of ['PHP', 'Node', 'Python']) {
-            await expect(page.getByRole('heading', { level: 2, name: language })).toBeVisible();
+            const heading = page.getByRole('heading', { level: 2, name: language });
+            await expect(heading).toBeVisible();
+            await expect(heading.locator('xpath=ancestor::div[2]').getByText(/^\d+\.\d+\.\d+$/)).toBeVisible();
         }
-        await expect(page.getByText(/^\d+\.\d+\.\d+$/)).toHaveCount(3);
 
-        // Declared, not skipped — the same constant the parity suite reads.
-        await expect(page.getByText(/parity is unproven — declared, not skipped/)).toBeVisible();
+        // Declared, not skipped — the same constant the parity suite reads. The
+        // sentence is the callout's accessible NAME, not its text.
+        await expect(page.getByRole('alert', { name: /parity is unproven — declared, not skipped/ })).toBeVisible();
         await expect(page.getByText(/Closed by:/)).toBeVisible();
     });
 });

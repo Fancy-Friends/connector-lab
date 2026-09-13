@@ -57,11 +57,24 @@ final class OverseerController extends Controller
                     'at' => $batch->created_at?->toIso8601String(),
                 ])
                 ->all(),
+            // Open proposals first, newest first, then the decided ones — each
+            // under its OWN cut. One cut over the ordered union let a proposal
+            // somebody had JUST rejected fall off the page: every planning pass
+            // adds its proposals and nothing retires the earlier ones, so open
+            // proposals outgrow any single cut and everything sorted after them
+            // vanishes without trace.
             'proposals' => OverseerProposal::query()
-                ->orderByRaw("case status when 'proposed' then 0 else 1 end")
+                ->where('status', OverseerProposal::PROPOSED)
                 ->latest('id')
                 ->limit(200)
                 ->get()
+                ->concat(
+                    OverseerProposal::query()
+                        ->where('status', '!=', OverseerProposal::PROPOSED)
+                        ->latest('id')
+                        ->limit(50)
+                        ->get(),
+                )
                 ->map(fn (OverseerProposal $proposal): array => [
                     'id' => $proposal->id,
                     'title' => $proposal->title,
