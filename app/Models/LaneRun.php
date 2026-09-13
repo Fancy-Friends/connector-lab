@@ -60,10 +60,10 @@ class LaneRun extends Model
         // An empty PHP array is a list here, so `{}` in a document arrives as
         // `[]`: json_decode(assoc) — which the conformance loader itself uses —
         // has already lost the distinction and nothing downstream can recover
-        // it. So the rule, sent upstream for the definition: an EMPTY OBJECT
-        // canonicalises as `[]`. The Node lane applies it on its side
-        // (`lanes/node/identity.mjs`); without it the two runtimes derive
-        // different keys from the case graph, which has three `config: {}`.
+        // it. So the rule, now the definition's (fancy-conformance 0.21.2): an
+        // EMPTY OBJECT canonicalises as `[]`. The Node lane applies it on its
+        // side (`lanes/node/identity.mjs`); without it the two runtimes derive
+        // different keys from the case graph, whose two node configs are `{}`.
         if (array_is_list($value)) {
             return '['.implode(',', array_map(self::canonical(...), $value)).']';
         }
