@@ -49,25 +49,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/amazon-ses-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/amazon-ses-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/amazon-ses-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-amazon-ses",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -85,9 +85,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html",
             "install": {
-                "npm": "npm install @particle-academy/amazon-ses-ui@0.3.3 @particle-academy/amazon-ses-js@0.3.3",
-                "packagist": "composer require particle-academy/amazon-ses-php:^0.3.3",
-                "pypi": "pip install fancy-amazon-ses==0.3.3"
+                "npm": "npm install @particle-academy/amazon-ses-ui@0.3.4 @particle-academy/amazon-ses-js@0.3.4",
+                "packagist": "composer require particle-academy/amazon-ses-php:^0.3.4",
+                "pypi": "pip install fancy-amazon-ses==0.3.4"
             }
         },
         {
@@ -136,25 +136,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/buffer-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/buffer-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/buffer-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-buffer",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -172,9 +172,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.buffer.com/examples/create-text-post.html",
             "install": {
-                "npm": "npm install @particle-academy/buffer-ui@0.1.2 @particle-academy/buffer-js@0.1.2",
-                "packagist": "composer require particle-academy/buffer-php:^0.1.2",
-                "pypi": "pip install fancy-buffer==0.1.2"
+                "npm": "npm install @particle-academy/buffer-ui@0.1.3 @particle-academy/buffer-js@0.1.3",
+                "packagist": "composer require particle-academy/buffer-php:^0.1.3",
+                "pypi": "pip install fancy-buffer==0.1.3"
             }
         },
         {
@@ -220,25 +220,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/discord-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/discord-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/discord-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-discord",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -257,9 +257,9 @@
             "sideEffects": "idempotent",
             "docs": "https://docs.discord.com/developers/resources/message#create-message",
             "install": {
-                "npm": "npm install @particle-academy/discord-ui@0.1.2 @particle-academy/discord-js@0.1.2",
-                "packagist": "composer require particle-academy/discord-php:^0.1.2",
-                "pypi": "pip install fancy-discord==0.1.2"
+                "npm": "npm install @particle-academy/discord-ui@0.1.3 @particle-academy/discord-js@0.1.3",
+                "packagist": "composer require particle-academy/discord-php:^0.1.3",
+                "pypi": "pip install fancy-discord==0.1.3"
             }
         },
         {
@@ -311,25 +311,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/facebook-lead-ads-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/facebook-lead-ads-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/facebook-lead-ads-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-facebook-lead-ads",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -347,9 +347,9 @@
             "sideEffects": "none",
             "docs": "https://developers.facebook.com/docs/marketing-api/guides/lead-ads/retrieving",
             "install": {
-                "npm": "npm install @particle-academy/facebook-lead-ads-ui@0.1.2 @particle-academy/facebook-lead-ads-js@0.1.2",
-                "packagist": "composer require particle-academy/facebook-lead-ads-php:^0.1.2",
-                "pypi": "pip install fancy-facebook-lead-ads==0.1.2"
+                "npm": "npm install @particle-academy/facebook-lead-ads-ui@0.1.3 @particle-academy/facebook-lead-ads-js@0.1.3",
+                "packagist": "composer require particle-academy/facebook-lead-ads-php:^0.1.3",
+                "pypi": "pip install fancy-facebook-lead-ads==0.1.3"
             }
         },
         {
@@ -401,25 +401,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/facebook-lead-ads-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/facebook-lead-ads-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/facebook-lead-ads-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-facebook-lead-ads",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -437,9 +437,9 @@
             "sideEffects": null,
             "docs": "https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-leadgen/",
             "install": {
-                "npm": "npm install @particle-academy/facebook-lead-ads-ui@0.1.2 @particle-academy/facebook-lead-ads-js@0.1.2",
-                "packagist": "composer require particle-academy/facebook-lead-ads-php:^0.1.2",
-                "pypi": "pip install fancy-facebook-lead-ads==0.1.2"
+                "npm": "npm install @particle-academy/facebook-lead-ads-ui@0.1.3 @particle-academy/facebook-lead-ads-js@0.1.3",
+                "packagist": "composer require particle-academy/facebook-lead-ads-php:^0.1.3",
+                "pypi": "pip install fancy-facebook-lead-ads==0.1.3"
             }
         },
         {
@@ -489,25 +489,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/facebook-pages-ui",
-                    "version": "0.4.2",
+                    "version": "0.4.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/facebook-pages-js",
-                    "version": "0.4.2",
+                    "version": "0.4.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/facebook-pages-php",
-                    "version": "0.4.2",
+                    "version": "0.4.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-facebook-pages",
-                    "version": "0.4.2",
+                    "version": "0.4.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -525,9 +525,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.facebook.com/docs/graph-api/reference/page/feed/#publish",
             "install": {
-                "npm": "npm install @particle-academy/facebook-pages-ui@0.4.2 @particle-academy/facebook-pages-js@0.4.2",
-                "packagist": "composer require particle-academy/facebook-pages-php:^0.4.2",
-                "pypi": "pip install fancy-facebook-pages==0.4.2"
+                "npm": "npm install @particle-academy/facebook-pages-ui@0.4.3 @particle-academy/facebook-pages-js@0.4.3",
+                "packagist": "composer require particle-academy/facebook-pages-php:^0.4.3",
+                "pypi": "pip install fancy-facebook-pages==0.4.3"
             }
         },
         {
@@ -575,25 +575,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/gmail-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/gmail-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/gmail-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-gmail",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -611,9 +611,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/send",
             "install": {
-                "npm": "npm install @particle-academy/gmail-ui@0.3.3 @particle-academy/gmail-js@0.3.3",
-                "packagist": "composer require particle-academy/gmail-php:^0.3.3",
-                "pypi": "pip install fancy-gmail==0.3.3"
+                "npm": "npm install @particle-academy/gmail-ui@0.3.4 @particle-academy/gmail-js@0.3.4",
+                "packagist": "composer require particle-academy/gmail-php:^0.3.4",
+                "pypi": "pip install fancy-gmail==0.3.4"
             }
         },
         {
@@ -661,25 +661,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/google-ads-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/google-ads-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/google-ads-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-google-ads",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -698,9 +698,9 @@
             "sideEffects": "none",
             "docs": "https://developers.google.com/google-ads/api/rest/reference/rest/v25/customers/listAccessibleCustomers",
             "install": {
-                "npm": "npm install @particle-academy/google-ads-ui@0.1.2 @particle-academy/google-ads-js@0.1.2",
-                "packagist": "composer require particle-academy/google-ads-php:^0.1.2",
-                "pypi": "pip install fancy-google-ads==0.1.2"
+                "npm": "npm install @particle-academy/google-ads-ui@0.1.3 @particle-academy/google-ads-js@0.1.3",
+                "packagist": "composer require particle-academy/google-ads-php:^0.1.3",
+                "pypi": "pip install fancy-google-ads==0.1.3"
             }
         },
         {
@@ -748,25 +748,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/google-analytics-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/google-analytics-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/google-analytics-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-google-analytics",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -784,9 +784,9 @@
             "sideEffects": "none",
             "docs": "https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport",
             "install": {
-                "npm": "npm install @particle-academy/google-analytics-ui@0.3.3 @particle-academy/google-analytics-js@0.3.3",
-                "packagist": "composer require particle-academy/google-analytics-php:^0.3.3",
-                "pypi": "pip install fancy-google-analytics==0.3.3"
+                "npm": "npm install @particle-academy/google-analytics-ui@0.3.4 @particle-academy/google-analytics-js@0.3.4",
+                "packagist": "composer require particle-academy/google-analytics-php:^0.3.4",
+                "pypi": "pip install fancy-google-analytics==0.3.4"
             }
         },
         {
@@ -834,25 +834,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/google-docs-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/google-docs-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/google-docs-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-google-docs",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -870,9 +870,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/create",
             "install": {
-                "npm": "npm install @particle-academy/google-docs-ui@0.3.3 @particle-academy/google-docs-js@0.3.3",
-                "packagist": "composer require particle-academy/google-docs-php:^0.3.3",
-                "pypi": "pip install fancy-google-docs==0.3.3"
+                "npm": "npm install @particle-academy/google-docs-ui@0.3.4 @particle-academy/google-docs-js@0.3.4",
+                "packagist": "composer require particle-academy/google-docs-php:^0.3.4",
+                "pypi": "pip install fancy-google-docs==0.3.4"
             }
         },
         {
@@ -920,25 +920,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/google-drive-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/google-drive-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/google-drive-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-google-drive",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -956,9 +956,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/create",
             "install": {
-                "npm": "npm install @particle-academy/google-drive-ui@0.3.3 @particle-academy/google-drive-js@0.3.3",
-                "packagist": "composer require particle-academy/google-drive-php:^0.3.3",
-                "pypi": "pip install fancy-google-drive==0.3.3"
+                "npm": "npm install @particle-academy/google-drive-ui@0.3.4 @particle-academy/google-drive-js@0.3.4",
+                "packagist": "composer require particle-academy/google-drive-php:^0.3.4",
+                "pypi": "pip install fancy-google-drive==0.3.4"
             }
         },
         {
@@ -1006,25 +1006,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/google-sheets-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/google-sheets-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/google-sheets-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-google-sheets",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1042,9 +1042,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/append",
             "install": {
-                "npm": "npm install @particle-academy/google-sheets-ui@0.3.3 @particle-academy/google-sheets-js@0.3.3",
-                "packagist": "composer require particle-academy/google-sheets-php:^0.3.3",
-                "pypi": "pip install fancy-google-sheets==0.3.3"
+                "npm": "npm install @particle-academy/google-sheets-ui@0.3.4 @particle-academy/google-sheets-js@0.3.4",
+                "packagist": "composer require particle-academy/google-sheets-php:^0.3.4",
+                "pypi": "pip install fancy-google-sheets==0.3.4"
             }
         },
         {
@@ -1092,25 +1092,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/google-slides-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/google-slides-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/google-slides-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-google-slides",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1128,9 +1128,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/create",
             "install": {
-                "npm": "npm install @particle-academy/google-slides-ui@0.3.3 @particle-academy/google-slides-js@0.3.3",
-                "packagist": "composer require particle-academy/google-slides-php:^0.3.3",
-                "pypi": "pip install fancy-google-slides==0.3.3"
+                "npm": "npm install @particle-academy/google-slides-ui@0.3.4 @particle-academy/google-slides-js@0.3.4",
+                "packagist": "composer require particle-academy/google-slides-php:^0.3.4",
+                "pypi": "pip install fancy-google-slides==0.3.4"
             }
         },
         {
@@ -1178,25 +1178,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/hubspot-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/hubspot-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/hubspot-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-hubspot",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1215,9 +1215,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.hubspot.com/docs/reference/api/crm/objects/contacts",
             "install": {
-                "npm": "npm install @particle-academy/hubspot-ui@0.3.3 @particle-academy/hubspot-js@0.3.3",
-                "packagist": "composer require particle-academy/hubspot-php:^0.3.3",
-                "pypi": "pip install fancy-hubspot==0.3.3"
+                "npm": "npm install @particle-academy/hubspot-ui@0.3.4 @particle-academy/hubspot-js@0.3.4",
+                "packagist": "composer require particle-academy/hubspot-php:^0.3.4",
+                "pypi": "pip install fancy-hubspot==0.3.4"
             }
         },
         {
@@ -1267,25 +1267,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/instagram-business-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/instagram-business-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/instagram-business-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-instagram-business",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1303,9 +1303,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.facebook.com/docs/instagram-platform/content-publishing/#create-a-container",
             "install": {
-                "npm": "npm install @particle-academy/instagram-business-ui@0.1.2 @particle-academy/instagram-business-js@0.1.2",
-                "packagist": "composer require particle-academy/instagram-business-php:^0.1.2",
-                "pypi": "pip install fancy-instagram-business==0.1.2"
+                "npm": "npm install @particle-academy/instagram-business-ui@0.1.3 @particle-academy/instagram-business-js@0.1.3",
+                "packagist": "composer require particle-academy/instagram-business-php:^0.1.3",
+                "pypi": "pip install fancy-instagram-business==0.1.3"
             }
         },
         {
@@ -1355,25 +1355,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/instagram-business-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/instagram-business-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/instagram-business-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-instagram-business",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1391,9 +1391,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.facebook.com/docs/instagram-platform/content-publishing/#publish-the-container",
             "install": {
-                "npm": "npm install @particle-academy/instagram-business-ui@0.1.2 @particle-academy/instagram-business-js@0.1.2",
-                "packagist": "composer require particle-academy/instagram-business-php:^0.1.2",
-                "pypi": "pip install fancy-instagram-business==0.1.2"
+                "npm": "npm install @particle-academy/instagram-business-ui@0.1.3 @particle-academy/instagram-business-js@0.1.3",
+                "packagist": "composer require particle-academy/instagram-business-php:^0.1.3",
+                "pypi": "pip install fancy-instagram-business==0.1.3"
             }
         },
         {
@@ -1441,25 +1441,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/linkedin-ads-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/linkedin-ads-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/linkedin-ads-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-linkedin-ads",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1478,9 +1478,9 @@
             "sideEffects": "none",
             "docs": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-campaigns?view=li-lms-2026-07#get-a-campaign",
             "install": {
-                "npm": "npm install @particle-academy/linkedin-ads-ui@0.1.2 @particle-academy/linkedin-ads-js@0.1.2",
-                "packagist": "composer require particle-academy/linkedin-ads-php:^0.1.2",
-                "pypi": "pip install fancy-linkedin-ads==0.1.2"
+                "npm": "npm install @particle-academy/linkedin-ads-ui@0.1.3 @particle-academy/linkedin-ads-js@0.1.3",
+                "packagist": "composer require particle-academy/linkedin-ads-php:^0.1.3",
+                "pypi": "pip install fancy-linkedin-ads==0.1.3"
             }
         },
         {
@@ -1526,25 +1526,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/monday-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/monday-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/monday-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-monday",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1562,9 +1562,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developer.monday.com/api-reference/reference/items#create-an-item",
             "install": {
-                "npm": "npm install @particle-academy/monday-ui@0.3.3 @particle-academy/monday-js@0.3.3",
-                "packagist": "composer require particle-academy/monday-php:^0.3.3",
-                "pypi": "pip install fancy-monday==0.3.3"
+                "npm": "npm install @particle-academy/monday-ui@0.3.4 @particle-academy/monday-js@0.3.4",
+                "packagist": "composer require particle-academy/monday-php:^0.3.4",
+                "pypi": "pip install fancy-monday==0.3.4"
             }
         },
         {
@@ -1612,25 +1612,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/notion-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/notion-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/notion-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-notion",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1649,9 +1649,9 @@
             "sideEffects": "none",
             "docs": "https://developers.notion.com/reference/retrieve-page-markdown",
             "install": {
-                "npm": "npm install @particle-academy/notion-ui@0.1.2 @particle-academy/notion-js@0.1.2",
-                "packagist": "composer require particle-academy/notion-php:^0.1.2",
-                "pypi": "pip install fancy-notion==0.1.2"
+                "npm": "npm install @particle-academy/notion-ui@0.1.3 @particle-academy/notion-js@0.1.3",
+                "packagist": "composer require particle-academy/notion-php:^0.1.3",
+                "pypi": "pip install fancy-notion==0.1.3"
             }
         },
         {
@@ -1697,25 +1697,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/resend-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/resend-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/resend-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-resend",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1733,9 +1733,9 @@
             "sideEffects": "idempotent",
             "docs": "https://resend.com/docs/api-reference/emails/send-email",
             "install": {
-                "npm": "npm install @particle-academy/resend-ui@0.3.3 @particle-academy/resend-js@0.3.3",
-                "packagist": "composer require particle-academy/resend-php:^0.3.3",
-                "pypi": "pip install fancy-resend==0.3.3"
+                "npm": "npm install @particle-academy/resend-ui@0.3.4 @particle-academy/resend-js@0.3.4",
+                "packagist": "composer require particle-academy/resend-php:^0.3.4",
+                "pypi": "pip install fancy-resend==0.3.4"
             }
         },
         {
@@ -1783,25 +1783,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/slack-ui",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/slack-js",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/slack-php",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-slack",
-                    "version": "0.1.2",
+                    "version": "0.1.3",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1820,9 +1820,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://docs.slack.dev/reference/methods/chat.postMessage",
             "install": {
-                "npm": "npm install @particle-academy/slack-ui@0.1.2 @particle-academy/slack-js@0.1.2",
-                "packagist": "composer require particle-academy/slack-php:^0.1.2",
-                "pypi": "pip install fancy-slack==0.1.2"
+                "npm": "npm install @particle-academy/slack-ui@0.1.3 @particle-academy/slack-js@0.1.3",
+                "packagist": "composer require particle-academy/slack-php:^0.1.3",
+                "pypi": "pip install fancy-slack==0.1.3"
             }
         },
         {
@@ -1868,25 +1868,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/square-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/square-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/square-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-square",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1905,9 +1905,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developer.squareup.com/reference/square/payments-api/create-payment",
             "install": {
-                "npm": "npm install @particle-academy/square-ui@0.3.3 @particle-academy/square-js@0.3.3",
-                "packagist": "composer require particle-academy/square-php:^0.3.3",
-                "pypi": "pip install fancy-square==0.3.3"
+                "npm": "npm install @particle-academy/square-ui@0.3.4 @particle-academy/square-js@0.3.4",
+                "packagist": "composer require particle-academy/square-php:^0.3.4",
+                "pypi": "pip install fancy-square==0.3.4"
             }
         },
         {
@@ -1953,25 +1953,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/stripe-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/stripe-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/stripe-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-stripe",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -1990,9 +1990,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://docs.stripe.com/api/customers/create",
             "install": {
-                "npm": "npm install @particle-academy/stripe-ui@0.3.3 @particle-academy/stripe-js@0.3.3",
-                "packagist": "composer require particle-academy/stripe-php:^0.3.3",
-                "pypi": "pip install fancy-stripe==0.3.3"
+                "npm": "npm install @particle-academy/stripe-ui@0.3.4 @particle-academy/stripe-js@0.3.4",
+                "packagist": "composer require particle-academy/stripe-php:^0.3.4",
+                "pypi": "pip install fancy-stripe==0.3.4"
             }
         },
         {
@@ -2038,25 +2038,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/stripe-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/stripe-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/stripe-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-stripe",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -2075,9 +2075,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://docs.stripe.com/api/payment_intents/create",
             "install": {
-                "npm": "npm install @particle-academy/stripe-ui@0.3.3 @particle-academy/stripe-js@0.3.3",
-                "packagist": "composer require particle-academy/stripe-php:^0.3.3",
-                "pypi": "pip install fancy-stripe==0.3.3"
+                "npm": "npm install @particle-academy/stripe-ui@0.3.4 @particle-academy/stripe-js@0.3.4",
+                "packagist": "composer require particle-academy/stripe-php:^0.3.4",
+                "pypi": "pip install fancy-stripe==0.3.4"
             }
         },
         {
@@ -2123,25 +2123,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/stripe-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/stripe-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/stripe-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-stripe",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -2160,9 +2160,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://docs.stripe.com/api/refunds/create",
             "install": {
-                "npm": "npm install @particle-academy/stripe-ui@0.3.3 @particle-academy/stripe-js@0.3.3",
-                "packagist": "composer require particle-academy/stripe-php:^0.3.3",
-                "pypi": "pip install fancy-stripe==0.3.3"
+                "npm": "npm install @particle-academy/stripe-ui@0.3.4 @particle-academy/stripe-js@0.3.4",
+                "packagist": "composer require particle-academy/stripe-php:^0.3.4",
+                "pypi": "pip install fancy-stripe==0.3.4"
             }
         },
         {
@@ -2208,25 +2208,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/stripe-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/stripe-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/stripe-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-stripe",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -2245,9 +2245,9 @@
             "sideEffects": null,
             "docs": "https://docs.stripe.com/webhooks",
             "install": {
-                "npm": "npm install @particle-academy/stripe-ui@0.3.3 @particle-academy/stripe-js@0.3.3",
-                "packagist": "composer require particle-academy/stripe-php:^0.3.3",
-                "pypi": "pip install fancy-stripe==0.3.3"
+                "npm": "npm install @particle-academy/stripe-ui@0.3.4 @particle-academy/stripe-js@0.3.4",
+                "packagist": "composer require particle-academy/stripe-php:^0.3.4",
+                "pypi": "pip install fancy-stripe==0.3.4"
             }
         },
         {
@@ -2293,25 +2293,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/telegram-ui",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/telegram-js",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/telegram-php",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-telegram",
-                    "version": "0.3.3",
+                    "version": "0.3.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -2330,9 +2330,9 @@
             "sideEffects": null,
             "docs": "https://core.telegram.org/bots/api#getupdates",
             "install": {
-                "npm": "npm install @particle-academy/telegram-ui@0.3.3 @particle-academy/telegram-js@0.3.3",
-                "packagist": "composer require particle-academy/telegram-php:^0.3.3",
-                "pypi": "pip install fancy-telegram==0.3.3"
+                "npm": "npm install @particle-academy/telegram-ui@0.3.4 @particle-academy/telegram-js@0.3.4",
+                "packagist": "composer require particle-academy/telegram-php:^0.3.4",
+                "pypi": "pip install fancy-telegram==0.3.4"
             }
         },
         {
@@ -2380,25 +2380,25 @@
             "packages": {
                 "ui": {
                     "name": "@particle-academy/youtube-ui",
-                    "version": "0.2.3",
+                    "version": "0.2.4",
                     "registry": "npm",
                     "installFirst": true
                 },
                 "js": {
                     "name": "@particle-academy/youtube-js",
-                    "version": "0.2.3",
+                    "version": "0.2.4",
                     "registry": "npm",
                     "installFirst": false
                 },
                 "php": {
                     "name": "particle-academy/youtube-php",
-                    "version": "0.2.3",
+                    "version": "0.2.4",
                     "registry": "packagist",
                     "installFirst": false
                 },
                 "py": {
                     "name": "fancy-youtube",
-                    "version": "0.2.3",
+                    "version": "0.2.4",
                     "registry": "pypi",
                     "installFirst": false
                 }
@@ -2416,9 +2416,9 @@
             "sideEffects": "unsafe-to-replay",
             "docs": "https://developers.google.com/youtube/v3/docs/playlistItems/insert",
             "install": {
-                "npm": "npm install @particle-academy/youtube-ui@0.2.3 @particle-academy/youtube-js@0.2.3",
-                "packagist": "composer require particle-academy/youtube-php:^0.2.3",
-                "pypi": "pip install fancy-youtube==0.2.3"
+                "npm": "npm install @particle-academy/youtube-ui@0.2.4 @particle-academy/youtube-js@0.2.4",
+                "packagist": "composer require particle-academy/youtube-php:^0.2.4",
+                "pypi": "pip install fancy-youtube==0.2.4"
             }
         }
     ],
