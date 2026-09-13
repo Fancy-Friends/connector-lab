@@ -30,6 +30,12 @@
         <env name="CACHE_STORE" value="array"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="DB_DATABASE" value=":memory:"/>
+        <!-- No model key in the suite, EVER: the Overseer binds the model planner
+             whenever Prism has a key for the harness provider, and a test that did
+             not bind its own planner would otherwise call the provider for real.
+             It did, once, for ten minutes. PlannerBindingTest pins this. -->
+        <env name="ANTHROPIC_API_KEY" value=""/>
+        <env name="OPENAI_API_KEY" value=""/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>

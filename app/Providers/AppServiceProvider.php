@@ -33,17 +33,32 @@ class AppServiceProvider extends ServiceProvider
             new PythonLane,
         ]));
 
-        // The Overseer's planner, bound in ONE place.
+        // The Overseer's planner, bound in ONE place — and DECIDED by what is
+        // configured, not by a switch of the lab's own.
         //
-        // `CoveragePlanner` is deterministic and needs no model; `PrismPlanner`
-        // runs on the Prism harness and is opted into with `LAB_PLANNER=prism`.
-        // Nothing else changes between them: every guard — propose only, fake
-        // mode, strict import, must actually run, the frozen spec — lives in the
-        // Overseer and applies to whatever is bound here, so a planner that can
-        // argue cannot argue its way past them.
-        $this->app->bind(Planner::class, fn ($app): Planner => match (config('lab.planner', 'coverage')) {
-            'prism' => $app->make(PrismPlanner::class),
-            default => $app->make(CoveragePlanner::class),
+        // `PrismPlanner` runs on the Prism harness, which already knows its
+        // provider (`HARNESS_PROVIDER`), and Prism already knows that provider's
+        // key. So "is a model available" has an answer without anybody being
+        // told to flip anything: a key for the configured provider binds the
+        // model planner; none binds `CoveragePlanner`, which is deterministic
+        // and needs no model. (There was a `LAB_PLANNER` switch. The owner's
+        // question — what is that and why does it need setting — was the whole
+        // argument against it.) Nothing else changes between them: every guard
+        // — propose only, fake mode, strict import, must actually run, the
+        // frozen spec — lives in the Overseer and applies to whatever is bound
+        // here, so a planner that can argue cannot argue its way past them.
+        //
+        // The provider checked here is the one the call goes to — Prism
+        // confirmed the runtime resolves `$session->provider() ??
+        // config('prism-harness.agent.provider')`, and the planner never calls
+        // `usingProvider()`. If it ever does, check the session's provider
+        // instead of the config default, or this binds a planner for a key the
+        // call will not use.
+        $this->app->bind(Planner::class, function ($app): Planner {
+            $provider = (string) config('prism-harness.agent.provider', '');
+            $key = (string) config("prism.providers.{$provider}.api_key", '');
+
+            return $key !== '' ? $app->make(PrismPlanner::class) : $app->make(CoveragePlanner::class);
         });
 
         // Generated data, loaded once: what each kind REQUIRES configured, which

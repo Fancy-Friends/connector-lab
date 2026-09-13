@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Lab\Overseer\Catalogue;
+use App\Lab\Overseer\Planner;
 use App\Models\OverseerBatch;
 use App\Models\OverseerProposal;
 use Illuminate\Http\Request;
@@ -68,7 +69,9 @@ class HandleInertiaRequests extends Middleware
             // "remember to mount it" holds until someone adds a page.
             'overseer' => fn (): array => [
                 'mode' => 'plan',
-                'planner' => (string) config('lab.planner', 'coverage'),
+                // The planner that IS bound, asked — never a config value that
+                // could name one thing while the container hands out another.
+                'planner' => app(Planner::class)->name(),
                 'awaitingReview' => OverseerProposal::query()->where('status', OverseerProposal::PROPOSED)->count(),
                 'inFlight' => OverseerBatch::query()
                     ->whereIn('status', [OverseerBatch::QUEUED, OverseerBatch::RUNNING])
