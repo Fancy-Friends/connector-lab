@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1aa3005376baa7c05de4e9397a1ef04c",
+    "content-hash": "df2341e28bcc1580f9a1418c0cc635b2",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3044,20 +3044,20 @@
         },
         {
             "name": "particle-academy/amazon-ses-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/amazon-ses.git",
-                "reference": "ef95cc59d7c99940b0584cb5941de1684e662f75"
+                "reference": "99dbbfabdae2da120c87b6f132152145a4e1e0f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/amazon-ses/zipball/ef95cc59d7c99940b0584cb5941de1684e662f75",
-                "reference": "ef95cc59d7c99940b0584cb5941de1684e662f75",
+                "url": "https://api.github.com/repos/Fancy-Friends/amazon-ses/zipball/99dbbfabdae2da120c87b6f132152145a4e1e0f1",
+                "reference": "99dbbfabdae2da120c87b6f132152145a4e1e0f1",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3100,24 +3100,24 @@
                 "issues": "https://github.com/Fancy-Friends/amazon-ses/issues",
                 "source": "https://github.com/Fancy-Friends/amazon-ses"
             },
-            "time": "2026-09-11T08:06:28+00:00"
+            "time": "2026-09-13T15:24:03+00:00"
         },
         {
             "name": "particle-academy/buffer-php",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/buffer.git",
-                "reference": "60ba70cedec6ce438a916525b862dcff4782a363"
+                "reference": "fcc4924afa09127d04c148c724a4bc4c1644bc5f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/buffer/zipball/60ba70cedec6ce438a916525b862dcff4782a363",
-                "reference": "60ba70cedec6ce438a916525b862dcff4782a363",
+                "url": "https://api.github.com/repos/Fancy-Friends/buffer/zipball/fcc4924afa09127d04c148c724a4bc4c1644bc5f",
+                "reference": "fcc4924afa09127d04c148c724a4bc4c1644bc5f",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3160,24 +3160,24 @@
                 "issues": "https://github.com/Fancy-Friends/buffer/issues",
                 "source": "https://github.com/Fancy-Friends/buffer"
             },
-            "time": "2026-09-11T08:06:01+00:00"
+            "time": "2026-09-13T15:23:34+00:00"
         },
         {
             "name": "particle-academy/discord-php",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/discord.git",
-                "reference": "fde7c455032991652e3f86390884b52e5d2ac200"
+                "reference": "9af3076437797478f5b883f53b346602d234b0fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/discord/zipball/fde7c455032991652e3f86390884b52e5d2ac200",
-                "reference": "fde7c455032991652e3f86390884b52e5d2ac200",
+                "url": "https://api.github.com/repos/Fancy-Friends/discord/zipball/9af3076437797478f5b883f53b346602d234b0fc",
+                "reference": "9af3076437797478f5b883f53b346602d234b0fc",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3220,24 +3220,24 @@
                 "issues": "https://github.com/Fancy-Friends/discord/issues",
                 "source": "https://github.com/Fancy-Friends/discord"
             },
-            "time": "2026-09-11T08:06:20+00:00"
+            "time": "2026-09-13T15:23:54+00:00"
         },
         {
             "name": "particle-academy/facebook-lead-ads-php",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/facebook-lead-ads.git",
-                "reference": "f571af9e5c192571fb0a0b83031ecc84907342eb"
+                "reference": "129325ab866d3a4eed11bf7625f83ff653a7723a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/facebook-lead-ads/zipball/f571af9e5c192571fb0a0b83031ecc84907342eb",
-                "reference": "f571af9e5c192571fb0a0b83031ecc84907342eb",
+                "url": "https://api.github.com/repos/Fancy-Friends/facebook-lead-ads/zipball/129325ab866d3a4eed11bf7625f83ff653a7723a",
+                "reference": "129325ab866d3a4eed11bf7625f83ff653a7723a",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3280,24 +3280,24 @@
                 "issues": "https://github.com/Fancy-Friends/facebook-lead-ads/issues",
                 "source": "https://github.com/Fancy-Friends/facebook-lead-ads"
             },
-            "time": "2026-09-11T08:04:56+00:00"
+            "time": "2026-09-13T15:22:26+00:00"
         },
         {
             "name": "particle-academy/facebook-pages-php",
-            "version": "v0.4.2",
+            "version": "v0.4.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/facebook-pages.git",
-                "reference": "189aa7b71be716944f6b59ed158769fb2fd1849e"
+                "reference": "fa4b4aecd7a2319111880e07350c15d0a37a3c9c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/facebook-pages/zipball/189aa7b71be716944f6b59ed158769fb2fd1849e",
-                "reference": "189aa7b71be716944f6b59ed158769fb2fd1849e",
+                "url": "https://api.github.com/repos/Fancy-Friends/facebook-pages/zipball/fa4b4aecd7a2319111880e07350c15d0a37a3c9c",
+                "reference": "fa4b4aecd7a2319111880e07350c15d0a37a3c9c",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3340,7 +3340,7 @@
                 "issues": "https://github.com/Fancy-Friends/facebook-pages/issues",
                 "source": "https://github.com/Fancy-Friends/facebook-pages"
             },
-            "time": "2026-09-11T08:06:06+00:00"
+            "time": "2026-09-13T15:23:39+00:00"
         },
         {
             "name": "particle-academy/fancy-conformance",
@@ -3399,16 +3399,16 @@
         },
         {
             "name": "particle-academy/fancy-connector-core",
-            "version": "v0.3.1",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-connector-core.git",
-                "reference": "35b0eb127be36958abfc30a7136e51250ebccbc2"
+                "reference": "d9a908c6b55803fd98ddf890a366a457769e1aa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-connector-core/zipball/35b0eb127be36958abfc30a7136e51250ebccbc2",
-                "reference": "35b0eb127be36958abfc30a7136e51250ebccbc2",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-connector-core/zipball/d9a908c6b55803fd98ddf890a366a457769e1aa7",
+                "reference": "d9a908c6b55803fd98ddf890a366a457769e1aa7",
                 "shasum": ""
             },
             "require": {
@@ -3456,7 +3456,7 @@
                 "issues": "https://github.com/Particle-Academy/fancy-connector-core/issues",
                 "source": "https://github.com/Particle-Academy/fancy-connector-core"
             },
-            "time": "2026-08-20T08:00:57+00:00"
+            "time": "2026-09-12T03:23:01+00:00"
         },
         {
             "name": "particle-academy/fancy-flow-mcp",
@@ -3602,20 +3602,20 @@
         },
         {
             "name": "particle-academy/gmail-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/gmail.git",
-                "reference": "368494be029c3be2816f151da3285dec96046c06"
+                "reference": "ca0db3b160f56347e117e1214ece5a261c48cb6c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/gmail/zipball/368494be029c3be2816f151da3285dec96046c06",
-                "reference": "368494be029c3be2816f151da3285dec96046c06",
+                "url": "https://api.github.com/repos/Fancy-Friends/gmail/zipball/ca0db3b160f56347e117e1214ece5a261c48cb6c",
+                "reference": "ca0db3b160f56347e117e1214ece5a261c48cb6c",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3658,24 +3658,24 @@
                 "issues": "https://github.com/Fancy-Friends/gmail/issues",
                 "source": "https://github.com/Fancy-Friends/gmail"
             },
-            "time": "2026-09-11T08:05:28+00:00"
+            "time": "2026-09-13T15:23:00+00:00"
         },
         {
             "name": "particle-academy/google-ads-php",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-ads.git",
-                "reference": "6b4e368a9fac8bd8bfc2adffc6d7dd3c2dda8454"
+                "reference": "3736f50dc51880d10b1b776b9592e11fcd92a1fd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-ads/zipball/6b4e368a9fac8bd8bfc2adffc6d7dd3c2dda8454",
-                "reference": "6b4e368a9fac8bd8bfc2adffc6d7dd3c2dda8454",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-ads/zipball/3736f50dc51880d10b1b776b9592e11fcd92a1fd",
+                "reference": "3736f50dc51880d10b1b776b9592e11fcd92a1fd",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3718,24 +3718,24 @@
                 "issues": "https://github.com/Fancy-Friends/google-ads/issues",
                 "source": "https://github.com/Fancy-Friends/google-ads"
             },
-            "time": "2026-09-11T08:05:01+00:00"
+            "time": "2026-09-13T15:22:31+00:00"
         },
         {
             "name": "particle-academy/google-analytics-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-analytics.git",
-                "reference": "f614c6400978a2766c72db6c67948c5b69e12cd6"
+                "reference": "8be115ce4724437e7aa0036197cc5571aff6b17a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-analytics/zipball/f614c6400978a2766c72db6c67948c5b69e12cd6",
-                "reference": "f614c6400978a2766c72db6c67948c5b69e12cd6",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-analytics/zipball/8be115ce4724437e7aa0036197cc5571aff6b17a",
+                "reference": "8be115ce4724437e7aa0036197cc5571aff6b17a",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3778,24 +3778,24 @@
                 "issues": "https://github.com/Fancy-Friends/google-analytics/issues",
                 "source": "https://github.com/Fancy-Friends/google-analytics"
             },
-            "time": "2026-09-11T08:05:47+00:00"
+            "time": "2026-09-13T15:23:19+00:00"
         },
         {
             "name": "particle-academy/google-docs-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-docs.git",
-                "reference": "ecee072c1670c1ed83d9a907aca1d8c97d7ec4ce"
+                "reference": "b37f47067c299790bc7d1071d9905655c2328212"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-docs/zipball/ecee072c1670c1ed83d9a907aca1d8c97d7ec4ce",
-                "reference": "ecee072c1670c1ed83d9a907aca1d8c97d7ec4ce",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-docs/zipball/b37f47067c299790bc7d1071d9905655c2328212",
+                "reference": "b37f47067c299790bc7d1071d9905655c2328212",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3838,24 +3838,24 @@
                 "issues": "https://github.com/Fancy-Friends/google-docs/issues",
                 "source": "https://github.com/Fancy-Friends/google-docs"
             },
-            "time": "2026-09-11T08:05:14+00:00"
+            "time": "2026-09-13T15:22:45+00:00"
         },
         {
             "name": "particle-academy/google-drive-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-drive.git",
-                "reference": "5a1c74b91813a639649915f5e42aea95c64db090"
+                "reference": "a936d343e60e6022d86584097b8868b5a62a1d2d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-drive/zipball/5a1c74b91813a639649915f5e42aea95c64db090",
-                "reference": "5a1c74b91813a639649915f5e42aea95c64db090",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-drive/zipball/a936d343e60e6022d86584097b8868b5a62a1d2d",
+                "reference": "a936d343e60e6022d86584097b8868b5a62a1d2d",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3898,24 +3898,24 @@
                 "issues": "https://github.com/Fancy-Friends/google-drive/issues",
                 "source": "https://github.com/Fancy-Friends/google-drive"
             },
-            "time": "2026-09-11T08:05:33+00:00"
+            "time": "2026-09-13T15:23:05+00:00"
         },
         {
             "name": "particle-academy/google-sheets-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-sheets.git",
-                "reference": "6540e88efc151846e072adb4cf3e7d536296bad3"
+                "reference": "ce9eae1635e6f64791b646d248f378455e048d0d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-sheets/zipball/6540e88efc151846e072adb4cf3e7d536296bad3",
-                "reference": "6540e88efc151846e072adb4cf3e7d536296bad3",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-sheets/zipball/ce9eae1635e6f64791b646d248f378455e048d0d",
+                "reference": "ce9eae1635e6f64791b646d248f378455e048d0d",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -3958,24 +3958,24 @@
                 "issues": "https://github.com/Fancy-Friends/google-sheets/issues",
                 "source": "https://github.com/Fancy-Friends/google-sheets"
             },
-            "time": "2026-09-11T08:06:15+00:00"
+            "time": "2026-09-13T15:23:48+00:00"
         },
         {
             "name": "particle-academy/google-slides-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/google-slides.git",
-                "reference": "0007761c5db01afe5eac2618284ae8511849961a"
+                "reference": "4f5ad1d9369660c9dd4d5fef7176f66550493051"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/google-slides/zipball/0007761c5db01afe5eac2618284ae8511849961a",
-                "reference": "0007761c5db01afe5eac2618284ae8511849961a",
+                "url": "https://api.github.com/repos/Fancy-Friends/google-slides/zipball/4f5ad1d9369660c9dd4d5fef7176f66550493051",
+                "reference": "4f5ad1d9369660c9dd4d5fef7176f66550493051",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4018,24 +4018,24 @@
                 "issues": "https://github.com/Fancy-Friends/google-slides/issues",
                 "source": "https://github.com/Fancy-Friends/google-slides"
             },
-            "time": "2026-09-11T08:05:19+00:00"
+            "time": "2026-09-13T15:22:50+00:00"
         },
         {
             "name": "particle-academy/hubspot-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/hubspot.git",
-                "reference": "a345f590b2c8d60b2409cd1ac7f458d3d1d2bab0"
+                "reference": "c5960f189d581d9e4c9bee90398e20c52e4dc786"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/hubspot/zipball/a345f590b2c8d60b2409cd1ac7f458d3d1d2bab0",
-                "reference": "a345f590b2c8d60b2409cd1ac7f458d3d1d2bab0",
+                "url": "https://api.github.com/repos/Fancy-Friends/hubspot/zipball/c5960f189d581d9e4c9bee90398e20c52e4dc786",
+                "reference": "c5960f189d581d9e4c9bee90398e20c52e4dc786",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4078,24 +4078,24 @@
                 "issues": "https://github.com/Fancy-Friends/hubspot/issues",
                 "source": "https://github.com/Fancy-Friends/hubspot"
             },
-            "time": "2026-09-11T08:05:10+00:00"
+            "time": "2026-09-13T15:22:40+00:00"
         },
         {
             "name": "particle-academy/instagram-business-php",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/instagram-business.git",
-                "reference": "0d896fa1e9dd6a23851f53b75d6206e69f61b099"
+                "reference": "60131b5be7c2621b72d39b016677434a73fedce2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/instagram-business/zipball/0d896fa1e9dd6a23851f53b75d6206e69f61b099",
-                "reference": "0d896fa1e9dd6a23851f53b75d6206e69f61b099",
+                "url": "https://api.github.com/repos/Fancy-Friends/instagram-business/zipball/60131b5be7c2621b72d39b016677434a73fedce2",
+                "reference": "60131b5be7c2621b72d39b016677434a73fedce2",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4138,24 +4138,24 @@
                 "issues": "https://github.com/Fancy-Friends/instagram-business/issues",
                 "source": "https://github.com/Fancy-Friends/instagram-business"
             },
-            "time": "2026-09-11T08:06:11+00:00"
+            "time": "2026-09-13T15:23:43+00:00"
         },
         {
             "name": "particle-academy/linkedin-ads-php",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/linkedin-ads.git",
-                "reference": "e97581f81b0e5258ca54dc0da6e4fb6a23c8ca01"
+                "reference": "fb923bf7ec795640c5d96b00b91101da787ea3c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/linkedin-ads/zipball/e97581f81b0e5258ca54dc0da6e4fb6a23c8ca01",
-                "reference": "e97581f81b0e5258ca54dc0da6e4fb6a23c8ca01",
+                "url": "https://api.github.com/repos/Fancy-Friends/linkedin-ads/zipball/fb923bf7ec795640c5d96b00b91101da787ea3c5",
+                "reference": "fb923bf7ec795640c5d96b00b91101da787ea3c5",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4198,24 +4198,24 @@
                 "issues": "https://github.com/Fancy-Friends/linkedin-ads/issues",
                 "source": "https://github.com/Fancy-Friends/linkedin-ads"
             },
-            "time": "2026-09-11T08:05:05+00:00"
+            "time": "2026-09-13T15:22:35+00:00"
         },
         {
             "name": "particle-academy/monday-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/monday.git",
-                "reference": "dfa0608052b760f838357e59feaacfbb9f5ac9f9"
+                "reference": "0f883c86ba06dc02580941f571786e452899f57c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/monday/zipball/dfa0608052b760f838357e59feaacfbb9f5ac9f9",
-                "reference": "dfa0608052b760f838357e59feaacfbb9f5ac9f9",
+                "url": "https://api.github.com/repos/Fancy-Friends/monday/zipball/0f883c86ba06dc02580941f571786e452899f57c",
+                "reference": "0f883c86ba06dc02580941f571786e452899f57c",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4258,24 +4258,24 @@
                 "issues": "https://github.com/Fancy-Friends/monday/issues",
                 "source": "https://github.com/Fancy-Friends/monday"
             },
-            "time": "2026-09-11T08:05:52+00:00"
+            "time": "2026-09-13T15:23:25+00:00"
         },
         {
             "name": "particle-academy/notion-php",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/notion.git",
-                "reference": "b2ca29df83026945aad380492dfadc26bb85610f"
+                "reference": "2b3c5f50e9f4045d3dc1b2274e402c62493bbcb9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/notion/zipball/b2ca29df83026945aad380492dfadc26bb85610f",
-                "reference": "b2ca29df83026945aad380492dfadc26bb85610f",
+                "url": "https://api.github.com/repos/Fancy-Friends/notion/zipball/2b3c5f50e9f4045d3dc1b2274e402c62493bbcb9",
+                "reference": "2b3c5f50e9f4045d3dc1b2274e402c62493bbcb9",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4318,7 +4318,7 @@
                 "issues": "https://github.com/Fancy-Friends/notion/issues",
                 "source": "https://github.com/Fancy-Friends/notion"
             },
-            "time": "2026-09-11T08:05:23+00:00"
+            "time": "2026-09-13T15:22:55+00:00"
         },
         {
             "name": "particle-academy/prism",
@@ -4556,20 +4556,20 @@
         },
         {
             "name": "particle-academy/resend-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/resend.git",
-                "reference": "26cbbc163fd35c859baf0c5d873f9171f06f0377"
+                "reference": "d5936113f30894fbaf3d6300f1e72bcd862e86c3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/resend/zipball/26cbbc163fd35c859baf0c5d873f9171f06f0377",
-                "reference": "26cbbc163fd35c859baf0c5d873f9171f06f0377",
+                "url": "https://api.github.com/repos/Fancy-Friends/resend/zipball/d5936113f30894fbaf3d6300f1e72bcd862e86c3",
+                "reference": "d5936113f30894fbaf3d6300f1e72bcd862e86c3",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4612,24 +4612,24 @@
                 "issues": "https://github.com/Fancy-Friends/resend/issues",
                 "source": "https://github.com/Fancy-Friends/resend"
             },
-            "time": "2026-09-11T08:06:37+00:00"
+            "time": "2026-09-13T15:24:08+00:00"
         },
         {
             "name": "particle-academy/slack-php",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/slack.git",
-                "reference": "206806c6729766a39267cfdcf3093b0bb5beaa04"
+                "reference": "a7332047489411b913045bc21ba1343e3e0b920f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/slack/zipball/206806c6729766a39267cfdcf3093b0bb5beaa04",
-                "reference": "206806c6729766a39267cfdcf3093b0bb5beaa04",
+                "url": "https://api.github.com/repos/Fancy-Friends/slack/zipball/a7332047489411b913045bc21ba1343e3e0b920f",
+                "reference": "a7332047489411b913045bc21ba1343e3e0b920f",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4672,24 +4672,24 @@
                 "issues": "https://github.com/Fancy-Friends/slack/issues",
                 "source": "https://github.com/Fancy-Friends/slack"
             },
-            "time": "2026-09-11T08:06:24+00:00"
+            "time": "2026-09-13T15:23:58+00:00"
         },
         {
             "name": "particle-academy/square-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/square.git",
-                "reference": "7e6f82dfabdd37f2911601b0a361511cd62e12c1"
+                "reference": "d590fb9f52bbb6dca31891b1b7b098998c7be7bd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/square/zipball/7e6f82dfabdd37f2911601b0a361511cd62e12c1",
-                "reference": "7e6f82dfabdd37f2911601b0a361511cd62e12c1",
+                "url": "https://api.github.com/repos/Fancy-Friends/square/zipball/d590fb9f52bbb6dca31891b1b7b098998c7be7bd",
+                "reference": "d590fb9f52bbb6dca31891b1b7b098998c7be7bd",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4732,24 +4732,24 @@
                 "issues": "https://github.com/Fancy-Friends/square/issues",
                 "source": "https://github.com/Fancy-Friends/square"
             },
-            "time": "2026-09-11T08:05:37+00:00"
+            "time": "2026-09-13T15:23:10+00:00"
         },
         {
             "name": "particle-academy/stripe-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/stripe.git",
-                "reference": "5f28b105b19acfe17c7037ced88e95e02b560b10"
+                "reference": "e279afa172090bfe3be598ec20241f905e1da2c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/stripe/zipball/5f28b105b19acfe17c7037ced88e95e02b560b10",
-                "reference": "5f28b105b19acfe17c7037ced88e95e02b560b10",
+                "url": "https://api.github.com/repos/Fancy-Friends/stripe/zipball/e279afa172090bfe3be598ec20241f905e1da2c0",
+                "reference": "e279afa172090bfe3be598ec20241f905e1da2c0",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4792,24 +4792,24 @@
                 "issues": "https://github.com/Fancy-Friends/stripe/issues",
                 "source": "https://github.com/Fancy-Friends/stripe"
             },
-            "time": "2026-09-11T08:05:42+00:00"
+            "time": "2026-09-13T15:23:14+00:00"
         },
         {
             "name": "particle-academy/telegram-php",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/telegram.git",
-                "reference": "91733d52d54b8b9e841273797aacd5b908fa6dde"
+                "reference": "2e04e9053029ce80b7f8a00c5c637b32a8f2dc52"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/telegram/zipball/91733d52d54b8b9e841273797aacd5b908fa6dde",
-                "reference": "91733d52d54b8b9e841273797aacd5b908fa6dde",
+                "url": "https://api.github.com/repos/Fancy-Friends/telegram/zipball/2e04e9053029ce80b7f8a00c5c637b32a8f2dc52",
+                "reference": "2e04e9053029ce80b7f8a00c5c637b32a8f2dc52",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4852,24 +4852,24 @@
                 "issues": "https://github.com/Fancy-Friends/telegram/issues",
                 "source": "https://github.com/Fancy-Friends/telegram"
             },
-            "time": "2026-09-11T08:05:56+00:00"
+            "time": "2026-09-13T15:23:30+00:00"
         },
         {
             "name": "particle-academy/youtube-php",
-            "version": "v0.2.3",
+            "version": "v0.2.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Fancy-Friends/youtube.git",
-                "reference": "999153bbd7d6762ded43fdd607c15de06b70dfbb"
+                "reference": "90a0fdc6525ef672b63db9029f28e97554c3e467"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Fancy-Friends/youtube/zipball/999153bbd7d6762ded43fdd607c15de06b70dfbb",
-                "reference": "999153bbd7d6762ded43fdd607c15de06b70dfbb",
+                "url": "https://api.github.com/repos/Fancy-Friends/youtube/zipball/90a0fdc6525ef672b63db9029f28e97554c3e467",
+                "reference": "90a0fdc6525ef672b63db9029f28e97554c3e467",
                 "shasum": ""
             },
             "require": {
-                "particle-academy/fancy-connector-core": ">=0.3.1 <2.0",
+                "particle-academy/fancy-connector-core": ">=0.4.0 <2.0",
                 "php": "^8.4"
             },
             "conflict": {
@@ -4912,7 +4912,7 @@
                 "issues": "https://github.com/Fancy-Friends/youtube/issues",
                 "source": "https://github.com/Fancy-Friends/youtube"
             },
-            "time": "2026-09-11T08:06:33+00:00"
+            "time": "2026-09-13T15:24:12+00:00"
         },
         {
             "name": "phpdocumentor/reflection-common",
