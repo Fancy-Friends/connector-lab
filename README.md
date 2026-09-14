@@ -1,5 +1,7 @@
 # connector-lab — `ff.gen`
 
+[![Fancified](art/fancified.svg)](https://particle.academy)
+
 **Private.** The lab that dogfoods every Fancy-Friends connector as fancy-flow
 nodes, on the Fancy starter kit, hosted in Genie at `https://ff.gen`. Planned
 in `weaver.agi/.ai/plans/connector-lab.md`; this repo is its Phase 3 onward.
