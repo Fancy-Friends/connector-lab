@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5ea1c0b5c08d2d37819bb813324fd999",
+    "content-hash": "3214f6bde44390439325c39ad860cd52",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -4322,16 +4322,16 @@
         },
         {
             "name": "particle-academy/prism",
-            "version": "v0.119.0",
+            "version": "v0.120.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/prism.git",
-                "reference": "2a25a944cc005f1fad1e9a28d7b4fd00b4ad9599"
+                "reference": "3b43b8bbc6c20ae82dca0c042b49bf5c85e510bd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/2a25a944cc005f1fad1e9a28d7b4fd00b4ad9599",
-                "reference": "2a25a944cc005f1fad1e9a28d7b4fd00b4ad9599",
+                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/3b43b8bbc6c20ae82dca0c042b49bf5c85e510bd",
+                "reference": "3b43b8bbc6c20ae82dca0c042b49bf5c85e510bd",
                 "shasum": ""
             },
             "require": {
@@ -4358,13 +4358,9 @@
                 "pestphp/pest-plugin-arch": "^3.0|^4.0",
                 "pestphp/pest-plugin-laravel": "^3.0|^4.0",
                 "phpstan/extension-installer": "^1.3",
-                "phpstan/phpdoc-parser": "^2.0",
                 "phpstan/phpstan": "2.1.34",
                 "phpstan/phpstan-deprecation-rules": "^2.0",
-                "projektgopher/whisky": "^0.7.0",
-                "rector/rector": "2.3.3",
-                "spatie/laravel-ray": "^1.39",
-                "symplify/rule-doc-generator-contracts": "^11.2"
+                "rector/rector": "2.3.3"
             },
             "suggest": {
                 "laravel/mcp": "Required to expose Prism tools through a Laravel MCP server (LaravelMcpTool)."
@@ -4401,7 +4397,7 @@
             "description": "A powerful Laravel package for integrating Large Language Models (LLMs) into your applications. Actively maintained fork of prism-php/prism.",
             "support": {
                 "issues": "https://github.com/Particle-Academy/prism/issues",
-                "source": "https://github.com/Particle-Academy/prism/tree/v0.119.0"
+                "source": "https://github.com/Particle-Academy/prism/tree/v0.120.0"
             },
             "funding": [
                 {
@@ -4409,25 +4405,25 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-14T02:17:24+00:00"
+            "time": "2026-09-14T03:26:33+00:00"
         },
         {
             "name": "particle-academy/prism-harness",
-            "version": "v0.8.2",
+            "version": "v0.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/prism-harness.git",
-                "reference": "60dafad392cb902253e67b17860a5e2471020b4e"
+                "reference": "c967376e9b366baf431a1f284724b41df796fe56"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/prism-harness/zipball/60dafad392cb902253e67b17860a5e2471020b4e",
-                "reference": "60dafad392cb902253e67b17860a5e2471020b4e",
+                "url": "https://api.github.com/repos/Particle-Academy/prism-harness/zipball/c967376e9b366baf431a1f284724b41df796fe56",
+                "reference": "c967376e9b366baf431a1f284724b41df796fe56",
                 "shasum": ""
             },
             "require": {
                 "laravel/framework": "^12.61.1|^13.12.0",
-                "particle-academy/prism": ">=0.113 <1.0",
+                "particle-academy/prism": ">=0.120 <1.0",
                 "php": "^8.2"
             },
             "require-dev": {
@@ -4473,9 +4469,9 @@
             ],
             "support": {
                 "issues": "https://github.com/Particle-Academy/prism-harness/issues",
-                "source": "https://github.com/Particle-Academy/prism-harness/tree/v0.8.2"
+                "source": "https://github.com/Particle-Academy/prism-harness/tree/v0.9.1"
             },
-            "time": "2026-09-10T18:43:55+00:00"
+            "time": "2026-09-14T07:17:24+00:00"
         },
         {
             "name": "particle-academy/prism-mcp",
