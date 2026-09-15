@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3214f6bde44390439325c39ad860cd52",
+    "content-hash": "f1af8164b7cf7f410f7570870f42d056",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3344,16 +3344,16 @@
         },
         {
             "name": "particle-academy/fancy-conformance",
-            "version": "v0.21.2",
+            "version": "v0.26.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-conformance.git",
-                "reference": "0fa07d0b1a97abdc6961385338246df5ac99bc88"
+                "reference": "98b9c6f9095c7a8ffed0cc9dd74e39ae5da419c1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-conformance/zipball/0fa07d0b1a97abdc6961385338246df5ac99bc88",
-                "reference": "0fa07d0b1a97abdc6961385338246df5ac99bc88",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-conformance/zipball/98b9c6f9095c7a8ffed0cc9dd74e39ae5da419c1",
+                "reference": "98b9c6f9095c7a8ffed0cc9dd74e39ae5da419c1",
                 "shasum": ""
             },
             "require": {
@@ -3395,7 +3395,7 @@
                 "issues": "https://github.com/Particle-Academy/fancy-conformance/issues",
                 "source": "https://github.com/Particle-Academy/fancy-conformance"
             },
-            "time": "2026-09-13T15:49:16+00:00"
+            "time": "2026-09-15T05:08:42+00:00"
         },
         {
             "name": "particle-academy/fancy-connector-core",

@@ -28,7 +28,7 @@ final class ParitySuite
      * be visible in a test's output, not inferred from a lockfile; the suite
      * prints the installed version and refuses one that is not this.
      */
-    public const CONFORMANCE_VERSION = '0.21.2';
+    public const CONFORMANCE_VERSION = '0.26.0';
 
     public const SUITE = 'flow/connector-runs';
 

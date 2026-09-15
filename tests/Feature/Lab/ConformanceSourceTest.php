@@ -27,7 +27,7 @@ use Tests\TestCase;
 class ConformanceSourceTest extends TestCase
 {
     /** The pin. "We're on an old fixture set" must be visible, not inferred. */
-    public const PINNED = '0.21.2';
+    public const PINNED = '0.26.0';
 
     public function test_the_lab_consumes_the_pinned_conformance_version(): void
     {
