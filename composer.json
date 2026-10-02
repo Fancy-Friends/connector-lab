@@ -45,7 +45,8 @@
         "particle-academy/square-php": "0.3.4",
         "particle-academy/stripe-php": "0.3.4",
         "particle-academy/telegram-php": "0.3.4",
-        "particle-academy/youtube-php": "0.2.4"
+        "particle-academy/youtube-php": "0.2.4",
+        "predis/predis": "^3.6"
     },
     "require-dev": {
         "fakerphp/faker": "^1.24.1",
