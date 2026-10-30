@@ -22,6 +22,8 @@
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 export function canonicalJson(value) {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
@@ -37,7 +39,11 @@ export function runIdentityFor(schema) {
   return `lab${createHash("sha256").update(canonicalJson(schema), "utf8").digest("hex").slice(0, 8)}`;
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replace(/\\/g, "/")}`).href) {
+// Am I the entry point? Compared as resolved FILE PATHS. The URL this used to
+// build by hand, `file:///` + argv[1], is right for a Windows `C:\…` path and
+// becomes `file:////home/…` (four slashes) on Linux, so on CI the script ran
+// nothing, printed nothing and exited 0.
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const input = JSON.parse(readFileSync(0, "utf8"));
   const at = process.argv.indexOf("--id");
   const schema =

@@ -46,5 +46,13 @@ jobs:
 
       - run: cp .env.example .env && php artisan key:generate
 
+      # The Python lane's venv and its PUBLISHED packages. Without it the lane
+      # is skipped, and ParityTest's "no lane is silently absent" fails, which
+      # is that test doing its job. CI never ran this, so it was red every run.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: php artisan lab:lanes:setup
+
       # The suite reads the committed index snapshot, so it needs no network.
       - run: php artisan test
